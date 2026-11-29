@@ -91,6 +91,11 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **29/11/2026** — Référencement (lot 2) : `llms.txt` généré avec le site
+  (proposition llmstxt.org v2.1 du 28/11/2026, lue sur le dépôt GitHub de son
+  auteur) : présentation du site, règles de lecture, pages générales, fiches des
+  députés en exercice puis des anciens, sources. Pas de versions Markdown des
+  pages pour l'instant. Bing Webmaster Tools : inscription par l'éditeur.
 - **29/11/2026** — Référencement (lot 1) : `sitemap.xml` et `robots.txt`
   générés avec le site (`collecte/referencement.py`, adresse publique lue dans
   `MD_SITE_URL`) ; date de chaque page dans le plan du site = date du dernier
@@ -305,8 +310,8 @@ dans `/etc/systemd/system/` puis `systemctl daemon-reload`.)
 - Référencement, suites possibles : page sur les prochaines législatives
   (calendrier incertain, selon l'éditeur le 29/11/2026 : 2029 en principe après la
   dissolution de 2024, 2027 si le président élu en 2027 dissout l'Assemblée ; à
-  rédiger au conditionnel), `llms.txt` (convention sans adoption établie), Bing
-  Webmaster Tools. Image de partage propre à chaque fiche : voir la refonte.
+  rédiger au conditionnel), versions Markdown des pages (llms.txt v2.1),
+  IndexNow (signaler à Bing les pages modifiées). Image de partage propre à chaque fiche : voir la refonte.
 - Licence du code : décision de l'éditeur attendue.
 - Étape 5b (questions publiques modérées) et 5c (réponse du député) : en attente
   d'un avis juridique. Étape 6 (débats en commission) : pas commencée.

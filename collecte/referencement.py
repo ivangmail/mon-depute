@@ -55,12 +55,8 @@ def de_departement(departement):
     return f"{article}{departement}".replace("’ ", "’")
 
 
-def titre_fiche(acteur, depute):
-    """« Marie-Charlotte Garin, députée du Rhône (3e circ.) : votes et activité »."""
-    nom = f"{acteur['prenom']} {acteur['nom']}"
-    # Homonymes : l'Assemblée ajoute le département au nom (« Alexandra Martin
-    # (Gironde) ») ; le titre le donne déjà.
-    nom = nom.removesuffix(f" ({depute['departement']})")
+def qualite(acteur, depute):
+    """« députée du Rhône (3e circ.) », « ancien député de l’Ain (1re circ.) »."""
     femme = acteur["civilite"] == "Mme"
     fonction = "députée" if femme else "député"
     if not depute["en_exercice"]:
@@ -69,11 +65,21 @@ def titre_fiche(acteur, depute):
     circo = (f"{portrait.ordinal(depute['num_circo'], feminin=True)} circ."
              if depute["num_circo"] else "")
     if lieu:
-        qui = f"{fonction} {lieu}" + (f" ({circo})" if circo else "")
-    else:  # département absent de la table : forme sans article
-        detail = ", ".join(x for x in (depute["departement"], circo) if x)
-        qui = fonction + (f" ({detail})" if detail else "")
-    return f"{nom}, {qui} : votes et activité"
+        return f"{fonction} {lieu}" + (f" ({circo})" if circo else "")
+    # Département absent de la table : forme sans article.
+    detail = ", ".join(x for x in (depute["departement"], circo) if x)
+    return fonction + (f" ({detail})" if detail else "")
+
+
+def nom_affiche(acteur, depute):
+    """Homonymes : l'Assemblée ajoute le département au nom (« Alexandra Martin
+    (Gironde) ») ; la qualité le donne déjà."""
+    return f"{acteur['prenom']} {acteur['nom']}".removesuffix(f" ({depute['departement']})")
+
+
+def titre_fiche(acteur, depute):
+    """« Marie-Charlotte Garin, députée du Rhône (3e circ.) : votes et activité »."""
+    return f"{nom_affiche(acteur, depute)}, {qualite(acteur, depute)} : votes et activité"
 
 
 def adresse(site_url, chemin):
@@ -173,6 +179,50 @@ def plan_du_site(site_url, dates):
                       f"<lastmod>{dates[chemin][1]}</lastmod></url>")
     lignes.append("</urlset>")
     return "\n".join(lignes) + "\n"
+
+
+def _lien_md(texte):
+    """Texte d'un lien Markdown : crochets neutralisés."""
+    return texte.replace("[", "(").replace("]", ")")
+
+
+def llms(site_url, fraicheur, pages, en_exercice, anciens):
+    """llms.txt (proposition v2.1, llmstxt.org) : présentation du site pour les
+    outils d'IA, puis la liste des pages. pages : [(chemin, nom, note)] ;
+    en_exercice, anciens : [(chemin, nom, note)] des fiches."""
+    def liste(elements):
+        return "".join(f"- [{_lien_md(nom)}]({chemin}): {note}\n"
+                       for chemin, nom, note in elements)
+    return (
+        "# Mon député\n\n"
+        "> Site indépendant qui présente l’activité de chaque député de la 17e législature"
+        " de l’Assemblée nationale (votes, présence en commission, interventions,"
+        " amendements, questions écrites et orales), à partir des données ouvertes de"
+        " l’Assemblée nationale. Ce n’est pas un site officiel : seuls les documents"
+        " officiels font foi.\n\n"
+        f"Base URL: {site_url}/\n\n"
+        f"Données de l’Assemblée nationale à jour au {fraicheur or 'date inconnue'} ; le site"
+        " est régénéré chaque jour.\n\n"
+        "### Lire les fiches\n\n"
+        "- Une fiche par député, en exercice ou ayant quitté l’Assemblée depuis le début de"
+        " la législature, à l’adresse `deputes/prenom-nom.html`.\n"
+        "- Les indicateurs (participation aux scrutins, présence en commission, votes"
+        " conformes à la position de son groupe…) sont comparés à la médiane des députés ;"
+        " la page Méthodologie décrit leur calcul et ce qu’ils ne mesurent pas.\n"
+        "- Chaque vote cité renvoie au scrutin officiel sur le site de l’Assemblée"
+        " nationale.\n"
+        "- Pour trouver le député d’une adresse : la recherche de l’accueil (géocodage du"
+        " service public de l’IGN). Français établis hors de France : choix du pays de"
+        " résidence sur l’accueil.\n\n"
+        "## Pages du site\n\n" + liste(pages) + "\n"
+        "## Députés en exercice\n\n" + liste(en_exercice) + "\n"
+        "## Députés ayant quitté l’Assemblée\n\n"
+        "Fiches conservées pour la 17e législature.\n\n" + liste(anciens) + "\n"
+        "## Sources\n\n"
+        "- [Données ouvertes de l’Assemblée nationale](https://data.assemblee-nationale.fr/):"
+        " source de toutes les données du site, sous Licence Ouverte\n"
+        "- [Site de l’Assemblée nationale](https://www.assemblee-nationale.fr/): fiches,"
+        " scrutins et dossiers officiels\n")
 
 
 def robots(site_url):

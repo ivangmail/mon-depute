@@ -1044,6 +1044,7 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
 
     chemins = adresses_fiches(deputes)
     empreintes = {}  # chemin -> empreinte du contenu, pour dater le plan du site
+    sommaire = {}    # chemin -> (nom, note) des pages générales, pour llms.txt
 
     def ecrire(chemin, contenu):
         with open(os.path.join(dossier, chemin), "w", encoding="utf-8") as f:
@@ -1059,6 +1060,7 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
         # Le bandeau de fraîcheur, hors de <main>, change chaque jour : il n'entre
         # pas dans l'empreinte, seul le contenu réel de la page compte.
         empreintes[chemin] = referencement.empreinte(titre, description, contenu)
+        sommaire[chemin] = (titre.removesuffix(f" · {NOM_SITE}"), description)
         ecrire(chemin, page(titre, description, contenu, racine, fraicheur, mentions, entete))
 
     ecrire("style.css", STYLE)
@@ -1099,6 +1101,7 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
             pourquoi(db))
     hemicycles = dessiner_hemicycles(db, deputes, dossier)
     journal(f"{len(hemicycles)} hémicycles dessinés")
+    en_exercice, anciens = [], []
     for d in deputes:
         uid = d["acteur_uid"]
         titre, description, contenu = fiche.corps(db, uid, racine="../",
@@ -1108,6 +1111,13 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
             acteur = db.execute("SELECT * FROM acteurs WHERE uid = ?", (uid,)).fetchone()
             donnees = referencement.profil(site_url, chemins[uid], acteur, d,
                                            fiche.URL_DEPUTE.format(uid))
+            note = referencement.qualite(acteur, d)
+            if d["groupe_libelle"]:
+                note += f", {d['groupe_libelle']}"
+            if not d["en_exercice"]:
+                note += f", mandat clos le {fiche.jour(d['date_fin'])}"
+            (en_exercice if d["en_exercice"] else anciens).append(
+                (chemins[uid], referencement.nom_affiche(acteur, d), note))
         publier(chemins[uid], f"{titre} · {NOM_SITE}", description, contenu, "../",
                 donnees, type_og="profile")
     journal(f"{len(deputes)} fiches écrites dans {dossier}")
@@ -1118,8 +1128,15 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
                                     aujourdhui)
         ecrire("sitemap.xml", referencement.plan_du_site(site_url, dates))
         ecrire(referencement.EMPREINTES, json.dumps(dates, ensure_ascii=False, indent=0))
+        pages = [("./" if c == "index.html" else c, nom, note)
+                 for c, (nom, note) in sommaire.items() if not c.startswith("deputes/")]
+        pages.sort(key=lambda p: (p[0] != "./", p[0]))
+        ecrire("llms.txt", referencement.llms(site_url, fraicheur, pages, en_exercice, anciens))
         modifiees = sum(1 for e, j in dates.values() if j == aujourdhui)
         journal(f"plan du site : {len(dates)} pages, dont {modifiees} nouvelles ou modifiées")
     else:
-        journal("plan du site non généré : adresse publique du site inconnue (MD_SITE_URL)")
+        for fichier in ("sitemap.xml", "llms.txt"):
+            if os.path.exists(os.path.join(dossier, fichier)):
+                os.remove(os.path.join(dossier, fichier))
+        journal("plan du site et llms.txt non générés : adresse publique du site inconnue (MD_SITE_URL)")
     return chemins
