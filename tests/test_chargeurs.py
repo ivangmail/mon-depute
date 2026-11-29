@@ -311,6 +311,12 @@ class Indicateurs(unittest.TestCase):
         self.assertIn("N&#x27;a pas pris part au vote", page)  # S4 : pas de vote enregistré
         self.assertIn("UN : contre", page)                # son vote dissident sur S2
         self.assertTrue(os.path.exists(os.path.join(dossier, "methodologie.html")))
+        # Hémicycle : un dessin par scrutin solennel affiché, le député entouré.
+        dessins = os.listdir(os.path.join(dossier, "hemicycle"))
+        self.assertTrue(dessins)
+        self.assertIn("Voir le vote de chaque député", page)
+        self.assertIn('class="hemi-depute"', page)
+        self.assertIn("Zoé Petit : ", page)
         # Accueil : adresse d'abord, réassurance, parcours ; sans service de lettre,
         # ni étape « lettre » ni page d'exemple.
         self.assertIn("Sans compte · Sans cookie", accueil)
@@ -839,6 +845,52 @@ class BaseOccupee(unittest.TestCase):
                 db.close()
             autre.rollback()
             autre.close()
+
+
+class Hemicycle(unittest.TestCase):
+    def test_disposition(self):
+        from collecte import hemicycle
+        for n in (1, 7, 577, 650):
+            points, rayon = hemicycle.disposition(n)
+            self.assertEqual(len(points), n)
+            self.assertGreater(rayon, 0)
+            # Dans le cadre du dessin, et rangés de la gauche vers la droite.
+            self.assertTrue(all(0 <= x <= hemicycle.LARGEUR and 0 <= y <= hemicycle.HAUTEUR
+                                for x, y in points))
+        points, _ = hemicycle.disposition(577)
+        self.assertLess(points[0][0], hemicycle.CENTRE_X)
+        self.assertGreater(points[-1][0], hemicycle.CENTRE_X)
+        self.assertEqual(hemicycle.disposition(0), ([], 0))
+
+    def test_ordre_des_sieges_et_comptes(self):
+        from collecte import hemicycle
+        with tempfile.TemporaryDirectory() as tmp:
+            db = base.ouvrir(os.path.join(tmp, "h.sqlite"))
+            deputes = [("A", "Ana", "G1", "600", "pour"), ("B", "Bob", "G1", "590", "contre"),
+                       ("C", "Cléo", "G2", "10", None), ("D", "Dan", "G2", None, "abstention"),
+                       ("E", "Ève", "G2", "20", "non_votant")]
+            for uid, nom, groupe, place, position in deputes:
+                db.execute("INSERT INTO acteurs (uid, prenom, nom) VALUES (?, '', ?)", (uid, nom))
+                db.execute("INSERT INTO mandats (uid, acteur_uid, type_organe, legislature,"
+                           " date_debut) VALUES (?, ?, 'ASSEMBLEE', '17', '2024-07-18')",
+                           ("M" + uid, uid))
+                db.execute("INSERT INTO deputes (acteur_uid, en_exercice, groupe_sigle,"
+                           " place_hemicycle) VALUES (?, 1, ?, ?)", (uid, groupe, place))
+                if position:
+                    db.execute("INSERT INTO votes VALUES ('S1', ?, ?, ?, 0)", (uid, groupe, position))
+            # Un député arrivé après le vote n'y figure pas.
+            db.execute("INSERT INTO acteurs (uid, prenom, nom) VALUES ('F', '', 'Fred')")
+            db.execute("INSERT INTO mandats (uid, acteur_uid, type_organe, legislature,"
+                       " date_debut) VALUES ('MF', 'F', 'ASSEMBLEE', '17', '2026-01-01')")
+            liste = hemicycle.composition(db, "S1", "2025-03-01")
+            # Du plus grand numéro de siège (gauche) au plus petit ; D, sans siège, prend
+            # la médiane de son groupe (15), entre E (20) et C (10).
+            self.assertEqual([d["acteur_uid"] for d in liste], ["A", "B", "E", "D", "C"])
+            svg, positions, compte, diametre = hemicycle.dessiner(liste)
+            self.assertEqual(compte, {"pour": 1, "contre": 1, "abstention": 1, "sans": 2})
+            self.assertEqual(svg.count("<circle"), 5)
+            self.assertLess(positions["A"][0], positions["C"][0])   # A à gauche de C
+            db.close()
 
 
 class Rattachements(unittest.TestCase):

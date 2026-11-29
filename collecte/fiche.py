@@ -9,6 +9,7 @@ from html import escape
 from . import etapes, indicateurs, portrait
 from .portrait import jour
 from .sources import LEGISLATURE
+from .hemicycle import CATEGORIES, LIBELLES
 from .themes import THEMES
 
 URL_SCRUTIN = "https://www.assemblee-nationale.fr/dyn/" + LEGISLATURE + "/scrutins/{}"
@@ -281,6 +282,31 @@ def _notes_contact(acteur, depute, contacts, adresse, db):
     return {"avant": avant, "apres": apres}
 
 
+def _hemicycle(v, acteur, nom, h, racine):
+    """Bloc repliable « Voir le vote de chaque député » : le dessin partagé du
+    scrutin (hemicycle/<numéro>.svg), le député de la fiche entouré, et une
+    légende chiffrée qui ne repose pas sur la couleur seule."""
+    if not h:
+        return ""
+    compte = h["compte"]
+    legende = " · ".join(f'<span class="hemi-{c}" aria-hidden="true">●</span> '
+                         f'{LIBELLES[c]} {compte[c]}' for c in CATEGORIES if compte[c])
+    ici = h["positions"].get(acteur)
+    position = {"pour": "pour", "contre": "contre", "abstention": "abstention"}.get(
+        v["position"], "n’a pas voté")
+    rond = (f'<span class="hemi-depute" aria-hidden="true" style="left:{ici[0]}%;top:{ici[1]}%;'
+            f'width:{h["diametre"] * 2.2}%"></span>' if ici else "")
+    return (f'<details class="parcours hemi"><summary>Voir le vote de chaque député</summary>'
+            f'<figure><div class="hemi-cadre"><img src="{racine}hemicycle/{v["numero"]}.svg" '
+            f'width="600" height="312" loading="lazy" alt="Hémicycle du scrutin n° {v["numero"]} : '
+            f'{escape(", ".join(f"{compte[c]} {LIBELLES[c].lower()}" for c in CATEGORIES))}">'
+            f'{rond}</div><figcaption><p>{legende}</p>'
+            + (f'<p><b>{escape(nom)} : {position}</b> (point entouré).</p>' if ici else "")
+            + '<p class="doux">Chaque point est un député en mandat le jour du vote, rangé dans '
+              'l’ordre des sièges publiés par l’Assemblée, la gauche de l’hémicycle à gauche ; '
+              'il n’est pas exactement à sa place.</p></figcaption></figure></details>')
+
+
 def _carte(valeur, libelle, detail=""):
     return (f'<div class="carte"><b>{valeur}</b><span>{escape(libelle)}</span>'
             + (f'<small>{escape(detail)}</small>' if detail else "") + "</div>")
@@ -321,7 +347,7 @@ def formulaire_abonnement(nom, d, racine, api_url):
 """
 
 
-def corps(db, uid, racine="", api_url=None):
+def corps(db, uid, racine="", api_url=None, hemicycles=None):
     """Renvoie (titre, description, html du contenu principal)."""
     a = db.execute("SELECT * FROM acteurs WHERE uid = ?", (uid,)).fetchone()
     d = db.execute("SELECT * FROM deputes WHERE acteur_uid = ?", (uid,)).fetchone()
@@ -439,7 +465,8 @@ def corps(db, uid, racine="", api_url=None):
 {_tableau(["Date", "Son vote", "Scrutin solennel", "Résultat"],
           [(jour(v['date']), _position(v['position']),
             _lien_scrutin(v['numero'], v['titre']) + _interroger(adresse, a, d, v)
-            + _parcours_texte(etats.get(v['dossier_uid'], ""), parcours.get(v['dossier_uid'], [])),
+            + _parcours_texte(etats.get(v['dossier_uid'], ""), parcours.get(v['dossier_uid'], []))
+            + _hemicycle(v, uid, nom, (hemicycles or {}).get(v['numero']), racine),
             _repartition_vote(v)) for v in solennels],
           "Aucun scrutin solennel pendant son mandat.")}
 

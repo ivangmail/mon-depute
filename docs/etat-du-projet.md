@@ -91,6 +91,12 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **29/11/2026** — Fiche : hémicycle sous chaque vote sur un texte entier (bloc
+  repliable « Voir le vote de chaque député ») : notre propre dessin, un point par
+  député en mandat le jour du vote, rangé dans l'ordre des sièges publiés par
+  l'Assemblée, la gauche de l'hémicycle à gauche ; le député de la fiche entouré ;
+  légende chiffrée. Pas de reprise du plan du site de l'Assemblée (droits non
+  vérifiés) ; pas d'hémicycle dans la lettre.
 - **29/11/2026** — Correction : le début d'un mandat de député est la date de
   prise de fonction publiée par l'Assemblée (et non la date de l'élection). Avant,
   66 députés en exercice entrés en cours de législature ou revenus du
@@ -271,8 +277,7 @@ dans `/etc/systemd/system/` puis `systemctl daemon-reload`.)
   chaque vote sur un texte entier, la barre de résultat avec la majorité requise
   et « Où en est ce texte » (étapes franchies seulement). Restent, dans l'ordre
   de `docs/propositions/2026-11-25-refonte-lettre-et-site.md` § 3 : hémicycle
-  (correspondance entre `place_hemicycle` et un plan de sièges À VÉRIFIER),
-  votes par thème, page « Comprendre », faits marquants, activité dans le
+  (fait le 29/11/2026, dessin ordonné par numéro de siège), votes par thème, page « Comprendre », faits marquants, activité dans le
   temps, images de partage, photo (droits À VÉRIFIER).
 - Cas à vérifier : texte sur les réseaux sociaux et les mineurs, promulgué après
   une décision « non conforme » du Conseil constitutionnel.

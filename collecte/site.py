@@ -8,7 +8,7 @@ import json
 import os
 from html import escape
 
-from . import fiche, indicateurs, themes
+from . import fiche, hemicycle, indicateurs, themes
 
 NOM_SITE = "Mon député"
 ICI = os.path.dirname(__file__)
@@ -120,6 +120,13 @@ margin:6px 0 3px;background:var(--jauge)}
 .vbarre span{display:block;height:100%}.vbarre .p{background:var(--pour)}
 .vbarre .a{background:var(--abstention)}.vbarre .c{background:var(--contre)}
 td small{display:block;font-size:.78rem;white-space:nowrap}
+details.hemi[open]{min-width:300px}.hemi figure{margin:8px 0 0}.hemi-cadre{position:relative;max-width:560px}
+.hemi-cadre img{display:block;width:100%;height:auto}
+.hemi-depute{position:absolute;aspect-ratio:1;border:2px solid var(--texte);border-radius:50%;
+transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--fond)}
+.hemi figcaption p{margin:6px 0 0;font-size:.85rem}
+.hemi-pour{color:#1a7f4b}.hemi-contre{color:#b3261e}.hemi-abstention{color:#c9971f}
+.hemi-sans{color:#a3a8b3}
 details.parcours{margin:6px 0 0}details.parcours summary{font-weight:400;font-size:.85rem;
 color:var(--accent)}details.parcours p{margin:6px 0 0}
 ol.frise{list-style:none;padding:0;margin:8px 0 4px;display:flex;flex-wrap:wrap;gap:10px 16px;
@@ -399,6 +406,12 @@ def methodologie(db):
  plus un, comme la publie l’Assemblée pour ces scrutins. « Où en est ce texte » donne la
  dernière étape connue et les étapes déjà franchies, selon les règles de la lettre
  (<a href="#lettre">voir plus bas</a>) ; aucune étape à venir n’est affichée.</p>
+<p id="hemicycle"><b>Hémicycle :</b> « Voir le vote de chaque député » montre un point par député en
+ mandat le jour du vote, coloré selon son vote (pour, contre, abstention, ou n’a pas voté : absent
+ ou non-votant), avec les nombres correspondants. Ce n’est pas le plan exact des sièges : les
+ points sont rangés dans l’ordre des numéros de siège publiés par l’Assemblée, la gauche de
+ l’hémicycle à gauche de l’image ; un député sans numéro de siège est rangé avec son groupe.
+ Le député de la fiche est entouré.</p>
 <p>Médiane actuelle des députés en exercice : {moy('solennels')}.</p>
 
 <h2 id="tous-scrutins">Pourquoi le taux « tous scrutins » est bas</h2>
@@ -920,6 +933,28 @@ def exemple_lettre(exemple):
  <a href="methodologie.html#lettre">Méthodologie</a>.</p>"""
 
 
+def dessiner_hemicycles(db, deputes, dossier):
+    """Dessine une fois, dans hemicycle/<numéro>.svg, chaque scrutin solennel
+    affiché sur au moins une fiche. Renvoie {numéro: {positions, compte,
+    diametre}} pour que chaque fiche entoure son député."""
+    numeros = set()
+    for d in deputes:
+        numeros.update(v["numero"] for v in fiche.votes_solennels(db, d["acteur_uid"]))
+    os.makedirs(os.path.join(dossier, "hemicycle"), exist_ok=True)
+    resultat = {}
+    for numero in sorted(numeros):
+        s = db.execute("SELECT uid, date FROM scrutins WHERE numero = ?", (numero,)).fetchone()
+        if not s:
+            continue
+        svg, positions, compte, diametre = hemicycle.dessiner(
+            hemicycle.composition(db, s["uid"], s["date"]))
+        with open(os.path.join(dossier, "hemicycle", f"{numero}.svg"), "w",
+                  encoding="utf-8") as f:
+            f.write(svg)
+        resultat[numero] = {"positions": positions, "compte": compte, "diametre": diametre}
+    return resultat
+
+
 def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None,
             hebergeur=None, sauvegarde_distante=False, exemple=None):
     """editeur : nom de l'éditeur du site. S'il est fourni, la page Mentions
@@ -975,9 +1010,11 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
         f"Pourquoi suivre son député ? · {NOM_SITE}",
         "Une Assemblée sans majorité absolue : ce que fait chaque député compte.",
         pourquoi(db), "", fraicheur, mentions))
+    hemicycles = dessiner_hemicycles(db, deputes, dossier)
+    journal(f"{len(hemicycles)} hémicycles dessinés")
     for d in deputes:
         titre, description, contenu = fiche.corps(db, d["acteur_uid"], racine="../",
-                                                  api_url=api_url)
+                                                  api_url=api_url, hemicycles=hemicycles)
         ecrire(chemins[d["acteur_uid"]],
                page(f"{titre} · {NOM_SITE}", description, contenu, "../", fraicheur, mentions))
     journal(f"{len(deputes)} fiches écrites dans {dossier}")
