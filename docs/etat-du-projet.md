@@ -92,7 +92,7 @@ Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment
 toute proposition antérieure.
 
 - **29/11/2026** — Page « Présidentielle 2027 : dates, dissolution et
-  législatives » (, ),
+  législatives » (`presidentielle-legislatives-2027.html`, `collecte/elections.py`),
   lien « Élections 2027 » dans la navigation, liens depuis l'accueil et « Pourquoi ? ».
   Ton « humain » voulu par l'éditeur (accroches, questions), sans pronostic propre :
   deux scénarios (2029 sans dissolution, début juin 2027 au plus tôt avec), citation
@@ -102,7 +102,7 @@ toute proposition antérieure.
   carte électorale inchangée en 2027), LCP et Public Sénat (précédents 1981, 1988,
   1997). Composition de l'Assemblée et vote solennel le plus serré recalculés chaque
   jour. Illustrations dessinées pour le site (façade, frise, pictogrammes), aucune
-  image de tiers. Faits datés à revérifier : constante .
+  image de tiers. Faits datés à revérifier : constante `VERIFIE_LE`.
 - **29/11/2026** — Référencement (lot 2) : `llms.txt` généré avec le site
   (proposition llmstxt.org v2.1 du 28/11/2026, lue sur le dépôt GitHub de son
   auteur) : présentation du site, règles de lecture, pages générales, fiches des
