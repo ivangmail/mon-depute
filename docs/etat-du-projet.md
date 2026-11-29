@@ -95,7 +95,9 @@ toute proposition antérieure.
   repliable « Voir le vote de chaque député ») : notre propre dessin, un point par
   député en mandat le jour du vote, rangé dans l'ordre des sièges publiés par
   l'Assemblée, la gauche de l'hémicycle à gauche ; le député de la fiche entouré ;
-  légende chiffrée. Pas de reprise du plan du site de l'Assemblée (droits non
+  légende chiffrée. Version « B » choisie le 29/11/2026 : couleur officielle du
+  groupe du député le jour du vote, vote indiqué par la forme (plein, anneau,
+  moitié, petit point gris), fond toujours clair, décompte par groupe. Pas de reprise du plan du site de l'Assemblée (droits non
   vérifiés) ; pas d'hémicycle dans la lettre.
 - **29/11/2026** — Correction : le début d'un mandat de député est la date de
   prise de fonction publiée par l'Assemblée (et non la date de l'élection). Avant,

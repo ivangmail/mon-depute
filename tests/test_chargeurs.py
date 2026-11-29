@@ -874,8 +874,8 @@ class Hemicycle(unittest.TestCase):
                 db.execute("INSERT INTO mandats (uid, acteur_uid, type_organe, legislature,"
                            " date_debut) VALUES (?, ?, 'ASSEMBLEE', '17', '2024-07-18')",
                            ("M" + uid, uid))
-                db.execute("INSERT INTO deputes (acteur_uid, en_exercice, groupe_sigle,"
-                           " place_hemicycle) VALUES (?, 1, ?, ?)", (uid, groupe, place))
+                db.execute("INSERT INTO deputes (acteur_uid, en_exercice, groupe_uid, groupe_sigle,"
+                           " place_hemicycle) VALUES (?, 1, ?, ?, ?)", (uid, groupe, groupe, place))
                 if position:
                     db.execute("INSERT INTO votes VALUES ('S1', ?, ?, ?, 0)", (uid, groupe, position))
             # Un député arrivé après le vote n'y figure pas.
@@ -886,9 +886,21 @@ class Hemicycle(unittest.TestCase):
             # Du plus grand numéro de siège (gauche) au plus petit ; D, sans siège, prend
             # la médiane de son groupe (15), entre E (20) et C (10).
             self.assertEqual([d["acteur_uid"] for d in liste], ["A", "B", "E", "D", "C"])
-            svg, positions, compte, diametre = hemicycle.dessiner(liste)
+            db.executemany("INSERT INTO organes (uid, libelle, libelle_abrege, couleur) VALUES "
+                           "(?,?,?,?)", [("G1", "Groupe un", "G1", "#123456"),
+                                         ("G2", "Groupe deux", "G2", None)])
+            infos = hemicycle.groupes(db, [d["groupe_uid"] for d in liste])
+            self.assertEqual(infos["G2"][2], hemicycle.SANS_GROUPE)   # couleur absente
+            svg, positions, compte, diametre, par_groupe = hemicycle.dessiner(
+                liste, {g: i[2] for g, i in infos.items()})
             self.assertEqual(compte, {"pour": 1, "contre": 1, "abstention": 1, "sans": 2})
-            self.assertEqual(svg.count("<circle"), 5)
+            self.assertEqual([(g["uid"], g["compte"]["sans"]) for g in par_groupe],
+                             [("G1", 0), ("G2", 2)])
+            # Forme du vote : plein (pour), anneau (contre), moitié (abstention), gris.
+            self.assertIn('fill="#123456"/>', svg)
+            self.assertIn('fill="none" stroke="#123456"', svg)
+            self.assertEqual(svg.count("<path"), 1)
+            self.assertEqual(svg.count(f'fill="{hemicycle.GRIS}"'), 2)
             self.assertLess(positions["A"][0], positions["C"][0])   # A à gauche de C
             db.close()
 

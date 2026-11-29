@@ -125,8 +125,12 @@ details.hemi[open]{min-width:300px}.hemi figure{margin:8px 0 0}.hemi-cadre{posit
 .hemi-depute{position:absolute;aspect-ratio:1;border:2px solid var(--texte);border-radius:50%;
 transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--fond)}
 .hemi figcaption p{margin:6px 0 0;font-size:.85rem}
-.hemi-pour{color:#1a7f4b}.hemi-contre{color:#b3261e}.hemi-abstention{color:#c9971f}
-.hemi-sans{color:#a3a8b3}
+.hemi-cadre img{border-radius:6px}
+table.hemi-groupes{margin-top:6px;font-size:.8rem;width:auto}
+table.hemi-groupes th,table.hemi-groupes td{padding:3px 10px 3px 0;white-space:nowrap}
+table.hemi-groupes td:not(:first-child),table.hemi-groupes th:not(:first-child){text-align:right}
+.hemi-pastille{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.35em;
+vertical-align:-.05em;border:1px solid var(--trait)}
 details.parcours{margin:6px 0 0}details.parcours summary{font-weight:400;font-size:.85rem;
 color:var(--accent)}details.parcours p{margin:6px 0 0}
 ol.frise{list-style:none;padding:0;margin:8px 0 4px;display:flex;flex-wrap:wrap;gap:10px 16px;
@@ -407,8 +411,11 @@ def methodologie(db):
  dernière étape connue et les étapes déjà franchies, selon les règles de la lettre
  (<a href="#lettre">voir plus bas</a>) ; aucune étape à venir n’est affichée.</p>
 <p id="hemicycle"><b>Hémicycle :</b> « Voir le vote de chaque député » montre un point par député en
- mandat le jour du vote, coloré selon son vote (pour, contre, abstention, ou n’a pas voté : absent
- ou non-votant), avec les nombres correspondants. Ce n’est pas le plan exact des sièges : les
+ mandat le jour du vote, (pour, contre, abstention, ou n’a pas voté : absent
+ ou non-votant), avec les nombres correspondants. Chaque point prend la couleur officielle,
+ publiée par l’Assemblée, du groupe du député le jour du vote ; la forme dit son vote : plein
+ (pour), anneau (contre), à moitié plein (abstention), petit point gris (n’a pas voté). Un
+ tableau donne le décompte par groupe. Ce n’est pas le plan exact des sièges : les
  points sont rangés dans l’ordre des numéros de siège publiés par l’Assemblée, la gauche de
  l’hémicycle à gauche de l’image ; un député sans numéro de siège est rangé avec son groupe.
  Le député de la fiche est entouré.</p>
@@ -946,12 +953,18 @@ def dessiner_hemicycles(db, deputes, dossier):
         s = db.execute("SELECT uid, date FROM scrutins WHERE numero = ?", (numero,)).fetchone()
         if not s:
             continue
-        svg, positions, compte, diametre = hemicycle.dessiner(
-            hemicycle.composition(db, s["uid"], s["date"]))
+        deputes_du_vote = hemicycle.composition(db, s["uid"], s["date"])
+        infos = hemicycle.groupes(db, [d["groupe_uid"] for d in deputes_du_vote])
+        svg, positions, compte, diametre, par_groupe = hemicycle.dessiner(
+            deputes_du_vote, {g: i[2] for g, i in infos.items()})
         with open(os.path.join(dossier, "hemicycle", f"{numero}.svg"), "w",
                   encoding="utf-8") as f:
             f.write(svg)
-        resultat[numero] = {"positions": positions, "compte": compte, "diametre": diametre}
+        for g in par_groupe:
+            g["sigle"], g["libelle"], g["couleur"] = infos.get(
+                g["uid"], ("Sans groupe", "Sans groupe connu", hemicycle.SANS_GROUPE))
+        resultat[numero] = {"positions": positions, "compte": compte, "diametre": diametre,
+                            "groupes": par_groupe}
     return resultat
 
 

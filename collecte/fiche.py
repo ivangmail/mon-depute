@@ -9,7 +9,7 @@ from html import escape
 from . import etapes, indicateurs, portrait
 from .portrait import jour
 from .sources import LEGISLATURE
-from .hemicycle import CATEGORIES, LIBELLES
+from .hemicycle import CATEGORIES, LIBELLES, SYMBOLES as SYMBOLES_VOTE
 from .themes import THEMES
 
 URL_SCRUTIN = "https://www.assemblee-nationale.fr/dyn/" + LEGISLATURE + "/scrutins/{}"
@@ -289,8 +289,17 @@ def _hemicycle(v, acteur, nom, h, racine):
     if not h:
         return ""
     compte = h["compte"]
-    legende = " · ".join(f'<span class="hemi-{c}" aria-hidden="true">●</span> '
-                         f'{LIBELLES[c]} {compte[c]}' for c in CATEGORIES if compte[c])
+    legende = " · ".join(f'<span aria-hidden="true">{SYMBOLES_VOTE[c]}</span> {LIBELLES[c]} '
+                         f'{compte[c]}' for c in CATEGORIES if compte[c])
+    lignes = "".join(
+        f'<tr><td><span class="hemi-pastille" style="background:{escape(g["couleur"])}"'
+        f' aria-hidden="true"></span><abbr title="{escape(g["libelle"])}">'
+        f'{escape(g["sigle"])}</abbr></td>'
+        + "".join(f"<td>{g['compte'][c]}</td>" for c in CATEGORIES) + "</tr>"
+        for g in h.get("groupes") or [])
+    tableau = (f'<table class="hemi-groupes"><thead><tr><th>Groupe</th>'
+               + "".join(f"<th>{LIBELLES[c]}</th>" for c in CATEGORIES)
+               + f"</tr></thead><tbody>{lignes}</tbody></table>") if lignes else ""
     ici = h["positions"].get(acteur)
     position = {"pour": "pour", "contre": "contre", "abstention": "abstention"}.get(
         v["position"], "n’a pas voté")
@@ -302,9 +311,11 @@ def _hemicycle(v, acteur, nom, h, racine):
             f'{escape(", ".join(f"{compte[c]} {LIBELLES[c].lower()}" for c in CATEGORIES))}">'
             f'{rond}</div><figcaption><p>{legende}</p>'
             + (f'<p><b>{escape(nom)} : {position}</b> (point entouré).</p>' if ici else "")
-            + '<p class="doux">Chaque point est un député en mandat le jour du vote, rangé dans '
+            + tableau
+            + '<p class="doux">Chaque point est un député en mandat le jour du vote, à la couleur '
+              'de son groupe ce jour-là ; sa forme dit son vote. Les points sont rangés dans '
               'l’ordre des sièges publiés par l’Assemblée, la gauche de l’hémicycle à gauche ; '
-              'il n’est pas exactement à sa place.</p></figcaption></figure></details>')
+              'ils ne sont pas exactement à leur place.</p></figcaption></figure></details>')
 
 
 def _carte(valeur, libelle, detail=""):
