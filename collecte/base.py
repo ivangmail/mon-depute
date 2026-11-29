@@ -5,6 +5,7 @@ elles sont converties en JJ/MM/AAAA à l'affichage.
 """
 
 import sqlite3
+import sys
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS imports (
@@ -252,9 +253,32 @@ CREATE INDEX IF NOT EXISTS amendements_cosignataires_acteur
 """
 
 
-def ouvrir(chemin):
-    connexion = sqlite3.connect(chemin)
+ATTENTE = 600  # secondes : attente maximale quand un autre traitement écrit dans la base
+
+
+def _signaler_si_occupee(connexion, journal):
+    """Prévient quand un autre traitement (la collecte quotidienne, par exemple) est
+    en train d'écrire : la commande attend alors au plus ATTENTE secondes que la base
+    se libère, au lieu d'abandonner au bout de cinq secondes. La base est en mode
+    WAL : les lectures, elles, ne sont jamais bloquées."""
+    connexion.execute("PRAGMA busy_timeout = 0")
+    try:
+        connexion.execute("BEGIN IMMEDIATE")
+        connexion.rollback()
+    except sqlite3.OperationalError as erreur:
+        if "locked" not in str(erreur) and "busy" not in str(erreur):
+            raise
+        journal(f"[base] occupée par un autre traitement (par exemple la collecte quotidienne) :"
+                f" attente, {ATTENTE // 60} minutes au plus…")
+    finally:
+        connexion.execute(f"PRAGMA busy_timeout = {ATTENTE * 1000}")
+
+
+def ouvrir(chemin, journal=None):
+    connexion = sqlite3.connect(chemin, timeout=ATTENTE)
     connexion.row_factory = sqlite3.Row
+    _signaler_si_occupee(connexion, journal or (
+        lambda m: print(m, file=sys.stderr, flush=True)))
     connexion.execute("PRAGMA journal_mode = WAL")
     connexion.execute("PRAGMA synchronous = NORMAL")
     connexion.executescript(SCHEMA)

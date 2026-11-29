@@ -790,6 +790,39 @@ class Etapes(unittest.TestCase):
             db.close()
 
 
+class BaseOccupee(unittest.TestCase):
+    def test_attente_quand_un_autre_traitement_ecrit(self):
+        import sqlite3
+        import threading
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            chemin = os.path.join(tmp, "b.sqlite")
+            base.ouvrir(chemin).close()
+            autre = sqlite3.connect(chemin, check_same_thread=False)
+            autre.execute("BEGIN IMMEDIATE")              # un autre traitement écrit
+            threading.Timer(0.5, autre.rollback).start()  # puis libère la base
+            messages = []
+            db = base.ouvrir(chemin, journal=messages.append)
+            self.assertEqual(len(messages), 1)
+            self.assertIn("occupée par un autre traitement", messages[0])
+            db.execute("UPDATE imports SET charge_le = NULL")   # l'écriture passe ensuite
+            db.commit()
+            db.close()
+            # Base libre : aucun message.
+            messages = []
+            base.ouvrir(chemin, journal=messages.append).close()
+            self.assertEqual(messages, [])
+            # Toujours occupée après l'attente maximale : l'erreur remonte.
+            autre.execute("BEGIN IMMEDIATE")
+            with mock.patch.object(base, "ATTENTE", 1):
+                db = base.ouvrir(chemin, journal=lambda m: None)
+                with self.assertRaises(sqlite3.OperationalError):
+                    db.execute("UPDATE imports SET charge_le = NULL")
+                db.close()
+            autre.rollback()
+            autre.close()
+
+
 class Rattachements(unittest.TestCase):
     def test_lecture_application_et_controle(self):
         from collecte import rattachements
