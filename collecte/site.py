@@ -9,7 +9,7 @@ import json
 import os
 from html import escape
 
-from . import etranger, fiche, hemicycle, indicateurs, referencement, themes
+from . import elections, etranger, fiche, hemicycle, indicateurs, referencement, themes
 
 NOM_SITE = "Mon député"
 TITRE_ACCUEIL = "Mon député · l’activité de votre député à l’Assemblée nationale"
@@ -258,6 +258,7 @@ def page(titre, description, contenu, racine, fraicheur, mentions=False, entete=
 <div class="bandeau">Données de l’Assemblée nationale à jour au {escape(fraicheur or 'date inconnue')}</div>
 <nav class="barre"><div><a class="marque" href="{accueil}">{escape(NOM_SITE)}</a>
 <a href="{accueil}">Trouver un député</a>
+<a href="{racine}{elections.CHEMIN}">Élections 2027</a>
 <a href="{racine}pourquoi.html">Pourquoi ?</a>
 <a href="{racine}methodologie.html">Méthodologie</a></div></nav>
 <main>{contenu}</main>
@@ -391,7 +392,8 @@ def accueil(deputes, chemins, lettre=False, exemple_lettre=False, apercu=None):
  contient un lien pour vous désabonner.</p></div>
 <a class="bouton" href="#adresse">Trouver mon député pour m’abonner</a>
 </section>""" if lettre else ""}
-<p class="petit"><a href="pourquoi.html">Pourquoi suivre son député ?</a></p>
+<p class="petit"><a href="pourquoi.html">Pourquoi suivre son député ?</a> ·
+ <a href="{elections.CHEMIN}">Présidentielle 2027 : faudra-t-il aussi réélire nos députés ?</a></p>
 <h2>Par nom ou département</h2>
 <form class="recherche" role="search" onsubmit="return false">
 <input id="q" type="search" autocomplete="off" aria-label="Rechercher un député"
@@ -834,7 +836,8 @@ def pourquoi(db):
  L’Assemblée actuelle est élue jusqu’en juin 2029 ({source("duree_mandat")}). Il n’y aura
  d’élections législatives en 2027 que si le Président élu dissout l’Assemblée (article 12 de la
  Constitution), et rien ne garantit qu’une majorité absolue en sortirait. Dans les deux cas,
- aucune loi ne sera votée sans les députés.</p>
+ aucune loi ne sera votée sans les députés.
+ <a href="{elections.CHEMIN}">Dates, dissolution, calendrier : tout comprendre</a>.</p>
 
 <h2>Ce que font les députés</h2>
 <p>Les députés proposent, amendent et votent la loi, et contrôlent le Gouvernement. Les textes
@@ -1063,7 +1066,7 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
         sommaire[chemin] = (titre.removesuffix(f" · {NOM_SITE}"), description)
         ecrire(chemin, page(titre, description, contenu, racine, fraicheur, mentions, entete))
 
-    ecrire("style.css", STYLE)
+    ecrire("style.css", STYLE + elections.STYLE)
     ecrire("recherche.js", RECHERCHE_JS)
     ecrire("favicon.svg", referencement.FAVICON_SVG)
     for statique in ("partage.png", "favicon.ico"):
@@ -1100,6 +1103,11 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
             "Une Assemblée sans majorité absolue : ce que fait chaque député compte.",
             pourquoi(db))
     hemicycles = dessiner_hemicycles(db, deputes, dossier)
+    deputes_2027, infos_2027 = elections.composition(db, aujourdhui)
+    ecrire(elections.DESSIN, elections.dessin(deputes_2027, infos_2027)[0])
+    publier(elections.CHEMIN, f"{elections.TITRE} · {NOM_SITE}", elections.DESCRIPTION,
+            elections.contenu(db, fraicheur, aujourdhui, SOURCES_POURQUOI,
+                              exemple_lettre=bool(api_url and exemple)))
     journal(f"{len(hemicycles)} hémicycles dessinés")
     en_exercice, anciens = [], []
     for d in deputes:
