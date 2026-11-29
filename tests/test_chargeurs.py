@@ -401,6 +401,30 @@ class Indicateurs(unittest.TestCase):
         self.assertIn(f"{chemins['PA3']}</loc><lastmod>2026-11-22</lastmod>", plan3)
         self.assertIn(f"{chemins['PA1']}</loc><lastmod>2026-11-20</lastmod>", plan3)
 
+    def test_page_elections_2027(self):
+        from collecte import elections
+        dossier = os.path.join(self.tmp.name, "site-2027")
+        site.generer(self.db, dossier, journal=lambda m: None, site_url="https://exemple.fr",
+                     aujourdhui="2026-11-20")
+        page = pathlib.Path(dossier, elections.CHEMIN).read_text(encoding="utf-8")
+        self.assertIn("faudra-t-il aussi réélire nos députés", page)
+        self.assertIn("18 avril 2027", page)
+        self.assertIn("2 mai 2027", page)
+        self.assertIn("15 mai 2027", page)
+        self.assertIn('class="facade"', page)
+        self.assertIn('class="calendrier"', page)
+        self.assertNotIn("À VÉRIFIER", page)
+        # Composition calculée : les 4 députés en mandat de la base de test.
+        self.assertIn("compte 4 députés en mandat", page)
+        self.assertIn("573 sièges vacants", page)
+        self.assertTrue(os.path.exists(os.path.join(dossier, elections.DESSIN)))
+        self.assertIn("répartis en 1\n groupe et des non-inscrits", page)
+        # Liens : navigation de toutes les pages, accueil, plan du site.
+        accueil = pathlib.Path(dossier, "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'<a href="{elections.CHEMIN}">Élections 2027</a>', accueil)
+        plan = pathlib.Path(dossier, "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn(elections.CHEMIN, plan)
+
     def test_accueil_avec_la_lettre_et_son_exemple(self):
         dossier = os.path.join(self.tmp.name, "site-lettre")
         exemple = {"html": "<table><tr><td>LETTRE</td></tr></table>", "debut": "09/11/2026",

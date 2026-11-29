@@ -47,8 +47,70 @@ SOURCES = {
                         "lassemblee-quels-sont-les-cinq-precedents-sous-la-ve-republique"),
 }
 
+# Illustrations dessinées pour le site (aucune image de tiers) : elles prennent les
+# couleurs du thème, clair ou sombre, par currentColor et les variables CSS.
+FACADE = """<svg class="facade" viewBox="0 0 320 210" role="img"
+ aria-label="La façade du Palais Bourbon, siège de l’Assemblée nationale (dessin)">
+<g style="fill:var(--accent)">
+<path d="M160 14 L300 62 H20 Z" opacity=".9"/>
+<path d="M160 28 L268 58 H52 Z" style="fill:var(--une-a)"/>
+<rect x="14" y="62" width="292" height="12" rx="2"/>
+<rect x="20" y="76" width="280" height="6" opacity=".55"/>
+""" + "".join(f'<rect x="{30 + i * 24.4:.1f}" y="84" width="12" height="92" rx="3" opacity=".85"/>'
+              for i in range(12)) + """
+<rect x="16" y="176" width="288" height="8" rx="2"/>
+<rect x="8" y="186" width="304" height="8" rx="2" opacity=".7"/>
+<rect x="0" y="196" width="320" height="8" rx="2" opacity=".5"/>
+<rect x="158" y="0" width="3" height="16"/>
+</g>
+<rect x="161" y="1" width="8" height="10" fill="#1d4e89"/><rect x="169" y="1" width="8"
+ height="10" fill="#fff" stroke="#ccc" stroke-width=".5"/><rect x="177" y="1" width="8"
+ height="10" fill="#c8102e"/>
+</svg>"""
+
+def _picto(chemin):
+    return ('<svg class="picto" viewBox="0 0 24 24" aria-hidden="true" fill="none"'
+            ' stroke="currentColor" stroke-width="1.8" stroke-linecap="round"'
+            f' stroke-linejoin="round">{chemin}</svg>')
+
+PICTO_URNE = _picto('<path d="M4 11h16v9H4z"/><path d="M9 11V4h6v7"/><path d="M8 15h8"/>')
+PICTO_CALENDRIER = _picto('<rect x="3" y="5" width="18" height="16" rx="2"/>'
+                          '<path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/>')
+PICTO_CARTE = _picto('<rect x="3" y="5" width="18" height="14" rx="2"/>'
+                     '<circle cx="9" cy="11" r="2"/><path d="M6 16c.8-1.6 5.2-1.6 6 0"/>'
+                     '<path d="M14 10h4M14 13h4"/>')
+PICTO_PROCURATION = _picto('<circle cx="8" cy="7" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6"/>'
+                           '<path d="M14 17h7M18 14l3 3-3 3"/>')
+PICTO_MONDE = _picto('<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/>'
+                     '<path d="M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/>')
+
 STYLE = """
 .dossier .une h1{font-size:2.1rem}
+.dossier .une{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.dossier .une > div{flex:1 1 420px;min-width:0}
+.facade{flex:0 1 260px;width:100%;max-width:300px;height:auto;margin:0 auto 18px}
+.picto{width:1.5em;height:1.5em;flex:none;color:var(--accent)}
+ul.pictos{list-style:none;padding:0}
+ul.pictos li{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px}
+.scenarios h3{display:flex;gap:8px;align-items:center}
+.scenarios .si{border-top-style:dashed}
+.citation{margin:10px 0 0;padding-left:10px;border-left:3px solid var(--trait);
+color:var(--doux);font-style:italic}
+ol.calendrier{list-style:none;padding:0;margin:20px 0 8px;display:grid;
+grid-template-columns:repeat(5,1fr);position:relative}
+ol.calendrier::before{content:"";position:absolute;left:10%;right:10%;top:11px;height:3px;
+background:var(--accent);opacity:.35}
+ol.calendrier li{position:relative;text-align:center;padding:0 6px}
+ol.calendrier li::before{content:"";display:block;width:22px;height:22px;margin:0 auto 8px;
+border-radius:50%;background:var(--accent);border:3px solid var(--fond);position:relative}
+ol.calendrier li.si::before{background:var(--fond);border:3px dashed var(--accent)}
+ol.calendrier b{display:block;font-size:1.05rem;color:var(--accent)}
+ol.calendrier span{display:block;font-size:.85rem;color:var(--doux);line-height:1.35}
+@media(max-width:640px){.facade{max-width:170px}
+ol.calendrier{grid-template-columns:1fr;gap:14px}
+ol.calendrier::before{left:10px;right:auto;top:6px;bottom:6px;width:3px;height:auto}
+ol.calendrier li{text-align:left;padding-left:36px}
+ol.calendrier li::before{position:absolute;left:0;top:0;margin:0}}
 .chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;
 margin:18px 0 6px}
 .chiffres div{background:var(--surface);border:1px solid var(--trait);border-radius:12px;
@@ -164,6 +226,7 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
                     if exemple_lettre else "")
     return f"""<div class="dossier">
 <div class="une">
+<div>
 <p class="surtitre">Élections 2027 · faits vérifiés le {VERIFIE_LE}</p>
 <h1>Présidentielle 2027 : faudra-t-il aussi réélire nos députés ?</h1>
 <p class="accroche">Au printemps 2027, les Français choisiront leur président. Mais une autre
@@ -177,13 +240,18 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
 <div class="actions" style="margin-bottom:20px"><a class="bouton plein" href="./">Trouver mon
  député</a></div>
 </div>
-
-<div class="chiffres">
-<div><b>18 avril 2027</b><span>1er tour de la présidentielle</span></div>
-<div><b>2 mai 2027</b><span>2d tour de la présidentielle</span></div>
-<div><b>2029</b><span>prochaines législatives, sauf dissolution</span></div>
-<div><b>{MAJORITE} sur {SIEGES}</b><span>sièges pour une majorité absolue</span></div>
+{FACADE}
 </div>
+
+<ol class="calendrier" aria-label="Le calendrier électoral">
+<li><b>18 avril 2027</b><span>1er tour de la présidentielle</span></li>
+<li><b>2 mai 2027</b><span>2d tour de la présidentielle</span></li>
+<li><b>15 mai 2027</b><span>entrée en fonctions du nouveau président</span></li>
+<li class="si"><b>Juin 2027&nbsp;?</b><span>législatives, seulement en cas de dissolution</span></li>
+<li><b>2029</b><span>législatives, sans dissolution</span></li>
+</ol>
+<p class="doux petit">Cercle plein : date prévue. Cercle en pointillés : seulement si le nouveau
+ président dissout l’Assemblée.</p>
 
 <h2>Présidentielle 2027 : quelles sont les dates&nbsp;?</h2>
 <p>Le premier tour aura lieu le <b>dimanche 18 avril 2027</b>, le second le <b>dimanche 2 mai
@@ -201,13 +269,16 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
 <p>La réponse honnête : on ne le sait pas encore. Deux scénarios sont possibles, et aucun n’est
  écrit d’avance.</p>
 <div class="scenarios">
-<div><h3>Sans dissolution</h3><p>Les prochaines élections législatives ont lieu en
+<div><h3>{PICTO_CALENDRIER} Sans dissolution</h3><p>Les prochaines élections législatives ont lieu en
  <b>2029</b>, au terme normal du mandat des députés ({_lien("dates")} ;
  {source("duree_mandat")}).</p></div>
-<div><h3>Avec une dissolution</h3><p>Les Français élisent de nouveaux députés <b>20 à 40 jours
+<div class="si"><h3>{PICTO_URNE} Avec une dissolution</h3><p>Les Français élisent de nouveaux députés <b>20 à 40 jours
  plus tard</b>. Si le nouveau président dissolvait l’Assemblée dès son entrée en fonctions, le
  15 mai, des législatives pourraient avoir lieu début juin 2027, un peu plus d’un mois après le
- second tour de la présidentielle ({_lien("monde_dates")}).</p></div>
+ second tour de la présidentielle ({_lien("monde_dates")}).</p>
+<p class="citation">« Quel que soit le résultat de l’élection présidentielle du printemps, tous
+ les députés s’attendent à une dissolution de l’Assemblée nationale dans la foulée », écrivait
+ Le Monde le 15/11/2026 ({_lien("monde_carte")}).</p></div>
 </div>
 
 <h3>Qu’est-ce qu’une dissolution&nbsp;?</h3>
@@ -252,8 +323,8 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
  milieu : il faut {MAJORITE} sièges pour une majorité absolue.</figcaption></figure>
 <p>Il faut {MAJORITE} voix pour faire une majorité absolue. Aujourd’hui, aucun groupe n’en est
  proche : le plus important, {escape(nom_premier)}, compte {n_premier} députés. L’Assemblée
- compte {en_mandat} députés en mandat, répartis en {groupes_constitues} groupes et des
- non-inscrits{f", et {vacants} sièges vacants" if vacants else ""}.</p>
+ compte {en_mandat} députés en mandat, répartis en {groupes_constitues}
+ {"groupe" if groupes_constitues == 1 else "groupes"} et des non-inscrits{f", et {vacants} sièges vacants" if vacants else ""}.</p>
 {_tableau(par_groupe, infos)}
 <p class="doux petit">Effectifs calculés à partir des données ouvertes de l’Assemblée nationale,
  à jour au {escape(fraicheur or "date inconnue")}. Ils évoluent au fil des démissions, des
@@ -265,17 +336,17 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
 <h2>Comment voter</h2>
 <p>Qu’il s’agisse de la présidentielle ou d’éventuelles législatives, une règle : ne pas
  attendre la dernière semaine.</p>
-<ul>
-<li><b>Être inscrit sur les listes électorales</b> : en ligne, en mairie ou par courrier, avant
+<ul class="pictos">
+<li>{PICTO_CARTE}<div><b>Être inscrit sur les listes électorales</b> : en ligne, en mairie ou par courrier, avant
  une date limite fixée pour chaque élection (par courrier, la mairie doit recevoir le dossier au
  plus tard le 6e vendredi avant le premier tour). À 18 ans, l’inscription est en principe
- automatique ({_lien("inscription")}).</li>
-<li><b>Voter par procuration</b> si vous êtes absent : en ligne sur Maprocuration puis au
+ automatique ({_lien("inscription")}).</div></li>
+<li>{PICTO_PROCURATION}<div><b>Voter par procuration</b> si vous êtes absent : en ligne sur Maprocuration puis au
  commissariat ou à la gendarmerie, ou entièrement en ligne avec une identité numérique certifiée
- France Identité ({_lien("procuration")}).</li>
-<li><b>Vous vivez à l’étranger&nbsp;?</b> Votre député dépend de la liste sur laquelle vous êtes
+ France Identité ({_lien("procuration")}).</div></li>
+<li>{PICTO_MONDE}<div><b>Vous vivez à l’étranger&nbsp;?</b> Votre député dépend de la liste sur laquelle vous êtes
  inscrit : choisissez votre pays sur la <a href="./">page d’accueil</a> (« J’habite à
- l’étranger »).</li>
+ l’étranger »).</div></li>
 </ul>
 
 <div class="appel-lettre">
