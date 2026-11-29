@@ -29,6 +29,14 @@ SOURCES = {
                     "https://www.service-public.gouv.fr/particuliers/vosdroits/F1367"),
     "procuration": ("Service-public, « Vote par procuration » (vérifié le 02/02/2026)",
                     "https://www.service-public.gouv.fr/particuliers/vosdroits/F1604"),
+    "monde_dates": ("Le Monde, « Présidentielle 2027 : les questions que soulève le choix"
+                    " des dates du scrutin » (01/07/2026)",
+                    "https://www.lemonde.fr/politique/article/2026/07/01/presidentielle-2027-"
+                    "les-questions-que-souleve-le-choix-des-dates-du-scrutin_6717597_823448.html"),
+    "monde_carte": ("Le Monde, « Elections législatives : le chantier sans cesse repoussé du"
+                    " redécoupage électoral » (15/11/2026)",
+                    "https://www.lemonde.fr/politique/article/2026/11/15/elections-legislatives-"
+                    "le-chantier-sans-cesse-repousse-du-redecoupage-electoral_6811034_823448.html"),
     "lcp_dissolutions": ("LCP, « Dissolution de l’Assemblée nationale : Emmanuel Macron"
                          " procède à la sixième dissolution depuis 1958 »",
                          "https://lcp.fr/actualites/dissolution-de-l-assemblee-nationale-"
@@ -180,7 +188,9 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
 <h2>Présidentielle 2027 : quelles sont les dates&nbsp;?</h2>
 <p>Le premier tour aura lieu le <b>dimanche 18 avril 2027</b>, le second le <b>dimanche 2 mai
  2027</b>. Dans certains territoires, on votera la veille, le samedi, pour tenir compte du
- décalage horaire ({_lien("dates")}).</p>
+ décalage horaire ({_lien("dates")}). Ces dates ont été arrêtées en conseil des ministres le
+ 01/07/2026. Le mandat d’Emmanuel Macron prend fin le 14 mai 2027 à minuit : son successeur
+ entrera en fonctions le 15 mai ({_lien("monde_dates")}).</p>
 <p>Emmanuel Macron ne pourra pas se représenter : la Constitution interdit d’exercer plus de
  deux mandats consécutifs (article 6, {source("constitution")}).</p>
 <p><b>Mais la présidentielle n’élit aucun député.</b> Le 2 mai 2027 au soir, l’Assemblée
@@ -195,8 +205,9 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
  <b>2029</b>, au terme normal du mandat des députés ({_lien("dates")} ;
  {source("duree_mandat")}).</p></div>
 <div><h3>Avec une dissolution</h3><p>Les Français élisent de nouveaux députés <b>20 à 40 jours
- plus tard</b>. Si le nouveau président dissolvait l’Assemblée dès son entrée en fonctions, des
- législatives pourraient donc avoir lieu dès juin 2027.</p></div>
+ plus tard</b>. Si le nouveau président dissolvait l’Assemblée dès son entrée en fonctions, le
+ 15 mai, des législatives pourraient avoir lieu début juin 2027, un peu plus d’un mois après le
+ second tour de la présidentielle ({_lien("monde_dates")}).</p></div>
 </div>
 
 <h3>Qu’est-ce qu’une dissolution&nbsp;?</h3>
@@ -221,6 +232,13 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
  donné la majorité à l’opposition. Et en 2024, les élections qui ont suivi la dissolution n’ont
  donné de majorité absolue à personne ({_lien("lcp_dissolutions")} ;
  {_lien("ps_dissolutions")}).</p>
+
+<h3>Et les circonscriptions&nbsp;?</h3>
+<p>Elles ne changeraient pas pour des législatives en 2027. La carte actuelle, redessinée en
+ 2009, repose sur la population de 2006 ; si des législatives avaient lieu en juin 2027, c’est
+ elle qui servirait. Un redécoupage, qui doit être voté par le Parlement, pourrait être un sujet
+ pour la législature suivante ({_lien("monde_carte")}). Votre adresse vous mène donc aujourd’hui
+ à la même circonscription qu’en 2024.</p>
 
 <h2>L’Assemblée d’aujourd’hui : aucune majorité absolue</h2>
 <figure class="hemi-majorite"><img src="{DESSIN}" width="600" height="312" alt="Hémicycle de
@@ -293,6 +311,9 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
 <p>Presque : il doit consulter le Premier ministre et les présidents des deux assemblées, et ne
  peut pas dissoudre dans l’année qui suit des élections législatives provoquées par une
  dissolution (article 12 de la Constitution).</p>
+<h3>Les circonscriptions vont-elles changer avant les prochaines législatives&nbsp;?</h3>
+<p>Pas pour d’éventuelles législatives en 2027 : la carte de 2009 resterait en vigueur. Un
+ redécoupage pourrait être envisagé ensuite ; il devrait être voté par le Parlement.</p>
 <h3>Combien faut-il de députés pour avoir la majorité absolue&nbsp;?</h3>
 <p>{MAJORITE} sur {SIEGES}. Aujourd’hui, aucun groupe n’en dispose.</p>
 <h3>Mon député actuel sera-t-il candidat&nbsp;?</h3>
