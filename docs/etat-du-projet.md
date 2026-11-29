@@ -91,6 +91,12 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **29/11/2026** — Correction : le début d'un mandat de député est la date de
+  prise de fonction publiée par l'Assemblée (et non la date de l'élection). Avant,
+  66 députés en exercice entrés en cours de législature ou revenus du
+  Gouvernement se voyaient compter les scrutins tenus avant leur arrivée (par
+  exemple 3 sur 75 au lieu de 3 sur 3) ; médiane de participation aux scrutins
+  solennels d'environ 89 % à environ 91 %.
 - **29/11/2026** — Lettre : lien « L'interroger sur ce vote » sous chaque vote de
   « L'essentiel » et des votes contre la ligne du groupe, absences comprises ; il
   ouvre la fiche au bloc « Lui écrire » avec le message préparé (transmis dans

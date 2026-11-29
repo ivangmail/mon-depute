@@ -136,7 +136,7 @@ def charger_acteurs(db, chemins):
                     "INSERT OR REPLACE INTO mandats VALUES (?,?,?,?,?,?,?,?)",
                     (m.get("uid"), uid, _premier_organe(m),
                      m.get("typeOrgane"), val(m.get("legislature")),
-                     date(m.get("dateDebut")), date(m.get("dateFin")),
+                     _debut_mandat(m), date(m.get("dateFin")),
                      lire(m, "infosQualite", "codeQualite")))
                 _depute_depuis_mandat(db, uid, m)
     _rattacher_groupes(db)
@@ -160,8 +160,22 @@ def _mandats_anterieurs(db, chemin):
                     db.execute(
                         "INSERT OR IGNORE INTO mandats VALUES (?,?,?,?,?,?,?,?)",
                         (m.get("uid"), uid, _premier_organe(m), "ASSEMBLEE",
-                         val(m.get("legislature")), date(m.get("dateDebut")),
+                         val(m.get("legislature")), _debut_mandat(m),
                          date(m.get("dateFin")), lire(m, "infosQualite", "codeQualite")))
+
+
+def _debut_mandat(m):
+    """Début effectif d'un mandat. Pour un mandat de député, l'Assemblée publie
+    comme dateDebut la date de l'élection, y compris pour un suppléant entré en
+    cours de législature ou pour un député revenu du Gouvernement ; le jour où il
+    a commencé à siéger est mandature.datePriseFonction. Sans cette date, les
+    scrutins tenus avant son arrivée lui étaient comptés (corrigé le 29/11/2026)."""
+    debut = date(m.get("dateDebut"))
+    if m.get("typeOrgane") == "ASSEMBLEE":
+        prise = date(lire(m, "mandature", "datePriseFonction"))
+        if prise and (not debut or prise > debut):
+            return prise
+    return debut
 
 
 def _premier_organe(mandat):
@@ -173,7 +187,7 @@ def _premier_organe(mandat):
 def _depute_depuis_mandat(db, uid, m):
     if m.get("typeOrgane") != "ASSEMBLEE" or val(m.get("legislature")) != LEGISLATURE:
         return
-    debut, fin = date(m.get("dateDebut")), date(m.get("dateFin"))
+    debut, fin = _debut_mandat(m), date(m.get("dateFin"))
     existant = db.execute("SELECT date_debut, date_fin FROM deputes WHERE acteur_uid = ?",
                           (uid,)).fetchone()
     # Un député peut avoir plusieurs mandats dans la législature, parfois avec

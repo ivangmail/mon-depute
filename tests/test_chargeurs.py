@@ -75,6 +75,24 @@ class Chargeurs(unittest.TestCase):
                               d["num_departement"], d["num_circo"]),
                              (1, "PM2", "GT", "10", "2"))
 
+    def test_debut_du_mandat_a_la_prise_de_fonction(self):
+        # Suppléant entré en cours de législature : l'Assemblée publie comme début la
+        # date de l'élection, et la prise de fonction à part (cas d'Éric Gérard).
+        suppleant = mandat("PM5", "ASSEMBLEE", "PO0", "2024-07-07", None,
+                           mandature={"datePriseFonction": "2026-07-26",
+                                      "placeHemicycle": "480"}, **ELECTION)
+        self.charger_acteurs([acteur("PA5", "Éric", "Gérard", [suppleant])])
+        self.assertEqual(self.db.execute("SELECT date_debut FROM mandats WHERE uid = 'PM5'")
+                         .fetchone()[0], "2026-07-26")
+        self.assertEqual(self.db.execute("SELECT date_debut, place_hemicycle FROM deputes")
+                         .fetchone()[:], ("2026-07-26", "480"))
+        # Une prise de fonction antérieure ou absente ne change rien.
+        elu = mandat("PM6", "ASSEMBLEE", "PO0", "2024-07-07", None,
+                     mandature={"datePriseFonction": None}, **ELECTION)
+        self.charger_acteurs([acteur("PA6", "Ada", "Durand", [elu])])
+        self.assertEqual(self.db.execute("SELECT date_debut FROM mandats WHERE uid = 'PM6'")
+                         .fetchone()[0], "2024-07-07")
+
     def test_mandat_multi_organes_et_contacts(self):
         ministre = mandat("PM9", "MINISTERE", ["PO7", "PO8"], "2024-09-22")
         adresses = [{"uid": "AD1", "typeLibelle": "Mèl", "valElec": "a@exemple.fr"},

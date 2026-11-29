@@ -386,7 +386,9 @@ def methodologie(db):
 <p><b>Calcul :</b> nombre de scrutins solennels où le député a voté pour, contre ou s’est abstenu,
  divisé par le nombre de scrutins solennels tenus pendant qu’il siégeait.</p>
 <ul>
-<li>Les scrutins antérieurs à son arrivée ou postérieurs à son départ ne comptent pas.
+<li>Les scrutins antérieurs à son arrivée ou postérieurs à son départ ne comptent pas. Son
+ arrivée est la date de prise de fonction publiée par l’Assemblée : pour un suppléant entré en
+ cours de législature, ou un député revenu du Gouvernement, elle est postérieure à l’élection.
  Un passage au Gouvernement interrompt le mandat : cette période ne compte pas non plus.</li>
 <li>Un vote par délégation compte comme un vote : le député a confié sa voix à un collègue.</li>
 <li>Les positions « non-votant » ne comptent pas comme une participation.</li>
