@@ -17,6 +17,7 @@ DESCRIPTION = ("Présidentielle les 18 avril et 2 mai 2027, législatives en 202
                " dissolution : le calendrier expliqué, l’Assemblée d’aujourd’hui, et ce"
                " qu’a fait votre député.")
 VERIFIE_LE = "29/11/2026"   # date de la dernière vérification des faits datés
+PUBLIE_LE = "2026-11-29"
 SIEGES, MAJORITE = 577, 289
 DESSIN = "hemicycle/assemblee.svg"
 
@@ -137,6 +138,19 @@ border-radius:0 10px 10px 0}
 """
 
 
+def donnees(site_url):
+    """Données structurées (schema.org) : un article daté, publié par le site."""
+    j, m, a = VERIFIE_LE.split("/")
+    return {"@context": "https://schema.org", "@type": "Article",
+            "headline": "Présidentielle 2027 : faudra-t-il aussi réélire nos députés ?",
+            "description": DESCRIPTION, "inLanguage": "fr",
+            "datePublished": PUBLIE_LE, "dateModified": f"{a}-{m}-{j}",
+            "mainEntityOfPage": f"{site_url}/{CHEMIN}",
+            "image": f"{site_url}/partage.png",
+            "publisher": {"@type": "Organization", "name": "Mon député",
+                          "url": f"{site_url}/"}}
+
+
 def _lien(cle, sources=SOURCES):
     titre, url = sources[cle]
     return f'<a href="{escape(url)}" rel="noopener">{escape(titre)}</a>'
@@ -233,8 +247,8 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
  question se pose déjà : faudra-t-il, quelques semaines plus tard, élire aussi de nouveaux
  députés&nbsp;? Personne ne peut le dire aujourd’hui. Tout dépendra d’une décision, celle du
  prochain président.</p>
-<p class="accroche">Une chose est certaine : les 577 députés font les lois qui touchent votre
- quotidien : impôts, santé, travail, école… Et ceux qui siègent aujourd’hui sont peut-être ceux
+<p class="accroche">Une chose est certaine : les 577 députés écrivent et votent, avec les
+ sénateurs, les lois qui touchent votre quotidien : impôts, santé, travail, école… Et ceux qui siègent aujourd’hui sont peut-être ceux
  qui vous demanderont à nouveau votre voix, en 2027 ou en 2029. <b>Savez-vous ce qu’a fait le
  vôtre depuis 2024&nbsp;?</b></p>
 <div class="actions" style="margin-bottom:20px"><a class="bouton plein" href="./">Trouver mon
@@ -246,7 +260,7 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
 <ol class="calendrier" aria-label="Le calendrier électoral">
 <li><b>18 avril 2027</b><span>1er tour de la présidentielle</span></li>
 <li><b>2 mai 2027</b><span>2d tour de la présidentielle</span></li>
-<li><b>15 mai 2027</b><span>entrée en fonctions du nouveau président</span></li>
+<li><b>14 mai 2027</b><span>fin du mandat d’Emmanuel Macron, à minuit</span></li>
 <li class="si"><b>Juin 2027&nbsp;?</b><span>législatives, seulement en cas de dissolution</span></li>
 <li><b>2029</b><span>législatives, sans dissolution</span></li>
 </ol>
@@ -321,8 +335,8 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
  leur groupe."><figcaption class="doux petit">Chaque point est un député, à la couleur de son
  groupe, rangé dans l’ordre des sièges (la gauche de l’hémicycle à gauche). Le trait marque le
  milieu : il faut {MAJORITE} sièges pour une majorité absolue.</figcaption></figure>
-<p>Il faut {MAJORITE} voix pour faire une majorité absolue. Aujourd’hui, aucun groupe n’en est
- proche : le plus important, {escape(nom_premier)}, compte {n_premier} députés. L’Assemblée
+<p>Aucun groupe ne dispose de la majorité absolue, fixée à {MAJORITE} sièges : le premier,
+ {escape(nom_premier)}, compte {n_premier} députés. L’Assemblée
  compte {en_mandat} députés en mandat, répartis en {groupes_constitues}
  {"groupe" if groupes_constitues == 1 else "groupes"} et des non-inscrits{f", et {vacants} sièges vacants" if vacants else ""}.</p>
 {_tableau(par_groupe, infos)}
@@ -350,10 +364,9 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
 </ul>
 
 <div class="appel-lettre">
-<div><h2>Votre député : savez-vous ce qu’il a fait&nbsp;?</h2>
+<div><h2>Ne découvrez pas votre député pendant la campagne</h2>
 <p>Une élection, c’est quelques minutes dans l’isoloir pour juger des années de mandat. Pour
- voter en connaissance de cause, mieux vaut ne pas découvrir son député pendant la
- campagne.</p></div>
+ voter en connaissance de cause, mieux vaut savoir dès maintenant ce qu’il a fait.</p></div>
 <a class="bouton" href="./">Trouver mon député</a>
 </div>
 <p>Mon député rassemble ce que l’Assemblée publie, mais que personne n’a le temps de
@@ -361,12 +374,15 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
 <ul>
 <li><b>ses votes</b> sur les textes importants, et les fois où il s’est écarté de son groupe ;</li>
 <li><b>ses amendements</b> et ce qu’ils sont devenus ;</li>
-<li><b>ses interventions</b> en séance et <b>sa présence</b> en commission, comparées à celles des
- autres députés ;</li>
+<li><b>ses interventions</b> en séance et <b>sa présence</b> en commission, telle que
+ l’Assemblée l’enregistre, comparées à celles des autres députés ;</li>
 <li><b>une lettre</b>, chaque semaine ou chaque mois, centrée sur les sujets que vous
  choisissez ;</li>
 <li><b>la possibilité de lui écrire</b>, et de l’interroger sur un vote précis.</li>
 </ul>
+<p class="serre"><b>Vous n’êtes pas d’accord avec un vote&nbsp;?</b> Sur la fiche de votre député,
+ chaque vote important porte un lien « L’interroger sur ce vote » : un message prêt à compléter,
+ qui part de votre propre messagerie. Ce site ne le voit pas.</p>
 <p>Aucune note, aucun classement : des faits, tirés des données officielles, et la même règle
  pour tous les députés (<a href="methodologie.html">Méthodologie</a>).</p>
 <div class="actions"><a class="bouton plein" href="./">Trouver mon député</a>{lien_exemple}</div>
@@ -400,7 +416,8 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
  un lien vers chaque scrutin officiel.</p>
 <h3>Puis-je écrire à mon député&nbsp;?</h3>
 <p>Oui. Sa fiche donne son adresse officielle et vous aide à rédiger le message, qui part de
- votre propre messagerie.</p>
+ votre propre messagerie. Sous chaque vote important, le lien « L’interroger sur ce vote »
+ prépare un message sur ce vote précis.</p>
 </div>
 <p class="doux petit">Faits juridiques et dates vérifiés le {VERIFIE_LE}. Ce site n’est pas un
  site officiel ; seuls les textes officiels font foi.</p>

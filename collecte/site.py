@@ -1107,7 +1107,8 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
     ecrire(elections.DESSIN, elections.dessin(deputes_2027, infos_2027)[0])
     publier(elections.CHEMIN, f"{elections.TITRE} · {NOM_SITE}", elections.DESCRIPTION,
             elections.contenu(db, fraicheur, aujourdhui, SOURCES_POURQUOI,
-                              exemple_lettre=bool(api_url and exemple)))
+                              exemple_lettre=bool(api_url and exemple)),
+            donnees=elections.donnees(site_url) if site_url else None, type_og="article")
     journal(f"{len(hemicycles)} hémicycles dessinés")
     en_exercice, anciens = [], []
     for d in deputes:

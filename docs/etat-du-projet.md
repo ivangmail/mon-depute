@@ -103,6 +103,10 @@ toute proposition antérieure.
   1997). Composition de l'Assemblée et vote solennel le plus serré recalculés chaque
   jour. Illustrations dessinées pour le site (façade, frise, pictogrammes), aucune
   image de tiers. Faits datés à revérifier : constante `VERIFIE_LE`.
+  V5 (relecture ChatGPT transmise par l'éditeur, 29/11/2026) : « aucun groupe ne
+  dispose de la majorité absolue », frise sur la fin du mandat (14 mai), « écrivent et
+  votent, avec les sénateurs », lien « L'interroger sur ce vote » mis en avant, bandeau
+  « Ne découvrez pas votre député pendant la campagne », données structurées Article.
 - **29/11/2026** — Référencement (lot 2) : `llms.txt` généré avec le site
   (proposition llmstxt.org v2.1 du 28/11/2026, lue sur le dépôt GitHub de son
   auteur) : présentation du site, règles de lecture, pages générales, fiches des
