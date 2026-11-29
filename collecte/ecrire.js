@@ -57,5 +57,15 @@
     }, echec);
   });
 
+  // Lien « L'interroger sur ce vote » d'une lettre : le message préparé arrive dans
+  // l'adresse de la page (?objet=…&texte=…#courrier). Il n'est placé que dans les
+  // champs, jamais interprété comme du HTML, et le visiteur le relit avant d'envoyer.
+  var recu = new URLSearchParams(window.location.search);
+  if (recu.get('objet') && recu.get('texte')) {
+    objet.value = recu.get('objet').slice(0, 300);
+    texte.value = recu.get('texte').slice(0, 4000);
+    retour.textContent = 'Le message a été préparé à partir de votre lettre. Complétez-le, puis choisissez comment l’envoyer.';
+  }
+
   actualiser();
 })();

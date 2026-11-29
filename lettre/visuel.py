@@ -133,7 +133,7 @@ def _bloc(contenu_html, haut=True):
 
 # ------------------------------------------------------------------- rubriques
 
-def _essentiel(l, phrases):
+def _essentiel(l, phrases, site_url=None):
     themes = l.get("themes") or {}
     blocs, absent = [], False
     for i, m in enumerate(l["majeurs"]):
@@ -185,8 +185,11 @@ def _essentiel(l, phrases):
             corps.append(_p(f"Sa position&nbsp; {pastille}"
                             + (f' <span style="color:{DOUX};font-size:14px">&nbsp;{_e(groupe)}</span>'
                                if groupe else ""), 14, TEXTE, "0 0 8px"))
+        interroger = contenu.lien_interroger(l, site_url, m)
         corps.append(_p(_lien("Voir le scrutin et le détail par groupe",
-                              fiche.URL_SCRUTIN.format(m["numero"])), 14, TEXTE, "0"))
+                              fiche.URL_SCRUTIN.format(m["numero"]))
+                        + (" · " + _lien("L’interroger sur ce vote", interroger, gras=True)
+                           if interroger else ""), 14, TEXTE, "0"))
         blocs.append(_bloc("".join(corps), haut=i > 0))
     notes = [p for p in phrases if not p.startswith("Les votes de la période")
              and not p.startswith("Pour une motion de censure")]
@@ -284,6 +287,18 @@ def _ou_en_sont(l, phrases, elements):
     return _carte("".join(corps))
 
 
+def _dissidents(l, phrases, elements, site_url):
+    """Votes contre la ligne du groupe, chacun suivi de « L'interroger sur ce vote »."""
+    corps = [_p(_e(p), 15) for p in phrases]
+    for i, ((texte, url), v) in enumerate(zip(elements, l.get("dissidents") or [])):
+        interroger = contenu.lien_interroger(l, site_url, v)
+        corps.append(_bloc(_p(_element(texte, url), 15, TEXTE, "0")
+                           + (_p(_lien("L’interroger sur ce vote", interroger, gras=True), 14,
+                                 TEXTE, "6px 0 0") if interroger else ""),
+                           haut=i > 0 or bool(phrases)))
+    return _carte("".join(corps))
+
+
 def _commission(l, phrases, elements):
     """Une case par réunion dotée d'une feuille de présence, puis la liste habituelle."""
     cellules = []
@@ -339,13 +354,15 @@ def html(l, site_url, lien_gestion, lien_desabonnement, contact=None):
         if titre == "En bref":
             lignes.append(_en_bref(phrases, elements))
         elif titre == "L'essentiel":
-            lignes.append(_essentiel(l, phrases))
+            lignes.append(_essentiel(l, phrases, site_url))
         elif titre == "Sa participation aux scrutins":
             lignes.append(_participation(l, phrases))
         elif titre == "Où en sont ces textes":
             lignes.append(_ou_en_sont(l, phrases, elements))
         elif titre == "En commission":
             lignes.append(_commission(l, phrases, elements))
+        elif titre == "Votes contre la ligne de son groupe":
+            lignes.append(_dissidents(l, phrases, elements, site_url))
         else:
             lignes.append(_generique(phrases, elements))
 

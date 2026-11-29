@@ -8,6 +8,7 @@ import datetime
 import re
 import statistics
 from html import escape
+from urllib.parse import quote, urlencode
 
 from collecte import etapes, fiche, indicateurs, libelles, site, themes
 from collecte.portrait import jour, ordinal
@@ -130,6 +131,23 @@ def textes_votes(l):
     groupes = votes_par_texte(l.get("autres_votes") or [], l.get("scrutins_par_texte") or [])
     avant = l.get("dossiers_en_avant") or set()
     return devant(groupes, LIMITE, lambda g: g["uid"] in avant)
+
+
+def lien_interroger(l, site_url, scrutin):
+    """Lien « L'interroger sur ce vote » : la fiche du député, au bloc « Lui écrire »,
+    avec le message préparé sur ce vote (le même que sur la fiche). Le message
+    voyage dans l'adresse, sans donnée personnelle ni suivi ; rien ne part sans
+    que le lecteur le complète et l'envoie de sa propre messagerie. None si le
+    député n'a pas de courriel publié."""
+    if not site_url or not l.get("courrier"):
+        return None
+    objet, texte = fiche.message_au_depute(
+        {"civilite": "Mme" if l["feminin"] else "M."},
+        {"num_circo": l["num_circo"], "departement": l["departement"]},
+        {"numero": scrutin["numero"], "date": scrutin["date"], "titre": scrutin["titre"],
+         "position": scrutin.get("position"), "censure": scrutin.get("censure")})
+    return (f"{site_url}/{l['chemin_fiche']}?"
+            + urlencode({"objet": objet, "texte": texte}, quote_via=quote) + "#courrier")
 
 
 def mettre_en_avant(l, choisis):
@@ -580,6 +598,9 @@ def composer(db, departement, circo, debut, fin, aujourdhui=None):
         ORDER BY r.debut""", bornes).fetchall()
     couleur = db.execute("SELECT couleur FROM organes WHERE uid = ?",
                          (d["groupe_uid"],)).fetchone()
+    # Le bloc « Lui écrire » de la fiche n'existe que si un courriel est publié.
+    courrier = fiche.adresse_officielle(db.execute(
+        "SELECT type, valeur FROM contacts WHERE acteur_uid = ?", (uid,)).fetchall())
     commission = db.execute("""
         SELECT sum(p.presence = 'présent'), count(*) FROM presences p
         JOIN reunions_comptees rc ON rc.uid = p.reunion_uid
@@ -595,6 +616,7 @@ def composer(db, departement, circo, debut, fin, aujourdhui=None):
         "depute": f"{d['prenom']} {d['nom']}", "feminin": d["civilite"] == "Mme",
         "groupe": d["groupe_libelle"], "sigle": d["groupe_sigle"],
         "couleur_groupe": couleur[0] if couleur and couleur[0] else None,
+        "courrier": bool(courrier),
         "departement": d["departement"], "num_departement": d["num_departement"],
         "num_circo": str(int(d["num_circo"])), "chemin_fiche": chemins[uid],
         "debut": debut, "fin": fin,
@@ -778,7 +800,7 @@ def rubriques(l, site_url=None):
         if len(textes) > LIMITE_AGENDA:
             elements.append((f"Et {_pluriel(len(textes) - LIMITE_AGENDA, 'autre texte', 'autres textes')}"
                              " inscrits à l'ordre du jour.", None))
-        if site_url and l.get("chemin_fiche"):
+        if site_url and l.get("chemin_fiche") and l.get("courrier", True):
             elements.append((lier("", f"Écrire à {'votre députée' if l['feminin'] else 'votre député'}"
                                   " avant le débat", ""),
                              f"{site_url}/{l['chemin_fiche']}#courrier"))
@@ -889,6 +911,7 @@ def rubriques(l, site_url=None):
 TAILLE_HTML_MAX = 90_000  # Gmail tronque les messages dont le HTML dépasse environ 100 Ko
 
 
+TITRES_INTERROGER = ("L'essentiel", "Votes contre la ligne de son groupe")
 LARGEUR_BARRE = 20  # caractères d'une barre de la version texte
 
 
@@ -939,8 +962,14 @@ def rendre(l, site_url, lien_gestion, lien_desabonnement, contact=None, visuel=T
             f'<br>Activité {escape(periode)}</p>']
     for titre, phrases, elements in rubriques(l, site_url):
         barres = barres_participation(l) if titre == "Sa participation aux scrutins" else []
+        # Dans la version texte, un lien court vers le bloc « Lui écrire » plutôt qu'un
+        # long lien par vote ; la version visuelle en met un sous chaque vote.
+        interroger = ([f"Pour {'la' if l['feminin'] else 'le'} questionner sur l'un de ces "
+                       f"votes, un message est prêt sur sa fiche : {lien_fiche}#courrier"]
+                      if titre in TITRES_INTERROGER and l.get("courrier") else [])
         texte += [titre.upper()] + phrases[:1] + barres + phrases[1:] + [
-            f"- {t.replace(MARQUE, '')}" + (f"\n  {u}" if u else "") for t, u in elements] + [""]
+            f"- {t.replace(MARQUE, '')}" + (f"\n  {u}" if u else "") for t, u in elements] \
+            + interroger + [""]
         html.append(f'<h2 style="font-size:16px;margin:22px 0 6px">{escape(titre)}</h2>')
         html += [f'<p style="margin:0 0 6px">{escape(p)}</p>' for p in phrases]
         if elements:

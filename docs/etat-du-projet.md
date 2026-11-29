@@ -91,6 +91,11 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **29/11/2026** — Lettre : lien « L'interroger sur ce vote » sous chaque vote de
+  « L'essentiel » et des votes contre la ligne du groupe, absences comprises ; il
+  ouvre la fiche au bloc « Lui écrire » avec le message préparé (transmis dans
+  le lien, sans suivi). Version texte : une ligne vers le bloc. Pas de lien sous
+  les amendements ni les interventions.
 - **26/11/2026** — Mise en avant des thèmes : les textes affichés dans une liste
   limitée (ordre du jour, votes texte par texte, « Où en sont ces textes »,
   amendements) sont choisis comme pour un abonné sans thème, puis seulement

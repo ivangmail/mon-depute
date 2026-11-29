@@ -159,8 +159,8 @@ def liens_envoi(adresse, objet, corps_message):
 def message_au_depute(acteur, depute, scrutin=None):
     """Objet et texte du message pré-rempli, à compléter par le visiteur.
 
-    scrutin : s'il est fourni (numero, date, titre, position), le message
-    rappelle le vote sur lequel porte la question.
+    scrutin : s'il est fourni (numero, date, titre, position, et censure pour une
+    motion de censure), le message rappelle le vote sur lequel porte la question.
     """
     femme = acteur["civilite"] == "Mme"
     salutation = "Madame la députée," if femme else "Monsieur le député,"
@@ -178,6 +178,10 @@ def message_au_depute(acteur, depute, scrutin=None):
             "abstention": f"vous vous êtes abstenu{e}",
             None: "vous n'avez pas pris part au vote",
         }.get(scrutin["position"], f"vous étiez noté{e} non-votant{e}")
+        if dict(scrutin).get("censure"):
+            # Seuls les votes pour une motion de censure sont recensés.
+            constat = ("vous avez voté la motion de censure" if scrutin["position"] == "pour"
+                       else "vous n'avez pas voté la motion de censure")
         objet = f"Votre vote du {jour(scrutin['date'])} (scrutin n° {scrutin['numero']})"
         lignes += [f"Lors du scrutin public n° {scrutin['numero']} du {jour(scrutin['date'])}, "
                    f"portant sur {(scrutin['titre'] or 'un texte').rstrip('. ')}, {constat}.",

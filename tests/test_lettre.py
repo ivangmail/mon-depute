@@ -373,6 +373,35 @@ class Lettre(unittest.TestCase):
         self.assertEqual(sorted(sans), sorted(avec))   # mêmes textes, seul l'ordre change
         self.assertNotIn(contenu.URL_DOSSIER.format("D9"), avec)  # hors des 8 premiers
 
+    def test_l_interroger_sur_ce_vote(self):
+        import sqlite3
+        from urllib.parse import parse_qs, urlsplit
+        db = sqlite3.connect(self.config.donnees)
+        db.row_factory = sqlite3.Row
+        lettre = contenu.composer(db, "10", "2", "2025-07-08", "2025-07-15")
+        self.assertFalse(lettre["courrier"])          # aucun courriel publié : pas de lien
+        self.assertIsNone(contenu.lien_interroger(lettre, "https://s.fr", lettre["majeurs"][0]))
+        db.execute("INSERT INTO contacts (acteur_uid, type, valeur) VALUES"
+                   " ('PA1', 'Mèl', 'ada.durand@assemblee-nationale.fr')")
+        lettre = contenu.composer(db, "10", "2", "2025-07-08", "2025-07-15")
+        db.close()
+        lien = contenu.lien_interroger(lettre, "https://s.fr", lettre["majeurs"][0])
+        adresse = urlsplit(lien)
+        self.assertEqual((adresse.path, adresse.fragment), ("/deputes/ada-durand.html", "courrier"))
+        champs = parse_qs(adresse.query)
+        self.assertEqual(champs["objet"], ["Votre vote du 10/07/2025 (scrutin n° 2)"])
+        self.assertIn("vous avez voté contre", champs["texte"][0])
+        self.assertIn("[Votre question sur ce vote]", champs["texte"][0])
+        # Motion de censure : seuls les votes pour sont recensés.
+        censure = {"numero": 9, "date": "2025-07-11", "titre": "la motion de censure",
+                   "position": None, "censure": True}
+        self.assertIn("vous n'avez pas voté la motion de censure", parse_qs(urlsplit(
+            contenu.lien_interroger(lettre, "https://s.fr", censure)).query)["texte"][0])
+        sujet, texte, html = contenu.rendre(lettre, "https://s.fr", "https://a/g", "https://a/d")
+        self.assertEqual(html.count("L’interroger sur ce vote"), len(lettre["majeurs"]))
+        self.assertIn("un message est prêt sur sa fiche : https://s.fr/deputes/ada-durand.html"
+                      "#courrier", texte)
+
     def test_barres_en_caracteres(self):
         self.assertEqual(contenu.barre_texte(0, 300), "░" * 20)
         self.assertEqual(contenu.barre_texte(1, 300), "█" + "░" * 19)   # jamais invisible
@@ -615,6 +644,10 @@ class Lettre(unittest.TestCase):
                         ("MC2", "C2", "2025-07-15", None)])
         db.executemany("INSERT INTO dossiers (uid, titre, commission_fond) VALUES (?,?,?)",
                        [("D1", "projet de loi eau", "C1"), ("D2", "projet de loi air", None)])
+        # Un courriel publié : sans lui, la fiche n'a pas de bloc « Lui écrire » et la
+        # lettre ne propose pas d'écrire.
+        db.execute("INSERT INTO contacts (acteur_uid, type, valeur) VALUES"
+                   " ('PA1', 'Mèl', 'ada.durand@assemblee-nationale.fr')")
         db.executemany("INSERT INTO reunions (uid, type, debut, etat) VALUES (?, 'seance', ?, ?)",
                        [("R1", "2025-07-16T15:00:00.000+02:00", "Confirmé"),
                         ("R2", "2025-07-17T15:00:00.000+02:00", "Supprimé"),

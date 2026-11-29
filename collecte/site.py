@@ -535,6 +535,12 @@ def methodologie(db):
  relu par l’éditeur du site avant d’être affiché, et le lien mène au dossier officiel. Les
  libellés sont publiés dans le fichier <code>collecte/libelles_textes.csv</code> du code
  source.</li>
+<li><b>L’interroger sur ce vote :</b> sous chaque vote de « L’essentiel » et des votes contre
+ la ligne de son groupe, y compris quand le député n’a pas pris part au vote. Le lien ouvre sa
+ fiche au bloc « Lui écrire », avec un message préparé : la circonscription, le scrutin, ce
+ qu’a fait le député, puis la question à compléter. Le message voyage dans le lien, sans
+ donnée personnelle ni suivi des clics ; il part de la messagerie du lecteur, qui le relit
+ avant de l’envoyer. Le lien n’est proposé que si un courriel du député est publié.</li>
 <li><b>À l’ordre du jour :</b> textes inscrits aux séances des sept jours qui suivent
  l’envoi, d’après l’agenda publié par l’Assemblée. Seuls les points confirmés de séances
  confirmées sont retenus ; l’agenda peut encore changer, et un texte inscrit n’est pas
