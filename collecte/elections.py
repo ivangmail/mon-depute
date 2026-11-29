@@ -38,11 +38,11 @@ SOURCES = {
                     "https://www.lemonde.fr/politique/article/2026/11/15/elections-legislatives-"
                     "le-chantier-sans-cesse-repousse-du-redecoupage-electoral_6811034_823448.html"),
     "lcp_dissolutions": ("LCP, « Dissolution de l’Assemblée nationale : Emmanuel Macron"
-                         " procède à la sixième dissolution depuis 1958 »",
+                         " procède à la sixième dissolution depuis 1958 » (10/06/2024)",
                          "https://lcp.fr/actualites/dissolution-de-l-assemblee-nationale-"
                          "emmanuel-macron-procede-a-la-sixieme-dissolution"),
     "ps_dissolutions": ("Public Sénat, « Dissolution de l’Assemblée : quels sont les cinq"
-                        " précédents sous la Ve République »",
+                        " précédents sous la Ve République ? » (10/06/2024)",
                         "https://www.publicsenat.fr/actualites/institutions/dissolution-de-"
                         "lassemblee-quels-sont-les-cinq-precedents-sous-la-ve-republique"),
 }
@@ -226,12 +226,16 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
 <h3>Ce que nous apprend l’histoire</h3>
 <p>Une dissolution juste après une présidentielle n’aurait rien d’inédit. François Mitterrand
  l’a fait deux fois, dès son élection en 1981 puis dès sa réélection en 1988, pour chercher une
- majorité à l’Assemblée. En 1981, il l’a obtenue ; en 1988, pas tout à fait : ses soutiens n’ont
- eu qu’une majorité relative <span class="alerte">À VÉRIFIER</span>.</p>
+ majorité à l’Assemblée, élue auparavant à droite. En 1981, les électeurs lui ont donné une
+ majorité absolue. En 1988, pas tout à fait : la gauche n’a obtenu que 275 sièges sur 575, une
+ majorité relative.</p>
 <p>Mais une dissolution n’est jamais une garantie. En 1997, celle décidée par Jacques Chirac a
- donné la majorité à l’opposition. Et en 2024, les élections qui ont suivi la dissolution n’ont
- donné de majorité absolue à personne ({_lien("lcp_dissolutions")} ;
- {_lien("ps_dissolutions")}).</p>
+ donné la majorité à l’opposition, et ouvert cinq ans de cohabitation. Et en 2024, les élections
+ qui ont suivi la dissolution n’ont donné de majorité absolue à personne.</p>
+<p>Depuis le passage au quinquennat, adopté par référendum en 2000, les législatives avaient
+ lieu quelques semaines après la présidentielle : c’était le cas en 2002, 2007, 2012, 2017 et
+ 2022. La dissolution de 2024 a rompu ce calendrier ; c’est pourquoi la question se pose en 2027
+ ({_lien("lcp_dissolutions")} ; {_lien("ps_dissolutions")}).</p>
 
 <h3>Et les circonscriptions&nbsp;?</h3>
 <p>Elles ne changeraient pas pour des législatives en 2027. La carte actuelle, redessinée en
