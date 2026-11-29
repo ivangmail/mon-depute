@@ -79,9 +79,9 @@ class Application:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>{escape(titre)}</title>
 <link rel="stylesheet" href="{escape(self.config.site_url)}/style.css"></head><body>
-<nav class="barre"><div><a class="marque" href="{escape(self.config.site_url)}/index.html">Mon député</a></div></nav>
+<nav class="barre"><div><a class="marque" href="{escape(self.config.site_url)}/">Mon député</a></div></nav>
 <main><h1>{escape(titre)}</h1>{corps}
-<p><a href="{escape(self.config.site_url)}/index.html">Retour au site</a></p></main></body></html>"""
+<p><a href="{escape(self.config.site_url)}/">Retour au site</a></p></main></body></html>"""
         return statut, [("Content-Type", "text/html; charset=utf-8"),
                         ("Cache-Control", "no-store"), ("Referrer-Policy", "no-referrer")], html
 

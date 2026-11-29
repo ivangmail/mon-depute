@@ -104,7 +104,7 @@ def publier(db, args):
                  editeur=os.environ.get("MD_EDITEUR"), contact=os.environ.get("MD_CONTACT"),
                  hebergeur=os.environ.get("MD_HEBERGEUR"),
                  sauvegarde_distante=bool(os.environ.get("MD_S3_ESPACE", "").strip()),
-                 exemple=exemple)
+                 exemple=exemple, site_url=os.environ.get("MD_SITE_URL"))
     print(f"[site] terminé en {time.time() - debut:.0f} s")
 
 

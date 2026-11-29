@@ -91,6 +91,16 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **29/11/2026** — Référencement (lot 1) : `sitemap.xml` et `robots.txt`
+  générés avec le site (`collecte/referencement.py`, adresse publique lue dans
+  `MD_SITE_URL`) ; date de chaque page dans le plan du site = date du dernier
+  changement réel de son contenu (empreintes dans `empreintes.json` du dossier du
+  site) ; tous les robots autorisés, y compris ceux des outils d'IA ; fiches des
+  anciens députés incluses ; adresse officielle (canonical) de chaque page,
+  l'accueil servi à `/` ; titre des fiches « Prénom Nom, députée du Rhône (3e
+  circ.) : votes et activité » ; aperçu de partage (image `partage.png`),
+  données structurées schema.org (WebSite, ProfilePage) et icône du site.
+  Sitemap soumis par l'éditeur dans Google Search Console.
 - **29/11/2026** — Français établis hors de France : « J'habite à l'étranger »
   propose le choix du pays de résidence (Code électoral, annexe « tableau n° 1
   ter », texte de 2009 relevé sur Légifrance par l'éditeur, transcrit dans
@@ -292,6 +302,11 @@ dans `/etc/systemd/system/` puis `systemctl daemon-reload`.)
   temps, images de partage, photo (droits À VÉRIFIER).
 - Cas à vérifier : texte sur les réseaux sociaux et les mineurs, promulgué après
   une décision « non conforme » du Conseil constitutionnel.
+- Référencement, suites possibles : page sur les prochaines législatives
+  (calendrier incertain, selon l'éditeur le 29/11/2026 : 2029 en principe après la
+  dissolution de 2024, 2027 si le président élu en 2027 dissout l'Assemblée ; à
+  rédiger au conditionnel), `llms.txt` (convention sans adoption établie), Bing
+  Webmaster Tools. Image de partage propre à chaque fiche : voir la refonte.
 - Licence du code : décision de l'éditeur attendue.
 - Étape 5b (questions publiques modérées) et 5c (réponse du député) : en attente
   d'un avis juridique. Étape 6 (débats en commission) : pas commencée.

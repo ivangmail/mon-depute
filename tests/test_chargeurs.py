@@ -328,7 +328,7 @@ class Indicateurs(unittest.TestCase):
         self.assertNotIn('class="apercu"', accueil)
         self.assertFalse(os.path.exists(os.path.join(dossier, "exemple-lettre.html")))
         # Éléments validés de l'accueil, conservés par la nouvelle présentation.
-        for attendu in ("<a class=\"marque\" href=\"index.html\">Mon député</a>",
+        for attendu in ("<a class=\"marque\" href=\"./\">Mon député</a>",
                         "service public de géocodage\n de l’IGN",
                         'id="etranger"', 'id="q"', 'id="g"', "Par nom ou département",
                         "Députés ayant quitté l’Assemblée", 'href="pourquoi.html"',
@@ -337,6 +337,58 @@ class Indicateurs(unittest.TestCase):
             self.assertIn(attendu, accueil)
         self.assertNotIn("Législatives-2027", accueil)
         self.assertNotIn("LÉGISLATIVES", accueil)
+
+    def test_site_sans_adresse_publique(self):
+        """Sans MD_SITE_URL : robots.txt sans plan du site, aucune adresse officielle."""
+        dossier = os.path.join(self.tmp.name, "site-sans-url")
+        site.generer(self.db, dossier, journal=lambda m: None)
+        self.assertFalse(os.path.exists(os.path.join(dossier, "sitemap.xml")))
+        robots = pathlib.Path(dossier, "robots.txt").read_text(encoding="utf-8")
+        self.assertIn("Disallow: /api/", robots)
+        self.assertNotIn("Sitemap:", robots)
+        accueil = pathlib.Path(dossier, "index.html").read_text(encoding="utf-8")
+        self.assertNotIn('rel="canonical"', accueil)
+        self.assertIn('href="favicon.svg"', accueil)
+        for statique in ("favicon.svg", "favicon.ico", "partage.png"):
+            self.assertTrue(os.path.exists(os.path.join(dossier, statique)))
+
+    def test_referencement(self):
+        dossier = os.path.join(self.tmp.name, "site-ref")
+        chemins = site.generer(self.db, dossier, journal=lambda m: None,
+                               site_url="https://exemple.fr/", aujourdhui="2026-11-20")
+        robots = pathlib.Path(dossier, "robots.txt").read_text(encoding="utf-8")
+        self.assertIn("User-agent: *", robots)
+        self.assertIn("Sitemap: https://exemple.fr/sitemap.xml", robots)
+        plan = pathlib.Path(dossier, "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("<url><loc>https://exemple.fr/</loc><lastmod>2026-11-20</lastmod>", plan)
+        self.assertNotIn("index.html", plan)
+        for chemin in chemins.values():  # anciens députés compris
+            self.assertIn(f"<loc>https://exemple.fr/{chemin}</loc>", plan)
+        self.assertIn("methodologie.html", plan)
+        accueil = pathlib.Path(dossier, "index.html").read_text(encoding="utf-8")
+        self.assertIn('<link rel="canonical" href="https://exemple.fr/">', accueil)
+        self.assertIn('"@type":"WebSite"', accueil)
+        self.assertIn('content="https://exemple.fr/partage.png"', accueil)
+        self.assertIn("<title>Mon député · l’activité de votre député", accueil)
+        page = pathlib.Path(dossier, chemins["PA3"]).read_text(encoding="utf-8")
+        self.assertIn(f'href="https://exemple.fr/{chemins["PA3"]}"', page)
+        self.assertIn('"@type":"ProfilePage"', page)
+        self.assertIn("assemblee-nationale.fr/dyn/deputes/PA3", page)
+        self.assertIn("<title>Zoé Petit, ", page)
+        self.assertIn(" : votes et activité · Mon député</title>", page)
+        self.assertIn("d’après les données de l’Assemblée nationale.", page)
+        # Le lendemain, rien n'a changé : les dates restent celles de la veille.
+        site.generer(self.db, dossier, journal=lambda m: None,
+                     site_url="https://exemple.fr", aujourdhui="2026-11-21")
+        plan2 = pathlib.Path(dossier, "sitemap.xml").read_text(encoding="utf-8")
+        self.assertEqual(plan, plan2)
+        # Une page modifiée prend la date du jour, les autres gardent la leur.
+        self.db.execute("UPDATE acteurs SET nom = 'Petit-Martin' WHERE uid = 'PA3'")
+        chemins = site.generer(self.db, dossier, journal=lambda m: None,
+                               site_url="https://exemple.fr", aujourdhui="2026-11-22")
+        plan3 = pathlib.Path(dossier, "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn(f"{chemins['PA3']}</loc><lastmod>2026-11-22</lastmod>", plan3)
+        self.assertIn(f"{chemins['PA1']}</loc><lastmod>2026-11-20</lastmod>", plan3)
 
     def test_accueil_avec_la_lettre_et_son_exemple(self):
         dossier = os.path.join(self.tmp.name, "site-lettre")
@@ -1113,3 +1165,36 @@ class Libelles(unittest.TestCase):
                     f.write(contenu)
         # Le fichier livré avec le code se lit sans erreur.
         self.assertTrue(libelles.lire())
+
+
+class Referencement(unittest.TestCase):
+    def test_article_des_departements(self):
+        from collecte import referencement as r
+        self.assertEqual(r.de_departement("Rhône"), "du Rhône")
+        self.assertEqual(r.de_departement("Gironde"), "de la Gironde")
+        self.assertEqual(r.de_departement("Ain"), "de l’Ain")
+        self.assertEqual(r.de_departement("Bouches-du-Rhône"), "des Bouches-du-Rhône")
+        self.assertEqual(r.de_departement("Paris"), "de Paris")
+        self.assertEqual(r.de_departement("Réunion"), "de La Réunion")
+        self.assertEqual(r.de_departement("Français établis hors de France"),
+                         "des Français établis hors de France")
+        self.assertIsNone(r.de_departement("Inconnu"))
+        self.assertEqual(len(r.ARTICLES), 107)  # départements et collectivités de la base
+
+    def test_titre_fiche(self):
+        from collecte import referencement as r
+        a = {"prenom": "Marie-Charlotte", "nom": "Garin", "civilite": "Mme"}
+        d = {"en_exercice": 1, "departement": "Rhône", "num_circo": 3}
+        self.assertEqual(r.titre_fiche(a, d),
+                         "Marie-Charlotte Garin, députée du Rhône (3e circ.) : votes et activité")
+        a = {"prenom": "Léo", "nom": "Martin", "civilite": "M."}
+        d = {"en_exercice": 0, "departement": "Ain", "num_circo": 1}
+        self.assertEqual(r.titre_fiche(a, d),
+                         "Léo Martin, ancien député de l’Ain (1re circ.) : votes et activité")
+        a2 = {"prenom": "Alexandra", "nom": "Martin (Gironde)", "civilite": "Mme"}
+        d2 = {"en_exercice": 1, "departement": "Gironde", "num_circo": 1}
+        self.assertTrue(r.titre_fiche(a2, d2).startswith(
+            "Alexandra Martin, députée de la Gironde (1re circ.)"))
+        d = {"en_exercice": 1, "departement": "Inconnu", "num_circo": 2}
+        self.assertEqual(r.titre_fiche(a, d),
+                         "Léo Martin, député (Inconnu, 2e circ.) : votes et activité")

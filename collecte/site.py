@@ -4,13 +4,17 @@ Le site est un simple dossier de fichiers HTML, régénéré après chaque mise 
 jour des données. Il peut être servi par n'importe quel hébergement.
 """
 
+import datetime
 import json
 import os
 from html import escape
 
-from . import etranger, fiche, hemicycle, indicateurs, themes
+from . import etranger, fiche, hemicycle, indicateurs, referencement, themes
 
 NOM_SITE = "Mon député"
+TITRE_ACCUEIL = "Mon député · l’activité de votre député à l’Assemblée nationale"
+DESCRIPTION_ACCUEIL = ("L’activité de chaque député à l’Assemblée nationale : votes, présence"
+                       " en commission, interventions, amendements, questions.")
 ICI = os.path.dirname(__file__)
 CONTOURS = os.path.join(ICI, "contours")
 
@@ -238,7 +242,10 @@ RECHERCHE_JS = """
 """
 
 
-def page(titre, description, contenu, racine, fraicheur, mentions=False):
+def page(titre, description, contenu, racine, fraicheur, mentions=False, entete=""):
+    """entete : balises ajoutées dans <head> (adresse officielle, aperçu de
+    partage, données structurées ; voir referencement)."""
+    accueil = racine or "./"
     lien_mentions = (f' · <a href="{racine}mentions-legales.html">Mentions légales</a>'
                      if mentions else "")
     return f"""<!doctype html>
@@ -246,10 +253,11 @@ def page(titre, description, contenu, racine, fraicheur, mentions=False):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(titre)}</title>
 <meta name="description" content="{escape(description)}">
+{entete}<link rel="icon" href="{racine}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{racine}style.css"></head><body>
 <div class="bandeau">Données de l’Assemblée nationale à jour au {escape(fraicheur or 'date inconnue')}</div>
-<nav class="barre"><div><a class="marque" href="{racine}index.html">{escape(NOM_SITE)}</a>
-<a href="{racine}index.html">Trouver un député</a>
+<nav class="barre"><div><a class="marque" href="{accueil}">{escape(NOM_SITE)}</a>
+<a href="{accueil}">Trouver un député</a>
 <a href="{racine}pourquoi.html">Pourquoi ?</a>
 <a href="{racine}methodologie.html">Méthodologie</a></div></nav>
 <main>{contenu}</main>
@@ -983,7 +991,7 @@ def exemple_lettre(exemple):
  {escape(exemple['compose_le'])}. Cet exemple est mis à jour chaque semaine. Chaque député en
  exercice a sa lettre, faite avec les mêmes règles.</p>
 <p><a class="bouton plein" href="{escape(exemple['chemin_fiche'])}#abonnement">Recevoir la lettre de
- ce député</a> <a class="bouton" href="index.html">Trouver votre député</a></p>
+ ce député</a> <a class="bouton" href="./">Trouver votre député</a></p>
 <div class="lettre-exemple">{exemple['html']}</div>
 <p class="doux petit">Les règles de la lettre sont décrites dans la
  <a href="methodologie.html#lettre">Méthodologie</a>.</p>"""
@@ -1018,66 +1026,100 @@ def dessiner_hemicycles(db, deputes, dossier):
 
 
 def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None,
-            hebergeur=None, sauvegarde_distante=False, exemple=None):
+            hebergeur=None, sauvegarde_distante=False, exemple=None, site_url=None,
+            aujourdhui=None):
     """editeur : nom de l'éditeur du site. S'il est fourni, la page Mentions
     légales est générée et liée depuis le pied de chaque page.
     exemple : lettre réelle à publier dans exemple-lettre.html (voir
-    exemple_lettre), seulement si le service d'abonnement est en place."""
+    exemple_lettre), seulement si le service d'abonnement est en place.
+    site_url : adresse publique du site (MD_SITE_URL). Sans elle, ni plan du
+    site ni adresse officielle des pages : il leur faut des adresses absolues."""
     api_url = (api_url or "").rstrip("/") or None
+    site_url = (site_url or "").rstrip("/") or None
+    aujourdhui = aujourdhui or datetime.date.today().isoformat()
     mentions = bool(editeur)
     fraicheur = fiche.date_source(l[0] for l in db.execute("SELECT last_modified FROM imports"))
     deputes = lister_deputes(db)
     os.makedirs(os.path.join(dossier, "deputes"), exist_ok=True)
 
     chemins = adresses_fiches(deputes)
+    empreintes = {}  # chemin -> empreinte du contenu, pour dater le plan du site
 
     def ecrire(chemin, contenu):
         with open(os.path.join(dossier, chemin), "w", encoding="utf-8") as f:
             f.write(contenu)
 
+    def publier(chemin, titre, description, contenu, racine="", donnees=None,
+                type_og="website"):
+        entete = ""
+        if site_url:
+            entete = referencement.balises(site_url, chemin, titre, description, type_og)
+            if donnees:
+                entete += referencement.json_ld(donnees)
+        # Le bandeau de fraîcheur, hors de <main>, change chaque jour : il n'entre
+        # pas dans l'empreinte, seul le contenu réel de la page compte.
+        empreintes[chemin] = referencement.empreinte(titre, description, contenu)
+        ecrire(chemin, page(titre, description, contenu, racine, fraicheur, mentions, entete))
+
     ecrire("style.css", STYLE)
     ecrire("recherche.js", RECHERCHE_JS)
+    ecrire("favicon.svg", referencement.FAVICON_SVG)
+    for statique in ("partage.png", "favicon.ico"):
+        with open(os.path.join(ICI, statique), "rb") as source, \
+                open(os.path.join(dossier, statique), "wb") as cible:
+            cible.write(source.read())
     for script in ("adresse.js", "abonnement.js", "ecrire.js"):
         with open(os.path.join(ICI, script), encoding="utf-8") as f:
             ecrire(script, f.read())
-    ecrire("confidentialite.html", page(
-        f"Confidentialité · {NOM_SITE}", "Ce que ce site reçoit, conserve, et ne conserve pas.",
-        confidentialite(api_url, editeur, contact, sauvegarde_distante), "", fraicheur,
-        mentions))
+    publier("confidentialite.html", f"Confidentialité · {NOM_SITE}",
+            "Ce que ce site reçoit, conserve, et ne conserve pas.",
+            confidentialite(api_url, editeur, contact, sauvegarde_distante))
     if mentions:
-        ecrire("mentions-legales.html", page(
-            f"Mentions légales · {NOM_SITE}", "Éditeur, hébergeur et sources du site.",
-            mentions_legales(editeur, contact, hebergeur or HEBERGEUR), "", fraicheur, mentions))
+        publier("mentions-legales.html", f"Mentions légales · {NOM_SITE}",
+                "Éditeur, hébergeur et sources du site.",
+                mentions_legales(editeur, contact, hebergeur or HEBERGEUR))
     os.makedirs(os.path.join(dossier, "circos"), exist_ok=True)
     for code, contenu in circonscriptions(deputes, chemins).items():
         ecrire(f"circos/{code}.json", json.dumps(contenu, ensure_ascii=False,
                                                  separators=(",", ":")))
-    ecrire("index.html", page(
-        NOM_SITE, "L’activité de chaque député à l’Assemblée nationale : votes, présence"
-        " en commission, interventions, amendements, questions.",
-        accueil(deputes, chemins, lettre=bool(api_url),
-                exemple_lettre=bool(api_url and exemple), apercu=exemple),
-        "", fraicheur, mentions))
+    publier("index.html", TITRE_ACCUEIL, DESCRIPTION_ACCUEIL,
+            accueil(deputes, chemins, lettre=bool(api_url),
+                    exemple_lettre=bool(api_url and exemple), apercu=exemple),
+            donnees=referencement.site_web(site_url) if site_url else None)
     if api_url and exemple:
-        ecrire("exemple-lettre.html", page(
-            f"Exemple de lettre · {NOM_SITE}",
-            "Une lettre réelle, telle que la reçoivent les abonnés.",
-            exemple_lettre(exemple), "", fraicheur, mentions))
+        publier("exemple-lettre.html", f"Exemple de lettre · {NOM_SITE}",
+                "Une lettre réelle, telle que la reçoivent les abonnés.",
+                exemple_lettre(exemple))
     elif os.path.exists(os.path.join(dossier, "exemple-lettre.html")):
         os.remove(os.path.join(dossier, "exemple-lettre.html"))
-    ecrire("methodologie.html", page(
-        f"Méthodologie · {NOM_SITE}", "Comment chaque indicateur est calculé, et ses limites.",
-        methodologie(db), "", fraicheur, mentions))
-    ecrire("pourquoi.html", page(
-        f"Pourquoi suivre son député ? · {NOM_SITE}",
-        "Une Assemblée sans majorité absolue : ce que fait chaque député compte.",
-        pourquoi(db), "", fraicheur, mentions))
+    publier("methodologie.html", f"Méthodologie · {NOM_SITE}",
+            "Comment chaque indicateur est calculé, et ses limites.", methodologie(db))
+    publier("pourquoi.html", f"Pourquoi suivre son député ? · {NOM_SITE}",
+            "Une Assemblée sans majorité absolue : ce que fait chaque député compte.",
+            pourquoi(db))
     hemicycles = dessiner_hemicycles(db, deputes, dossier)
     journal(f"{len(hemicycles)} hémicycles dessinés")
     for d in deputes:
-        titre, description, contenu = fiche.corps(db, d["acteur_uid"], racine="../",
+        uid = d["acteur_uid"]
+        titre, description, contenu = fiche.corps(db, uid, racine="../",
                                                   api_url=api_url, hemicycles=hemicycles)
-        ecrire(chemins[d["acteur_uid"]],
-               page(f"{titre} · {NOM_SITE}", description, contenu, "../", fraicheur, mentions))
+        donnees = None
+        if site_url:
+            acteur = db.execute("SELECT * FROM acteurs WHERE uid = ?", (uid,)).fetchone()
+            donnees = referencement.profil(site_url, chemins[uid], acteur, d,
+                                           fiche.URL_DEPUTE.format(uid))
+        publier(chemins[uid], f"{titre} · {NOM_SITE}", description, contenu, "../",
+                donnees, type_og="profile")
     journal(f"{len(deputes)} fiches écrites dans {dossier}")
+
+    ecrire("robots.txt", referencement.robots(site_url))
+    if site_url:
+        dates = referencement.dater(empreintes, referencement.lire_empreintes(dossier),
+                                    aujourdhui)
+        ecrire("sitemap.xml", referencement.plan_du_site(site_url, dates))
+        ecrire(referencement.EMPREINTES, json.dumps(dates, ensure_ascii=False, indent=0))
+        modifiees = sum(1 for e, j in dates.values() if j == aujourdhui)
+        journal(f"plan du site : {len(dates)} pages, dont {modifiees} nouvelles ou modifiées")
+    else:
+        journal("plan du site non généré : adresse publique du site inconnue (MD_SITE_URL)")
     return chemins

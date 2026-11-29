@@ -6,7 +6,7 @@ from urllib.parse import quote
 from email.utils import parsedate_to_datetime
 from html import escape
 
-from . import etapes, etranger, indicateurs, portrait
+from . import etapes, etranger, indicateurs, portrait, referencement
 from .portrait import jour
 from .sources import LEGISLATURE
 from .hemicycle import CATEGORIES, LIBELLES, SYMBOLES as SYMBOLES_VOTE
@@ -555,5 +555,6 @@ def corps(db, uid, racine="", api_url=None, hemicycles=None):
 <p><a href="{URL_DEPUTE.format(escape(uid))}" rel="noopener">Sa fiche officielle sur le site de l’Assemblée nationale</a></p>
 </section>
 """
-    description = phrases[0]
-    return nom, description, html
+    description = (phrases[0] + " Ses votes, ses interventions, ses amendements et ses"
+                   " questions, d’après les données de l’Assemblée nationale.")
+    return referencement.titre_fiche(a, d), description, html
