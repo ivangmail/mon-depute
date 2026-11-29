@@ -6,7 +6,7 @@ from urllib.parse import quote
 from email.utils import parsedate_to_datetime
 from html import escape
 
-from . import etapes, indicateurs, portrait
+from . import etapes, etranger, indicateurs, portrait
 from .portrait import jour
 from .sources import LEGISLATURE
 from .hemicycle import CATEGORIES, LIBELLES, SYMBOLES as SYMBOLES_VOTE
@@ -318,6 +318,24 @@ def _hemicycle(v, acteur, nom, h, racine):
               'ils ne sont pas exactement à leur place.</p></figcaption></figure></details>')
 
 
+def _pays_de_la_circonscription(d, racine):
+    """Pour un député des Français établis hors de France : les pays de sa
+    circonscription (tableau n° 1 ter du Code électoral)."""
+    if d["num_departement"] != etranger.DEPARTEMENT or not d["num_circo"]:
+        return ""
+    pays = etranger.pays_de(d["num_circo"])
+    if not pays:
+        return ""
+    liste = escape(", ".join(pays))
+    note = (f' <a href="{racine}methodologie.html#etranger">D’où vient cette liste</a>.')
+    if len(pays) <= 12:
+        return (f'<p class="petit">Sa circonscription regroupe les Français inscrits sur la liste '
+                f'électorale consulaire dans ces pays : {liste}.{note}</p>')
+    return (f'<details class="parcours"><summary>Les {len(pays)} pays de sa circonscription'
+            f'</summary><p class="petit">Français inscrits sur la liste électorale consulaire '
+            f'dans ces pays : {liste}.{note}</p></details>')
+
+
 def _carte(valeur, libelle, detail=""):
     return (f'<div class="carte"><b>{valeur}</b><span>{escape(libelle)}</span>'
             + (f'<small>{escape(detail)}</small>' if detail else "") + "</div>")
@@ -454,7 +472,7 @@ def corps(db, uid, racine="", api_url=None, hemicycles=None):
 </header>
 
 <section class="portrait"><p>{escape(' '.join(phrases[:2]))}</p>
-<p>{escape(' '.join(phrases[2:]))}</p></section>
+<p>{escape(' '.join(phrases[2:]))}</p>{_pays_de_la_circonscription(d, racine)}</section>
 
 <section>
 <h2>Ses votes</h2>

@@ -91,6 +91,15 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **29/11/2026** — Français établis hors de France : « J'habite à l'étranger »
+  propose le choix du pays de résidence (Code électoral, annexe « tableau n° 1
+  ter », texte de 2009 relevé sur Légifrance par l'éditeur, transcrit dans
+  `collecte/pays_etranger.csv`) ; six noms modernisés ; rattachements déduits et
+  signalés pour le Soudan du Sud, le Kosovo, le Bhoutan, la Corée du Nord et
+  Taïwan ; aucun pour les Territoires palestiniens ; phrase conditionnelle sur
+  l'inscription consulaire ou communale ; simple renvoi vers le Sénat et l'AFE
+  (sénateurs et conseillers non intégrés) ; pays de la circonscription sur la
+  fiche des 11 députés.
 - **29/11/2026** — Fiche : hémicycle sous chaque vote sur un texte entier (bloc
   repliable « Voir le vote de chaque député ») : notre propre dessin, un point par
   député en mandat le jour du vote, rangé dans l'ordre des sièges publiés par

@@ -8,7 +8,7 @@ import json
 import os
 from html import escape
 
-from . import fiche, hemicycle, indicateurs, themes
+from . import etranger, fiche, hemicycle, indicateurs, themes
 
 NOM_SITE = "Mon député"
 ICI = os.path.dirname(__file__)
@@ -75,6 +75,9 @@ border:1px solid var(--trait);background:var(--surface);color:var(--texte)}
 padding:18px 18px 12px;margin:24px 0}
 .bloc h2{margin:0 0 6px;padding:0;border:0;font-size:1.15rem}
 .bloc label{display:block;font-weight:600;margin-bottom:6px}
+#etranger-bloc{margin-top:14px;padding-top:12px;border-top:1px solid var(--trait)}
+#etranger-bloc select{width:100%;font:inherit;padding:10px 12px;border-radius:8px;
+border:1px solid var(--trait);background:var(--fond);color:var(--texte);margin-bottom:8px}
 .bloc input{width:100%;font:inherit;padding:10px 12px;border-radius:8px;
 border:1px solid var(--trait);background:var(--fond);color:var(--texte)}
 #suggestions{list-style:none;margin:6px 0 0;padding:0}
@@ -299,6 +302,33 @@ def _apercu(exemple):
 </aside>"""
 
 
+def _choix_du_pays(actifs, chemins):
+    """Choix du pays de résidence pour les Français établis hors de France, affiché
+    par « J'habite à l'étranger ». Les données (pays, circonscription, origine du
+    rattachement, et les 11 députés) sont dans la page : aucun appel extérieur."""
+    deputes = {str(int(d["num_circo"])): {"nom": f"{d['prenom']} {d['nom']}",
+                                          "groupe": d["groupe_sigle"] or "",
+                                          "lien": chemins[d["acteur_uid"]]}
+               for d in actifs if d["num_departement"] == etranger.DEPARTEMENT and d["num_circo"]}
+    options = "".join(
+        f'<option value="{escape(p["pays"])}" data-circo="{p["circo"] or ""}"'
+        f'{" data-deduit=" + chr(34) + "1" + chr(34) if p["source"].startswith("déduit") else ""}>'
+        f'{escape(p["pays"])}</option>' for p in etranger.lire())
+    return f"""<div id="etranger-bloc" hidden data-deputes="{escape(json.dumps(deputes, ensure_ascii=False))}">
+<label for="pays">Votre pays de résidence</label>
+<select id="pays"><option value="">Choisissez votre pays</option>{options}</select>
+<p class="doux petit">Si vous êtes inscrit sur la liste électorale consulaire, votre député est celui
+ de la circonscription des Français établis hors de France de votre pays de résidence. Si vous êtes
+ inscrit sur la liste électorale d’une commune en France, c’est le député de cette commune :
+ utilisez la recherche par adresse ci-dessus.
+ <a href="methodologie.html#etranger">D’où vient cette correspondance</a>.</p>
+<p class="doux petit">Les Français de l’étranger élisent aussi des sénateurs et des conseillers des
+ Français de l’étranger : voir le <a href="https://www.senat.fr/" rel="noopener">site du Sénat</a> et
+ celui de l’<a href="https://www.assemblee-afe.fr/" rel="noopener">Assemblée des Français de
+ l’étranger</a>.</p>
+</div>"""
+
+
 def accueil(deputes, chemins, lettre=False, exemple_lettre=False, apercu=None):
     """lettre : le service d'abonnement est en place ; exemple_lettre : la page
     exemple-lettre.html est publiée ; apercu : la lettre d'exemple (dict de
@@ -312,6 +342,7 @@ def accueil(deputes, chemins, lettre=False, exemple_lettre=False, apercu=None):
     exemple = (' <a href="exemple-lettre.html">Voir un exemple</a>.' if exemple_lettre
                else "")
     carte = _apercu(apercu) if (apercu and exemple_lettre) else ""
+    pays_etranger = _choix_du_pays(actifs, chemins)
     return f"""
 <div class="une{' avec-apercu' if carte else ''}">
 <div class="une-texte">
@@ -330,6 +361,7 @@ def accueil(deputes, chemins, lettre=False, exemple_lettre=False, apercu=None):
  des communes). Ce site ne la reçoit pas et ne conserve rien.
  <a href="methodologie.html#adresse">Comment la circonscription est trouvée</a>.
  <button class="lien" id="etranger" type="button">J’habite à l’étranger</button></p>
+{pays_etranger}
 </section>
 </div>
 {carte}
@@ -628,6 +660,23 @@ def methodologie(db):
 <li>Il n’existe pas de contours pour la Nouvelle-Calédonie, la Polynésie française,
  Wallis-et-Futuna, Saint-Barthélemy et Saint-Martin, ni pour les Français établis hors de France :
  la liste des députés est alors filtrée sur le territoire.</li>
+</ul>
+
+<h3 id="etranger">Français établis hors de France</h3>
+<p>« J’habite à l’étranger » propose de choisir son pays de résidence. La circonscription est
+ celle que donne le Code électoral (annexe « tableau n° 1 ter », en vigueur depuis le
+ 01/08/2009), relevé sur Légifrance le 29/11/2026 et publié dans le fichier
+ <code>collecte/pays_etranger.csv</code> du code source. Elle vaut pour les électeurs inscrits sur
+ la liste électorale consulaire ; un électeur inscrit sur la liste d’une commune en France vote
+ pour le député de cette commune.</p>
+<ul>
+<li>Le texte date de 2009 : les noms de six pays sont modernisés (Macédoine du Nord, Serbie et
+ Monténégro, Eswatini, Botswana, Burkina Faso, Saint-Siège), sans changer leur circonscription.</li>
+<li>Cinq territoires absents du texte sont rattachés par déduction, et le site le signale : le
+ Soudan du Sud (10ᵉ) et le Kosovo (7ᵉ), comme le territoire dont ils faisaient partie dans le
+ tableau ; le Bhoutan, la Corée du Nord et Taïwan (11ᵉ), comme tous leurs voisins.</li>
+<li>Pour les Territoires palestiniens, absents du texte, aucun rattachement n’est déduit : le site
+ invite à vérifier auprès du consulat.</li>
 </ul>
 
 <h2 id="limites">Limites connues</h2>

@@ -1,0 +1,204 @@
+# Circonscriptions législatives des Français établis hors de France, par pays de
+# résidence. Source : Code électoral, annexe « tableau n° 1 ter » (ordonnance
+# n° 2009-935 du 29/07/2009, en vigueur depuis le 01/08/2009), texte relevé sur
+# Légifrance le 29/11/2026. Colonne « source » : « tableau » (nom du texte),
+# « tableau : « … » » (nom modernisé ; le nom du texte est cité), « déduit : … »
+# (absent du texte, rattachement déduit, signalé au visiteur), ou circonscription
+# vide (absent du texte, non déduit). Choix validés par l'éditeur le 29/11/2026.
+pays;circonscription;source
+Afghanistan;11;tableau
+Afrique du Sud;10;tableau
+Albanie;7;tableau
+Algérie;9;tableau
+Allemagne;7;tableau
+Andorre;5;tableau
+Angola;10;tableau
+Antigua-et-Barbuda;2;tableau
+Arabie saoudite;10;tableau
+Argentine;2;tableau
+Arménie;11;tableau
+Australie;11;tableau
+Autriche;7;tableau
+Azerbaïdjan;11;tableau
+Bahamas;2;tableau
+Bahreïn;10;tableau
+Bangladesh;11;tableau
+Barbade;2;tableau
+Belgique;4;tableau
+Belize;2;tableau
+Bénin;10;tableau
+Bhoutan;11;déduit : absent du tableau ; pays voisins dans la 11e
+Biélorussie;11;tableau
+Birmanie;11;tableau
+Bolivie;2;tableau
+Bosnie-Herzégovine;7;tableau
+Botswana;10;tableau : « Bostwana »
+Brésil;2;tableau
+Brunei;11;tableau
+Bulgarie;7;tableau
+Burkina Faso;9;tableau : « Burkina »
+Burundi;10;tableau
+Cambodge;11;tableau
+Cameroun;10;tableau
+Canada;1;tableau
+Cap-Vert;9;tableau
+Chili;2;tableau
+Chine;11;tableau
+Chypre;8;tableau
+Colombie;2;tableau
+Comores;10;tableau
+Congo;10;tableau
+Corée du Nord;11;déduit : absent du tableau ; pays voisins dans la 11e
+Corée du Sud;11;tableau
+Costa Rica;2;tableau
+Côte d'Ivoire;9;tableau
+Croatie;7;tableau
+Cuba;2;tableau
+Danemark;3;tableau
+Djibouti;10;tableau
+Dominique;2;tableau
+Égypte;10;tableau : « Egypte »
+Émirats arabes unis;10;tableau : « Emirats arabes unis »
+Équateur;2;tableau : « Equateur »
+Érythrée;10;tableau : « Erythrée »
+Espagne;5;tableau
+Estonie;3;tableau
+Eswatini;10;tableau : « Swaziland »
+États-Unis;1;tableau : « Etats-Unis »
+Éthiopie;10;tableau : « Ethiopie »
+Fidji;11;tableau
+Finlande;3;tableau
+Gabon;10;tableau
+Gambie;9;tableau
+Géorgie;11;tableau
+Ghana;10;tableau
+Grèce;8;tableau
+Grenade;2;tableau
+Guatemala;2;tableau
+Guinée;9;tableau
+Guinée équatoriale;10;tableau
+Guinée-Bissau;9;tableau
+Guyana;2;tableau
+Haïti;2;tableau
+Honduras;2;tableau
+Hongrie;7;tableau
+Inde;11;tableau
+Indonésie;11;tableau
+Irak;10;tableau
+Iran;11;tableau
+Irlande;3;tableau
+Islande;3;tableau
+Israël;8;tableau
+Italie;8;tableau
+Jamaïque;2;tableau
+Japon;11;tableau
+Jordanie;10;tableau
+Kazakhstan;11;tableau
+Kenya;10;tableau
+Kirghizstan;11;tableau
+Kiribati;11;tableau
+Kosovo;7;déduit : partie de la Serbie dans le tableau de 2009
+Koweït;10;tableau
+Laos;11;tableau
+Lesotho;10;tableau
+Lettonie;3;tableau
+Liban;10;tableau
+Liberia;9;tableau
+Libye;9;tableau
+Liechtenstein;6;tableau
+Lituanie;3;tableau
+Luxembourg;4;tableau
+Macédoine du Nord;7;tableau : « ancienne République yougoslave de Macédoine »
+Madagascar;10;tableau
+Malaisie;11;tableau
+Malawi;10;tableau
+Maldives;11;tableau
+Mali;9;tableau
+Malte;8;tableau
+Maroc;9;tableau
+Marshall;11;tableau
+Maurice;10;tableau
+Mauritanie;9;tableau
+Mexique;2;tableau
+Micronésie;11;tableau
+Moldavie;11;tableau
+Monaco;5;tableau
+Mongolie;11;tableau
+Monténégro;7;tableau : « Serbie-et-Monténégro »
+Mozambique;10;tableau
+Namibie;10;tableau
+Nauru;11;tableau
+Népal;11;tableau
+Nicaragua;2;tableau
+Niger;9;tableau
+Nigéria;10;tableau
+Norvège;3;tableau
+Nouvelle-Zélande;11;tableau
+Oman;10;tableau
+Ouganda;10;tableau
+Ouzbékistan;11;tableau
+Pakistan;11;tableau
+Palaos;11;tableau
+Panama;2;tableau
+Papouasie-Nouvelle-Guinée;11;tableau
+Paraguay;2;tableau
+Pays-Bas;4;tableau
+Pérou;2;tableau
+Philippines;11;tableau
+Pologne;7;tableau
+Portugal;5;tableau
+Qatar;10;tableau
+République centrafricaine;10;tableau
+République démocratique du Congo;10;tableau
+République dominicaine;2;tableau
+République tchèque;7;tableau
+Roumanie;7;tableau
+Royaume-Uni;3;tableau
+Russie;11;tableau
+Rwanda;10;tableau
+Saint-Christophe-et-Niévès;2;tableau
+Saint-Marin;8;tableau
+Saint-Siège (Vatican);8;tableau : « Saint-Siège »
+Saint-Vincent-et-les-Grenadines;2;tableau
+Sainte-Lucie;2;tableau
+Salomon;11;tableau
+Salvador;2;tableau
+Samoa;11;tableau
+Sao Tomé-et-Principe;10;tableau
+Sénégal;9;tableau
+Serbie;7;tableau : « Serbie-et-Monténégro »
+Seychelles;10;tableau
+Sierra Leone;9;tableau
+Singapour;11;tableau
+Slovaquie;7;tableau
+Slovénie;7;tableau
+Somalie;10;tableau
+Soudan;10;tableau
+Soudan du Sud;10;déduit : partie du Soudan dans le tableau de 2009
+Sri Lanka;11;tableau
+Suède;3;tableau
+Suisse;6;tableau
+Suriname;2;tableau
+Syrie;10;tableau
+Tadjikistan;11;tableau
+Taïwan;11;déduit : absent du tableau ; pays voisins dans la 11e
+Tanzanie;10;tableau
+Tchad;10;tableau
+Territoires palestiniens;;absent du tableau : rattachement selon le consulat, non déduit
+Thaïlande;11;tableau
+Timor oriental;11;tableau
+Togo;10;tableau
+Tonga;11;tableau
+Trinité-et-Tobago;2;tableau
+Tunisie;9;tableau
+Turkménistan;11;tableau
+Turquie;8;tableau
+Tuvalu;11;tableau
+Ukraine;11;tableau
+Uruguay;2;tableau
+Vanuatu;11;tableau
+Venezuela;2;tableau
+Vietnam;11;tableau
+Yémen;10;tableau
+Zambie;10;tableau
+Zimbabwe;10;tableau

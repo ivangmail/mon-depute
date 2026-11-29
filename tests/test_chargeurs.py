@@ -905,6 +905,35 @@ class Hemicycle(unittest.TestCase):
             db.close()
 
 
+class FrancaisEtablisHorsDeFrance(unittest.TestCase):
+    def test_tableau_des_pays(self):
+        from collecte import etranger, fiche
+        pays = {p["pays"]: p for p in etranger.lire()}
+        self.assertEqual(len(pays), 196)
+        self.assertEqual(pays["Espagne"]["circo"], 5)
+        self.assertEqual((pays["Monténégro"]["circo"], pays["Serbie"]["circo"]), (7, 7))
+        self.assertTrue(pays["Kosovo"]["source"].startswith("déduit"))
+        self.assertIsNone(pays["Territoires palestiniens"]["circo"])
+        self.assertEqual(etranger.pays_de(6), ["Liechtenstein", "Suisse"])
+        self.assertEqual(sorted({p["circo"] for p in pays.values() if p["circo"]}),
+                         list(range(1, 12)))
+        with tempfile.TemporaryDirectory() as tmp:
+            for faute in ("Atlantide;12;tableau", "Atlantide;;déduit : x", "Atlantide;3;"):
+                chemin = os.path.join(tmp, "p.csv")
+                with open(chemin, "w", encoding="utf-8") as f:
+                    f.write("pays;circonscription;source\n" + faute + "\n")
+                with self.assertRaises(ValueError):
+                    etranger.lire(chemin)
+        # Fiche : liste courte en clair, liste longue repliée.
+        suisse = fiche._pays_de_la_circonscription({"num_departement": "099", "num_circo": "6"}, "")
+        self.assertIn("dans ces pays : Liechtenstein, Suisse.", suisse)
+        self.assertIn("Les 52 pays de sa circonscription",
+                      fiche._pays_de_la_circonscription({"num_departement": "099",
+                                                         "num_circo": "11"}, ""))
+        self.assertEqual(fiche._pays_de_la_circonscription({"num_departement": "75",
+                                                            "num_circo": "1"}, ""), "")
+
+
 class Rattachements(unittest.TestCase):
     def test_lecture_application_et_controle(self):
         from collecte import rattachements

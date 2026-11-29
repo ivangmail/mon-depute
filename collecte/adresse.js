@@ -332,8 +332,38 @@
     clearTimeout(minuteur);
     minuteur = setTimeout(suggerer, 250);
   });
+  // « J'habite à l'étranger » : choix du pays de résidence (tableau n° 1 ter du Code
+  // électoral, transcrit dans la page). Sans pays connu, la liste est filtrée sur
+  // les 11 députés des Français établis hors de France.
   var etranger = document.getElementById('etranger');
+  var blocEtranger = document.getElementById('etranger-bloc');
+  var pays = document.getElementById('pays');
+  var HORS_DE_FRANCE = 'Français établis hors de France';
   if (etranger) etranger.addEventListener('click', function () {
-    filtrerListe('Français établis hors de France');
+    if (!blocEtranger) { filtrerListe(HORS_DE_FRANCE); return; }
+    blocEtranger.hidden = false;
+    pays.focus();
+  });
+  if (pays) pays.addEventListener('change', function () {
+    var choix = pays.options[pays.selectedIndex];
+    if (!choix.value) { vider(resultat); return; }
+    var numero = choix.getAttribute('data-circo');
+    if (!numero) {
+      message('Ce territoire ne figure pas dans le tableau officiel des circonscriptions : votre ' +
+              'circonscription dépend du consulat où vous êtes inscrit. Voici les 11 députés des ' +
+              'Français établis hors de France ; vérifiez auprès de votre consulat.', 'alerte petit');
+      filtrerListe(HORS_DE_FRANCE);
+      return;
+    }
+    var deputes = JSON.parse(blocEtranger.getAttribute('data-deputes') || '{}');
+    vider(resultat);
+    resultat.appendChild(element('p', 'Votre député, si vous êtes inscrit au consulat (' +
+      choix.value + ') :', { class: 'doux petit' }));
+    resultat.appendChild(ligneDepute({ depute: deputes[numero] || null }, numero, HORS_DE_FRANCE));
+    if (choix.hasAttribute('data-deduit')) {
+      resultat.appendChild(element('p', 'Ce pays ne figure pas dans le tableau officiel de 2009 : ' +
+        'sa circonscription est déduite. Vérifiez auprès de votre consulat.', { class: 'alerte petit' }));
+    }
+    resultat.scrollIntoView({ block: 'nearest' });
   });
 })();
