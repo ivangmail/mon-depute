@@ -38,7 +38,7 @@ anonymes** (`lettre/abonnes.py`, table `compteurs` : une ligne par jour et par
 Confidentialité promet : « Sans compte · Sans cookie », et pour le courrier au
 député : « ce site ne le voit pas et n'en garde aucune trace ».
 
-### 1.1 Clics « Écrire à son député » / « L'interroger sur ce vote », par texte et par député — PRÊT (publiés, décision du 30/11/2026)
+### 1.1 Clics « Écrire à son député » / « L'interroger sur ce vote », par texte et par député — FAIT (30/11/2026 : fiche et page Statistiques)
 
 Demande : compter chaque clic, depuis le site ou la lettre, en ne gardant que le
 texte concerné et le député, pas l'utilisateur.
@@ -63,7 +63,7 @@ Challenge :
 Proposition : compteur agrégé, visible par l'éditeur seul dans le point du lundi
 au début ; publication éventuelle plus tard, avec un seuil (voir 1.3).
 
-### 1.2 Nombre de messages par utilisateur — PRÊT (version agrégée, moyenne publiée, décision du 30/11/2026)
+### 1.2 Nombre de messages par utilisateur — REPORTÉ (décision du 30/11/2026 : pas de compteur dans le navigateur pour l'instant)
 
 Demande : savoir combien de messages chaque utilisateur envoie, sans connaître les
 textes.

@@ -51,6 +51,18 @@ CREATE TABLE IF NOT EXISTS abonnes (
 
 -- Nombres par jour, sans aucune donnée personnelle : seul moyen de suivre les
 -- désabonnements, puisqu'un désabonnement efface la ligne de l'abonné.
+-- Clics sur un bouton d'envoi d'un message au député (« Écrire », « L'interroger
+-- sur ce vote ») : jour, député, scrutin (0 si aucun), origine. Rien d'autre :
+-- ni adresse IP, ni identifiant. Publiés de façon agrégée (décision du 30/11/2026).
+CREATE TABLE IF NOT EXISTS clics (
+    jour     TEXT NOT NULL,
+    depute   TEXT NOT NULL,
+    scrutin  INTEGER NOT NULL,
+    origine  TEXT NOT NULL,
+    nombre   INTEGER NOT NULL,
+    PRIMARY KEY (jour, depute, scrutin, origine)
+);
+
 CREATE TABLE IF NOT EXISTS compteurs (
     jour      TEXT NOT NULL,
     evenement TEXT NOT NULL,           -- inscription, confirmation, desabonnement
@@ -59,6 +71,7 @@ CREATE TABLE IF NOT EXISTS compteurs (
 );
 """
 EVENEMENTS = ("inscription", "confirmation", "desabonnement")
+ORIGINES = ("site", "lettre")
 
 
 def ouvrir(chemin):
@@ -80,6 +93,15 @@ def compter(db, evenement, instant=None):
     jour = (instant or maintenant()).date().isoformat()
     db.execute("INSERT INTO compteurs VALUES (?, ?, 1) ON CONFLICT (jour, evenement)"
                " DO UPDATE SET nombre = nombre + 1", (jour, evenement))
+
+
+def compter_clic(db, depute, scrutin, origine, instant=None):
+    """Ajoute 1 au compteur du jour de ce clic (aucune donnée personnelle)."""
+    if origine not in ORIGINES:
+        raise ValueError("origine inconnue")
+    jour = (instant or maintenant()).date().isoformat()
+    db.execute("INSERT INTO clics VALUES (?, ?, ?, ?, 1) ON CONFLICT (jour, depute, scrutin,"
+               " origine) DO UPDATE SET nombre = nombre + 1", (jour, depute, scrutin, origine))
 
 
 def maintenant():

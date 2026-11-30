@@ -5,6 +5,7 @@ limitation de débit se fait en mémoire, et s'efface au redémarrage.
 """
 
 import json
+import re
 import sqlite3
 import sys
 import time
@@ -18,6 +19,7 @@ from collecte.themes import THEMES
 TAILLE_MAX = 4096
 MULTIPLES = ("themes",)   # champs de formulaire à valeurs multiples (cases à cocher)
 LIMITE_PAR_IP = 10        # demandes d'abonnement par heure et par adresse IP
+LIMITE_CLICS_PAR_IP = 60  # clics comptés par heure et par adresse IP (au-delà : ignorés)
 REPONSE_NEUTRE = ("Si cette adresse est valide, un e-mail vient de lui être envoyé. "
                   "Cliquez sur le lien qu'il contient pour confirmer votre abonnement.")
 LIBELLES = {"hebdomadaire": "chaque mercredi, pour la semaine du lundi au dimanche précédents,",
@@ -29,6 +31,7 @@ class Application:
         self.config = config
         self.horloge = horloge
         self.demandes = {}  # adresse IP -> instants des dernières demandes
+        self.clics = {}     # adresse IP -> instants des derniers clics (en mémoire seulement)
 
     # ------------------------------------------------------------- outils
 
@@ -49,15 +52,17 @@ class Application:
             db.close()
         return (ligne[0], str(int(circo)), ligne[1]) if ligne else None
 
-    def _trop_de_demandes(self, ip):
+    def _trop_de_demandes(self, ip, registre=None, limite=LIMITE_PAR_IP):
+        registre = self.demandes if registre is None else registre
         instant = self.horloge()
-        recentes = [t for t in self.demandes.get(ip, []) if instant - t < 3600]
-        if len(recentes) >= LIMITE_PAR_IP:
-            self.demandes[ip] = recentes
+        recentes = [t for t in registre.get(ip, []) if instant - t < 3600]
+        if len(recentes) >= limite:
+            registre[ip] = recentes
             return True
-        self.demandes[ip] = recentes + [instant]
-        if len(self.demandes) > 10000:  # garde-fou mémoire
-            self.demandes = {k: v for k, v in self.demandes.items() if v and instant - v[-1] < 3600}
+        registre[ip] = recentes + [instant]
+        if len(registre) > 10000:  # garde-fou mémoire
+            for k in [k for k, v in registre.items() if not v or instant - v[-1] >= 3600]:
+                del registre[k]
         return False
 
     def _ip(self, environ):
@@ -95,6 +100,23 @@ class Application:
                           "député.</p>", "404 Not Found")
 
     # ------------------------------------------------------------- routes
+
+    def clic(self, champs, ip):
+        """Compte un clic sur un bouton d'envoi d'un message au député. L'adresse IP
+        sert seulement à limiter les abus, en mémoire ; elle n'est pas enregistrée."""
+        depute, scrutin = str(champs.get("depute", "")), str(champs.get("scrutin") or "0")
+        origine = champs.get("origine", "site")
+        if (not re.fullmatch(r"PA\d{1,9}", depute) or not scrutin.isdigit()
+                or len(scrutin) > 6 or origine not in abonnes.ORIGINES):
+            raise DemandeInvalide("Demande illisible.")
+        if not self._trop_de_demandes(ip, self.clics, LIMITE_CLICS_PAR_IP):
+            db = self._abonnes()
+            try:
+                with db:
+                    abonnes.compter_clic(db, depute, int(scrutin), origine)
+            finally:
+                db.close()
+        return "204 No Content", [("Cache-Control", "no-store")], ""
 
     def abonnement(self, champs, ip):
         if champs.get("site"):  # champ piège, invisible pour un humain
@@ -284,6 +306,8 @@ class Application:
                 statut, entetes, corps = "204 No Content", [], ""
             elif (methode, chemin) == ("GET", "/api/sante"):
                 statut, entetes, corps = self._json({"etat": "ok"})
+            elif (methode, chemin) == ("POST", "/api/clic"):
+                statut, entetes, corps = self.clic(self._champs(environ), self._ip(environ))
             elif (methode, chemin) == ("POST", "/api/abonnement"):
                 statut, entetes, corps = self.abonnement(self._champs(environ), self._ip(environ))
             elif (methode, chemin) == ("GET", "/api/confirmer"):

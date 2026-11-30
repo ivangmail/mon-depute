@@ -265,7 +265,8 @@ def page(titre, description, contenu, racine, fraicheur, mentions=False, entete=
 <footer><div>Source : Assemblée nationale, données ouvertes publiées sous Licence Ouverte
  (data.assemblee-nationale.fr). Ce site n’est pas un site officiel de l’Assemblée nationale.
  Seuls les documents officiels font foi.
- <a href="{racine}confidentialite.html">Confidentialité</a>{lien_mentions}</div></footer>
+ <a href="{racine}confidentialite.html">Confidentialité</a>
+ · <a href="{racine}statistiques.html">Statistiques</a>{lien_mentions}</div></footer>
 </body></html>
 """
 
@@ -928,6 +929,53 @@ def mentions_legales(editeur, contact, hebergeur):
 """
 
 
+def statistiques(db, abonnes, clics, nb_en_exercice):
+    """Page Statistiques : nombres agrégés, jamais de classement des députés
+    (« aucune note, aucun classement »). Les votes les plus sollicités ne sont
+    listés qu'au-dessus du seuil."""
+    seuil = abonnes_publics.SEUIL
+    total_abonnes = sum((abonnes or {}).values())
+    lignes = [f"<li><b>{abonnes_publics.nombre(total_abonnes)}</b> abonnés à la lettre "
+              f"(en moyenne, {abonnes_publics.moyenne_texte(total_abonnes / nb_en_exercice)}"
+              " par député en exercice).</li>"] if abonnes is not None and nb_en_exercice else []
+    votes = ""
+    if clics and clics["total"]:
+        n = clics["total"]
+        origine = clics["par_origine"]
+        lignes.append(
+            f"<li><b>{abonnes_publics.nombre(n)}</b> clics pour écrire à un député depuis le "
+            f"{fiche.jour(clics['debut'])} (en moyenne, "
+            f"{abonnes_publics.moyenne_texte(n / nb_en_exercice)} par député en exercice) : "
+            f"{abonnes_publics.nombre(origine.get('site', 0))} depuis le site, "
+            f"{abonnes_publics.nombre(origine.get('lettre', 0))} depuis la lettre.</li>")
+        retenus = sorted(((n, s) for s, n in clics["par_scrutin"].items() if n >= seuil),
+                         reverse=True)[:10]
+        if retenus:
+            titres = {r[0]: r for r in db.execute(
+                f"SELECT numero, date, titre FROM scrutins WHERE numero IN "
+                f"({','.join('?' * len(retenus))})", [s for _, s in retenus])}
+            elements = "".join(
+                f"<li>{n} clics · <a href=\"{URL_AN}/scrutins/{s}\">"
+                f"{escape(fiche.majuscule(titres[s][2] or f'Scrutin n° {s}'))}</a>"
+                f" ({fiche.jour(titres[s][1])})</li>" for n, s in retenus if s in titres)
+            votes = (f"<h2>Les votes sur lesquels on interroge le plus les députés</h2>"
+                     f"<p class=\"doux petit\">Clics sur « L’interroger sur ce vote », tous "
+                     f"députés confondus ; seuls les votes d’au moins {seuil} clics sont "
+                     f"listés.</p><ol>{elements}</ol>")
+    if not lignes:
+        lignes = ["<li>Aucune statistique pour l’instant.</li>"]
+    return f"""
+<h1>Statistiques</h1>
+<p class="portrait">Ce que les visiteurs font de ce site, en nombres seulement : aucune adresse,
+ aucun identifiant, et aucun classement des députés.</p>
+<ul>{''.join(lignes)}</ul>
+{votes}
+<p class="doux petit">En dessous de {seuil}, le site écrit « moins de {seuil} », pour qu’un petit
+ nombre ne permette pas de deviner qui a fait quoi. Un clic pour écrire ne prouve pas qu’un
+ message a été envoyé : le message part de la messagerie du visiteur, que ce site ne voit pas.
+ Voir aussi la page <a href="confidentialite.html">Confidentialité</a>.</p>"""
+
+
 def confidentialite(api_url, editeur=None, contact=None, sauvegarde_distante=False):
     responsable = ""
     if editeur:
@@ -965,6 +1013,11 @@ def confidentialite(api_url, editeur=None, contact=None, sauvegarde_distante=Fal
 <p>Vous disposez d’un droit d’accès, de rectification et d’effacement de ces données, et du droit
  d’introduire une réclamation auprès de la CNIL.</p>""".replace("{distante}", distante) \
         + responsable if api_url else ""
+    clics = ("""<p>Quand vous cliquez sur un bouton d’envoi, le site compte un clic : le député, le
+ vote concerné s’il y en a un, l’origine (le site ou la lettre) et le jour. Rien d’autre : ni
+ adresse IP, ni identifiant, ni cookie. Ces nombres sont publiés sur les fiches et sur la page
+ <a href="statistiques.html">Statistiques</a> ; en dessous de 5, le site écrit « moins de 5 ».
+ Un clic ne prouve pas qu’un message a été envoyé.</p>""" if api_url else "")
     return f"""
 <h1>Confidentialité</h1>
 <p class="portrait">Ce site se consulte sans compte et ne dépose aucun cookie.</p>
@@ -979,7 +1032,8 @@ def confidentialite(api_url, editeur=None, contact=None, sauvegarde_distante=Fal
 <p>Le bloc « Lui écrire » et les liens « L’interroger sur ce vote » préparent un message dans votre
  navigateur. Vous l’envoyez ensuite avec votre propre messagerie (Gmail, Outlook.com, Yahoo Mail,
  le logiciel de votre appareil) ou en le copiant. Il part de votre adresse, directement vers celle
- du député : ce site ne le voit pas, ne le transmet pas et n’en garde aucune trace.</p>
+ du député : ce site ne voit ni votre message ni votre adresse, et ne le transmet pas.</p>
+{clics}
 
 <h2>Les données sur les députés</h2>
 <p>Les informations affichées sur les députés (état civil, mandats, votes, contacts publics)
@@ -1034,7 +1088,7 @@ def dessiner_hemicycles(db, deputes, dossier):
 
 def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None,
             hebergeur=None, sauvegarde_distante=False, exemple=None, site_url=None,
-            aujourdhui=None, abonnes=None):
+            aujourdhui=None, abonnes=None, clics=None):
     """editeur : nom de l'éditeur du site. S'il est fourni, la page Mentions
     légales est générée et liée depuis le pied de chaque page.
     exemple : lettre réelle à publier dans exemple-lettre.html (voir
@@ -1042,7 +1096,8 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
     site_url : adresse publique du site (MD_SITE_URL). Sans elle, ni plan du
     site ni adresse officielle des pages : il leur faut des adresses absolues.
     abonnes : {(département, circonscription): abonnés actifs}
-    (abonnes_publics.par_circonscription) ; sans lui, rien n'est affiché."""
+    (abonnes_publics.par_circonscription) ; sans lui, rien n'est affiché.
+    clics : clics « Écrire » et « L'interroger » (abonnes_publics.clics)."""
     api_url = (api_url or "").rstrip("/") or None
     site_url = (site_url or "").rstrip("/") or None
     aujourdhui = aujourdhui or datetime.date.today().isoformat()
@@ -1122,12 +1177,17 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
     moyenne = total_abonnes / nb_en_exercice if nb_en_exercice else 0
     for d in deputes:
         uid = d["acteur_uid"]
-        suivi = None
+        suivi = sollicitations = None
+        if clics and clics["total"] and d["en_exercice"]:
+            sollicitations = abonnes_publics.phrase_clics(
+                clics["par_depute"].get(uid, 0), clics["total"] / nb_en_exercice,
+                clics["debut"])
         if total_abonnes and d["en_exercice"]:
             n = abonnes.get(abonnes_publics.cle(d["num_departement"], d["num_circo"]), 0)
             suivi = abonnes_publics.phrase(n, moyenne)
         titre, description, contenu = fiche.corps(db, uid, racine="../", api_url=api_url,
-                                                  hemicycles=hemicycles, suivi=suivi)
+                                                  hemicycles=hemicycles, suivi=suivi,
+                                                  sollicitations=sollicitations)
         donnees = None
         if site_url:
             acteur = db.execute("SELECT * FROM acteurs WHERE uid = ?", (uid,)).fetchone()
@@ -1143,6 +1203,9 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
         publier(chemins[uid], f"{titre} · {NOM_SITE}", description, contenu, "../",
                 donnees, type_og="profile")
     journal(f"{len(deputes)} fiches écrites dans {dossier}")
+    publier("statistiques.html", f"Statistiques · {NOM_SITE}",
+            "Abonnés et clics pour écrire aux députés, en nombres seulement.",
+            statistiques(db, abonnes, clics, nb_en_exercice))
 
     ecrire("robots.txt", referencement.robots(site_url))
     if site_url:

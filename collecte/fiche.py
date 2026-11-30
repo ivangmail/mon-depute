@@ -201,7 +201,8 @@ def _interroger(adresse, acteur, depute, scrutin):
     # Sans JavaScript, le lien ouvre la messagerie par défaut ; avec, le message
     # est préparé dans le bloc « Lui écrire », où l'on choisit sa messagerie.
     return (f' <a class="interroger" href="{escape(lien_courriel(adresse, objet, texte))}"'
-            f' data-objet="{escape(objet)}" data-texte="{escape(texte)}">'
+            f' data-objet="{escape(objet)}" data-texte="{escape(texte)}"'
+            f' data-scrutin="{escape(str(scrutin["numero"]))}">'
             "L’interroger sur ce vote</a>")
 
 
@@ -378,8 +379,10 @@ def formulaire_abonnement(nom, d, racine, api_url, suivi=None):
 """
 
 
-def corps(db, uid, racine="", api_url=None, hemicycles=None, suivi=None):
-    """Renvoie (titre, description, html du contenu principal)."""
+def corps(db, uid, racine="", api_url=None, hemicycles=None, suivi=None, sollicitations=None):
+    """Renvoie (titre, description, html du contenu principal). suivi et
+    sollicitations : phrases sur le nombre d'abonnés et de clics « Écrire » ou
+    « L'interroger » (collecte.abonnes_publics), ou None."""
     a = db.execute("SELECT * FROM acteurs WHERE uid = ?", (uid,)).fetchone()
     d = db.execute("SELECT * FROM deputes WHERE acteur_uid = ?", (uid,)).fetchone()
     i = indicateurs.pour_depute(db, uid)
@@ -423,9 +426,15 @@ def corps(db, uid, racine="", api_url=None, hemicycles=None, suivi=None):
     if adresse:
         objet, texte = message_au_depute(a, d)
         envois = liens_envoi(adresse, objet, texte)
-        ecrire = f"""<div class="bloc" id="courrier" data-adresse="{escape(adresse)}">
+        # data-api et data-depute : comptage des clics sur les boutons d'envoi
+        # (député, scrutin, origine), sans donnée personnelle.
+        compteur = (f' data-api="{escape(api_url)}" data-depute="{escape(uid)}"'
+                    if api_url else "")
+        ecrire = f"""<div class="bloc" id="courrier" data-adresse="{escape(adresse)}"{compteur}>
+{f'<p class="doux petit">{escape(sollicitations)}</p>' if sollicitations else ''}
 <p class="doux petit">Complétez le message, puis choisissez comment l’envoyer. Il part de votre propre
- messagerie, vers {escape(adresse)} : ce site ne le voit pas et n’en garde aucune trace.</p>
+ messagerie, vers {escape(adresse)} : ce site ne voit pas votre message.{
+ ' Il compte seulement le clic (député, vote, jour), sans rien savoir de vous.' if api_url else ''}</p>
 <label for="courrier-objet">Objet</label>
 <input id="courrier-objet" type="text" value="{escape(objet)}">
 <label for="courrier-texte">Message</label>

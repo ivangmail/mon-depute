@@ -1,7 +1,9 @@
 /* Rédaction d'un message au député, envoyé par la messagerie du visiteur.
 
-   Rien ne passe par le site : la page prépare seulement des liens vers la
-   messagerie choisie, ou copie le message dans le presse-papiers. */
+   Le message ne passe pas par le site : la page prépare seulement des liens vers
+   la messagerie choisie, ou copie le message dans le presse-papiers. Un clic sur
+   un bouton d'envoi est compté (député, scrutin éventuel, origine), sans cookie
+   ni identifiant (décision de l'éditeur du 30/11/2026). */
 (function () {
   'use strict';
   var bloc = document.getElementById('courrier');
@@ -11,6 +13,22 @@
   var texte = document.getElementById('courrier-texte');
   var retour = document.getElementById('courrier-retour');
   var e = encodeURIComponent;
+  // Contexte du comptage : vote concerné (0 : aucun) et origine du visiteur.
+  var contexte = { scrutin: '0', origine: 'site' };
+
+  function compter() {
+    if (!bloc.dataset.api || !bloc.dataset.depute || !navigator.sendBeacon) return;
+    var corps = 'depute=' + e(bloc.dataset.depute) + '&scrutin=' + e(contexte.scrutin) +
+      '&origine=' + e(contexte.origine);
+    try {
+      navigator.sendBeacon(bloc.dataset.api + '/api/clic',
+        new Blob([corps], { type: 'application/x-www-form-urlencoded' }));
+    } catch (erreur) { /* le comptage ne doit jamais gêner l'envoi */ }
+  }
+  ['envoi-gmail', 'envoi-outlook', 'envoi-yahoo', 'envoi-defaut', 'copier'].forEach(function (id) {
+    var bouton = document.getElementById(id);
+    if (bouton) bouton.addEventListener('click', compter);
+  });
 
   function lien(id, url) {
     var a = document.getElementById(id);
@@ -37,6 +55,7 @@
       evenement.preventDefault();
       objet.value = a.dataset.objet;
       texte.value = a.dataset.texte;
+      contexte.scrutin = /^\d{1,6}$/.test(a.dataset.scrutin || '') ? a.dataset.scrutin : '0';
       actualiser();
       retour.textContent = 'Le message a été préparé à partir de ce vote. Complétez-le, puis choisissez comment l’envoyer.';
       bloc.scrollIntoView({ block: 'start' });
@@ -61,6 +80,8 @@
   // l'adresse de la page (?objet=…&texte=…#courrier). Il n'est placé que dans les
   // champs, jamais interprété comme du HTML, et le visiteur le relit avant d'envoyer.
   var recu = new URLSearchParams(window.location.search);
+  if (recu.get('origine') === 'lettre') contexte.origine = 'lettre';
+  if (/^\d{1,6}$/.test(recu.get('scrutin') || '')) contexte.scrutin = recu.get('scrutin');
   if (recu.get('objet') && recu.get('texte')) {
     objet.value = recu.get('objet').slice(0, 300);
     texte.value = recu.get('texte').slice(0, 4000);

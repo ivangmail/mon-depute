@@ -438,6 +438,30 @@ class Indicateurs(unittest.TestCase):
         self.assertNotIn("personnes suivent", page)
         confidentialite = pathlib.Path(dossier, "confidentialite.html").read_text(encoding="utf-8")
         self.assertIn("Nombre d’abonnés publié", confidentialite)
+        # Clics « Écrire » et « L'interroger » : fiche et page Statistiques.
+        db = sqlite3.connect(chemin)
+        db.execute("CREATE TABLE clics (jour TEXT, depute TEXT, scrutin INTEGER, origine TEXT,"
+                   " nombre INTEGER)")
+        db.executemany("INSERT INTO clics VALUES (?,?,?,?,?)", [
+            ("2026-12-01", "PA1", 2, "lettre", 4), ("2026-12-02", "PA1", 2, "site", 3),
+            ("2026-12-02", "PA2", 0, "site", 1)])
+        db.commit()
+        db.close()
+        clics = abonnes_publics.clics(chemin)
+        self.assertEqual((clics["total"], clics["par_scrutin"], clics["debut"]),
+                         (8, {2: 7}, "2026-12-01"))
+        self.db.execute("INSERT INTO contacts (acteur_uid, type, valeur) VALUES"
+                        " ('PA1', 'Mèl', 'ada.durand@assemblee-nationale.fr')")
+        site.generer(self.db, dossier, journal=lambda m: None, api_url="https://x.fr",
+                     abonnes=comptes, clics=clics)
+        page = pathlib.Path(dossier, chemins["PA1"]).read_text(encoding="utf-8")
+        self.assertIn("7 clics pour lui écrire depuis le 01/12/2026", page)
+        self.assertIn('data-depute="PA1"', page)
+        stats = pathlib.Path(dossier, "statistiques.html").read_text(encoding="utf-8")
+        self.assertIn("<b>8</b> clics pour écrire à un député depuis le 01/12/2026", stats)
+        self.assertIn("moins de 5 depuis le site, moins de 5 depuis la lettre", stats)
+        self.assertIn("7 clics · <a", stats)
+        self.assertIn("aucun classement des députés", stats)
 
     def test_page_elections_2027(self):
         from collecte import elections

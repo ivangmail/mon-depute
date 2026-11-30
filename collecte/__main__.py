@@ -105,7 +105,8 @@ def publier(db, args):
                  hebergeur=os.environ.get("MD_HEBERGEUR"),
                  sauvegarde_distante=bool(os.environ.get("MD_S3_ESPACE", "").strip()),
                  exemple=exemple, site_url=os.environ.get("MD_SITE_URL"),
-                 abonnes=abonnes_publics.par_circonscription(os.environ.get("MD_ABONNES")))
+                 abonnes=abonnes_publics.par_circonscription(os.environ.get("MD_ABONNES")),
+                 clics=abonnes_publics.clics(os.environ.get("MD_ABONNES")))
     print(f"[site] terminé en {time.time() - debut:.0f} s")
 
 

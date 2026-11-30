@@ -1,4 +1,5 @@
-"""Nombre d'abonnés par circonscription, publié sur les fiches.
+"""Nombre d'abonnés par circonscription et nombre de clics « Écrire » ou
+« L'interroger », publiés sur les fiches et sur la page Statistiques.
 
 Lecture seule de la base des abonnés (MD_ABONNES) : seuls des nombres par
 circonscription en sortent, jamais une adresse. En dessous de SEUIL, le site écrit
@@ -48,3 +49,49 @@ def phrase(n, moyenne):
     moyenne_txt = f"{moyenne:.1f}".replace(".", ",").removesuffix(",0")
     return (f"{qui} son activité par e-mail (en moyenne, {moyenne_txt} par député"
             " en exercice).")
+
+
+def clics(chemin):
+    """Clics comptés par le service de la lettre (table clics) : dict avec
+    par_depute {acteur: n}, par_scrutin {numéro: n}, par_origine {origine: n},
+    total et debut (premier jour, AAAA-MM-JJ). None si rien n'est lisible."""
+    if not chemin or not os.path.exists(chemin):
+        return None
+    try:
+        db = sqlite3.connect(f"file:{chemin}?mode=ro", uri=True)
+        try:
+            lignes = db.execute("SELECT jour, depute, scrutin, origine, nombre FROM clics"
+                                ).fetchall()
+        finally:
+            db.close()
+    except sqlite3.Error:  # base antérieure au comptage des clics
+        return None
+    resultat = {"par_depute": {}, "par_scrutin": {}, "par_origine": {}, "total": 0,
+                "debut": min((l[0] for l in lignes), default=None)}
+    for jour, depute, scrutin, origine, n in lignes:
+        resultat["total"] += n
+        resultat["par_depute"][depute] = resultat["par_depute"].get(depute, 0) + n
+        if scrutin:
+            resultat["par_scrutin"][scrutin] = resultat["par_scrutin"].get(scrutin, 0) + n
+        resultat["par_origine"][origine] = resultat["par_origine"].get(origine, 0) + n
+    return resultat
+
+
+def nombre(n):
+    """« 12 », ou « moins de 5 » sous le seuil."""
+    return str(n) if n >= SEUIL else f"moins de {SEUIL}"
+
+
+def moyenne_texte(moyenne):
+    if moyenne < 1:
+        return "moins d’un"
+    return f"{moyenne:.1f}".replace(".", ",").removesuffix(",0")
+
+
+def phrase_clics(n, moyenne, debut):
+    """Phrase du bloc « Lui écrire » de la fiche."""
+    from .portrait import jour
+    quantite = nombre(n)
+    return (f"{quantite[0].upper() + quantite[1:]} clics pour lui écrire depuis le"
+            f" {jour(debut)} (en moyenne, {moyenne_texte(moyenne)} par député en exercice)."
+            " Un clic ne prouve pas qu’un message est parti.")

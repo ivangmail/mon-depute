@@ -100,6 +100,17 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **30/11/2026** — Clics « Écrire » et « L'interroger » comptés et publiés (choix de
+  l'éditeur : 1 a, seuil 5, moyenne par utilisateur reportée) : un clic sur un bouton
+  d'envoi (Gmail, Outlook.com, Yahoo Mail, logiciel de l'appareil, copier) envoie au
+  service `/api/clic` le député, le vote éventuel et l'origine (site ou lettre),
+  comptés par jour dans la table `clics` de la base des abonnés, sans adresse IP ni
+  identifiant ni cookie (limite anti-abus de 60 clics par heure et par adresse IP,
+  en mémoire seulement). Publication : phrase dans le bloc « Lui écrire » de la
+  fiche (total, moyenne par député en exercice) et page « Statistiques » (abonnés,
+  clics, origine, votes les plus sollicités au-delà de 5), sans classement des
+  députés. Page Confidentialité réécrite (« ce site ne voit pas votre message ;
+  il compte seulement le clic »).
 - **30/11/2026** — Travail à plusieurs sessions, choix « a » de l'éditeur : les
   sessions secondaires (Claude Projet ou autres sessions Claude Code) préparent
   elles-mêmes, après décision, une branche `projet/<sujet>` prête à fusionner

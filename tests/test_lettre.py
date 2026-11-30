@@ -424,7 +424,10 @@ class Lettre(unittest.TestCase):
         sujet, texte, html = contenu.rendre(lettre, "https://s.fr", "https://a/g", "https://a/d")
         self.assertEqual(html.count("L’interroger sur ce vote"), len(lettre["majeurs"]))
         self.assertIn("un message est prêt sur sa fiche : https://s.fr/deputes/ada-durand.html"
-                      "#courrier", texte)
+                      "?origine=lettre#courrier", texte)
+        # Le vote et l'origine voyagent dans le lien, pour le comptage des clics.
+        self.assertEqual((champs["scrutin"], champs["origine"]),
+                         ([str(lettre["majeurs"][0]["numero"])], ["lettre"]))
 
     def test_barres_en_caracteres(self):
         self.assertEqual(contenu.barre_texte(0, 300), "░" * 20)
@@ -713,7 +716,7 @@ class Lettre(unittest.TestCase):
             "examiné par sa commission)\n  https://www.assemblee-nationale.fr/dyn/17/dossiers/D1\n"
             "- mardi 22/07/2025 : Vote solennel sur l'ensemble du projet de loi eau\n"
             "- Écrire à votre députée avant le débat\n"
-            "  https://s.fr/deputes/ada-durand.html#courrier\n", texte)
+            "  https://s.fr/deputes/ada-durand.html?origine=lettre#courrier\n", texte)
         self.assertNotIn("loi air", texte)
         self.assertNotIn("Questions au Gouvernement", texte)
 
@@ -865,6 +868,28 @@ class Lettre(unittest.TestCase):
         point = self.courriels()[-1].get_content()
         self.assertIn("CONTRÔLES AUTOMATIQUES : alertes des 7 derniers jours", point)
         self.assertIn("- 14/07/2025 : La tâche quotidienne a échoué", point)
+
+    def test_comptage_des_clics(self):
+        from unittest import mock
+        from lettre import application
+        corps = {"depute": "PA1", "scrutin": "12", "origine": "lettre"}
+        statut, _, _ = self.appeler("POST", "/api/clic", corps)
+        self.assertTrue(statut.startswith("204"))
+        self.appeler("POST", "/api/clic", {"depute": "PA1"})          # sans vote, depuis le site
+        for invalide in ({"depute": "x"}, {"depute": "PA1", "scrutin": "abc"},
+                         {"depute": "PA1", "origine": "ailleurs"}):
+            statut, _, _ = self.appeler("POST", "/api/clic", invalide)
+            self.assertTrue(statut.startswith("400"), invalide)
+        with mock.patch.object(application, "LIMITE_CLICS_PAR_IP", 3):
+            for _ in range(5):                                       # au-delà : ignorés
+                self.appeler("POST", "/api/clic", corps, ip="9.9.9.9")
+        db = abonnes.ouvrir(self.config.abonnes)
+        lignes = [tuple(l)[1:] for l in db.execute(
+            "SELECT * FROM clics ORDER BY scrutin, origine, depute")]
+        colonnes = [c[1] for c in db.execute("PRAGMA table_info(clics)")]
+        db.close()
+        self.assertEqual(lignes, [("PA1", 0, "site", 1), ("PA1", 12, "lettre", 4)])
+        self.assertEqual(colonnes, ["jour", "depute", "scrutin", "origine", "nombre"])
 
     def test_bilan_des_abonnements(self):
         db = abonnes.ouvrir(self.config.abonnes)

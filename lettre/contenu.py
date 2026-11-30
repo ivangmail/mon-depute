@@ -146,8 +146,10 @@ def lien_interroger(l, site_url, scrutin):
         {"num_circo": l["num_circo"], "departement": l["departement"]},
         {"numero": scrutin["numero"], "date": scrutin["date"], "titre": scrutin["titre"],
          "position": scrutin.get("position"), "censure": scrutin.get("censure")})
+    # « scrutin » et « origine » servent seulement au comptage des clics, sans suivi.
     return (f"{site_url}/{l['chemin_fiche']}?"
-            + urlencode({"objet": objet, "texte": texte}, quote_via=quote) + "#courrier")
+            + urlencode({"objet": objet, "texte": texte, "scrutin": scrutin["numero"],
+                         "origine": "lettre"}, quote_via=quote) + "#courrier")
 
 
 def mettre_en_avant(l, choisis):
@@ -803,7 +805,7 @@ def rubriques(l, site_url=None):
         if site_url and l.get("chemin_fiche") and l.get("courrier", True):
             elements.append((lier("", f"Écrire à {'votre députée' if l['feminin'] else 'votre député'}"
                                   " avant le débat", ""),
-                             f"{site_url}/{l['chemin_fiche']}#courrier"))
+                             f"{site_url}/{l['chemin_fiche']}?origine=lettre#courrier"))
         debut = l.get("date_etats")
         sorties.append(("À l'ordre du jour de l'Assemblée", [
             "Textes inscrits à l'ordre du jour des séances"
@@ -965,7 +967,7 @@ def rendre(l, site_url, lien_gestion, lien_desabonnement, contact=None, visuel=T
         # Dans la version texte, un lien court vers le bloc « Lui écrire » plutôt qu'un
         # long lien par vote ; la version visuelle en met un sous chaque vote.
         interroger = ([f"Pour {'la' if l['feminin'] else 'le'} questionner sur l'un de ces "
-                       f"votes, un message est prêt sur sa fiche : {lien_fiche}#courrier"]
+                       f"votes, un message est prêt sur sa fiche : {lien_fiche}?origine=lettre#courrier"]
                       if titre in TITRES_INTERROGER and l.get("courrier") else [])
         texte += [titre.upper()] + phrases[:1] + barres + phrases[1:] + [
             f"- {t.replace(MARQUE, '')}" + (f"\n  {u}" if u else "") for t, u in elements] \
