@@ -3,6 +3,8 @@
 Lire d'abord `docs/etat-du-projet.md` : façon de travailler avec l'éditeur,
 règles, journal des décisions, travail à plusieurs sessions.
 
+- À la fin de chaque tâche, relire `docs/feuille-de-route.md`, y mettre à jour le
+  statut du point traité et proposer la suite à l'éditeur.
 - Répondre en français. Vérité d'abord : « À VÉRIFIER » plutôt que deviner.
 - Seule la session Claude Code pousse sur `main`. Les autres sessions poussent
   sur des branches `projet/<sujet>`, jamais sur `main`, et n'ouvrent de PR

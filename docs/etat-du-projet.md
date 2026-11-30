@@ -317,25 +317,6 @@ dans `/etc/systemd/system/` puis `systemctl daemon-reload`.)
 
 ## Points ouverts
 
-- Rendu réel de la lettre visuelle dans Gmail, Outlook, mode sombre et téléphone :
-  jamais vérifié ; attendre la capture de l'éditeur après l'envoi du 25/11/2026.
-- Liens vers les pages externes de la page « Pourquoi ? » : à cliquer par
-  l'éditeur (domaines non accessibles depuis la session).
-- Intitulés : à proposer chaque semaine pour les nouveaux textes, sur demande de
-  l'éditeur (« propose les libellés des nouveaux textes »).
-- Fiche du site (refonte décidée le 26/11/2026) : faits le 26/11/2026, sous
-  chaque vote sur un texte entier, la barre de résultat avec la majorité requise
-  et « Où en est ce texte » (étapes franchies seulement). Restent, dans l'ordre
-  de `docs/propositions/2026-11-25-refonte-lettre-et-site.md` § 3 : hémicycle
-  (fait le 29/11/2026, dessin ordonné par numéro de siège), votes par thème, page « Comprendre », faits marquants, activité dans le
-  temps, images de partage, photo (droits À VÉRIFIER).
-- Cas à vérifier : texte sur les réseaux sociaux et les mineurs, promulgué après
-  une décision « non conforme » du Conseil constitutionnel.
-- Référencement, suites possibles (page « Présidentielle 2027 » faite le
-  29/11/2026) : versions Markdown des pages (llms.txt v2.1), IndexNow (signaler à
-  Bing les pages modifiées), page « Composition de l'Assemblée ». Image de partage
-  propre à chaque fiche : voir la refonte. Faits datés de la page 2027 à revérifier à
-  chaque actualité électorale (`collecte/elections.py`, `VERIFIE_LE`).
-- Licence du code : décision de l'éditeur attendue.
-- Étape 5b (questions publiques modérées) et 5c (réponse du député) : en attente
-  d'un avis juridique. Étape 6 (débats en commission) : pas commencée.
+Tous les points ouverts sont tenus dans `docs/feuille-de-route.md` (repris le
+30/11/2026, avec les demandes de l'éditeur du même jour). Les décisions restent
+inscrites ici, au journal des décisions.

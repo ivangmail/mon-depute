@@ -1,0 +1,356 @@
+# Feuille de route — Mon député
+
+Document de référence, à relire **à la fin de chaque tâche** pour choisir la
+suivante. Il reprend tous les points ouverts du journal (`docs/etat-du-projet.md`)
+au 30/11/2026 et les demandes de l'éditeur du même jour, avec pour chacune une
+analyse critique (« challenge »).
+
+Règles :
+- une décision n'est prise que lorsque l'éditeur l'a écrite ; elle est alors
+  reportée au journal des décisions, qui fait foi ;
+- statut de chaque point : **À DÉCIDER** (question posée à l'éditeur),
+  **PRÊT** (décidé, à faire), **EN COURS**, **FAIT** (date), **EN ATTENTE**
+  (dépend d'un tiers) ;
+- « À VÉRIFIER » signale une affirmation non confirmée à la source.
+
+Dernière mise à jour : 30/11/2026.
+
+---
+
+## 0. À surveiller cette semaine
+
+| Date | Quoi | Statut |
+|---|---|---|
+| 30/11/2026 | Point du lundi (e-mail à l'éditeur) : intitulés à proposer s'il en signale | EN ATTENTE |
+| 02/12/2026 | Lettre hebdomadaire : premier envoi avec « L'interroger sur ce vote », frise, thèmes | EN ATTENTE |
+| 03/12/2026 | Lettres mensuelles (voir 4.1 : jamais vérifiées) | EN ATTENTE |
+
+Rendu réel de la lettre dans Gmail, Outlook, mode sombre et téléphone : jamais
+vérifié. Une capture d'écran de l'éditeur après l'envoi du 02/12 suffit.
+
+---
+
+## 1. Statistiques
+
+Ce qui existe : le service de la lettre tient déjà des **compteurs journaliers
+anonymes** (`lettre/abonnes.py`, table `compteurs` : une ligne par jour et par
+événement, aucune adresse). Le point du lundi en donne le bilan. La page
+Confidentialité promet : « Sans compte · Sans cookie », et pour le courrier au
+député : « ce site ne le voit pas et n'en garde aucune trace ».
+
+### 1.1 Clics « Écrire à son député » / « L'interroger sur ce vote », par texte et par député — À DÉCIDER
+
+Demande : compter chaque clic, depuis le site ou la lettre, en ne gardant que le
+texte concerné et le député, pas l'utilisateur.
+
+Challenge :
+- **Un clic n'est pas un message envoyé.** Le message part de la messagerie de
+  l'utilisateur : on saura qu'il a ouvert le formulaire, jamais qu'il a envoyé.
+  Il faudra l'écrire ainsi partout (« clics », pas « messages »).
+- **Faisable sans donnée personnelle** : un compteur (jour, député, texte, origine
+  site/lettre), sans adresse IP ni identifiant, sur le modèle des compteurs
+  existants. Côté site, un petit appel au service `/api` au moment du clic ; côté
+  lettre, les liens passent déjà par le site.
+- **La promesse « ne garde aucune trace » doit être réécrite** : le contenu du
+  message reste invisible, mais le clic sera compté. La page Confidentialité doit
+  le dire avant la mise en service.
+- Mesure d'audience exemptée de consentement si elle reste strictement agrégée
+  (règle de la CNIL sur les traceurs, conditions précises **À VÉRIFIER**). Pas de
+  cookie nécessaire.
+- Publier ces chiffres (par député) ou les garder pour l'éditeur ? À décider :
+  publiés, ils deviennent un indicateur de « popularité » qui n'est pas neutre.
+
+Proposition : compteur agrégé, visible par l'éditeur seul dans le point du lundi
+au début ; publication éventuelle plus tard, avec un seuil (voir 1.3).
+
+### 1.2 Nombre de messages par utilisateur — À DÉCIDER (déconseillé en l'état)
+
+Demande : savoir combien de messages chaque utilisateur envoie, sans connaître les
+textes.
+
+Challenge :
+- **C'est une donnée personnelle** : compter « par utilisateur » suppose de
+  reconnaître l'utilisateur d'une fois sur l'autre (identifiant, cookie ou
+  adresse e-mail). Le site n'en a pas, et la promesse « Sans cookie » l'interdit.
+- Pour les abonnés, ce serait possible (les liens de la lettre peuvent porter
+  leur identifiant), mais on relierait alors une personne à une démarche
+  politique : donnée sensible au sens de l'article 9 du RGPD (**À VÉRIFIER**
+  avec un juriste), information et probablement consentement nécessaires.
+- Et on mesurerait des clics, pas des envois (voir 1.1).
+
+Alternative sans identifier personne : une **distribution agrégée** calculée à
+l'envoi de chaque lettre (« cette semaine, X abonnés ont cliqué au moins une
+fois ») grâce à un jeton propre à chaque lettre, jamais conservé avec l'abonné.
+Plus complexe ; à étudier seulement si 1.1 montre un usage réel.
+
+### 1.3 Nombre d'abonnés par député — PRÊT (si l'éditeur valide le seuil)
+
+Faisable immédiatement : la base des abonnés connaît la circonscription de chaque
+abonné ; un comptage par circonscription ne garde aucune identité.
+
+Challenge :
+- **Petits nombres** : « 1 abonné dans telle circonscription » peut désigner une
+  personne (un collaborateur, un proche). Proposition : n'afficher que les
+  tranches (« moins de 5 », puis le nombre exact au-delà).
+- Usage : point du lundi pour l'éditeur ; publication sur les fiches = indicateur
+  de popularité, même réserve qu'en 1.1.
+
+---
+
+## 2. Sécurité et conformité
+
+### 2.1 Contrôle des données de l'Assemblée (fraîcheur, intégrité) — PRÊT
+
+Demande : vérifier que les sources (« les API ») sont bien rafraîchies et non
+modifiées.
+
+Ce qui existe : la date de chaque fichier téléchargé est enregistrée (table
+`imports`) et affichée dans le bandeau ; la base attend si elle est occupée.
+
+Challenge et proposition :
+- **Fraîcheur** : alerte dans le point du lundi (et par e-mail le jour même) si un
+  fichier de l'Assemblée n'a pas changé depuis N jours en période de session, ou
+  si la collecte quotidienne a échoué.
+- **Intégrité** : l'Assemblée ne publie pas, à ma connaissance, d'empreinte
+  signée de ses fichiers (**À VÉRIFIER**) ; on ne peut donc pas prouver qu'un
+  fichier n'a pas été altéré. On peut en revanche détecter les **anomalies** :
+  nombre de députés différent de 577 sièges, chute brutale du nombre de scrutins
+  ou d'interventions, champs disparus. Le téléchargement en HTTPS protège le
+  transport.
+- Mêmes contrôles légers pour les services publics utilisés par la recherche
+  d'adresse (géocodage IGN, API des communes) : une vérification quotidienne
+  qu'ils répondent.
+
+### 2.2 Contrôle de notre service `/api` et du site — PRÊT
+
+- Vérification quotidienne que `/api/sante` répond et que les pages principales
+  ont bien été régénérées (date du bandeau).
+- Empreinte des fichiers du code déployé comparée à celle du dépôt (détecter une
+  modification sur le serveur).
+- Revue des protections existantes du formulaire (piège à robots, liens signés,
+  double confirmation) et limitation du nombre de requêtes par adresse IP au niveau
+  de Caddy.
+
+### 2.3 Audit RGPD de la base des abonnés — PRÊT (audit), À DÉCIDER (suites)
+
+Livrable proposé : une fiche de conformité dans `docs/` (ce n'est pas un avis
+juridique) :
+- registre du traitement (finalité, base légale = consentement, données, durées) ;
+- double confirmation de l'inscription (existe), désinscription en un clic
+  (existe), purge des inscriptions non confirmées (existe) : à vérifier une à une ;
+- sous-traitants : Scaleway (hébergement, envoi des e-mails, sauvegarde), contrat
+  de sous-traitance et localisation dans l'UE **À VÉRIFIER** ;
+- sauvegarde chiffrée hors serveur (existe) ;
+- **thèmes choisis à l'abonnement** : peuvent révéler des opinions politiques
+  (article 9) — **À VÉRIFIER** avec un juriste, point déjà ouvert ;
+- droits d'accès, de rectification et d'effacement : procédure à écrire.
+
+### 2.4 Autres points juridiques déjà ouverts — EN ATTENTE
+
+- Photos des députés : droits **À VÉRIFIER** avant toute utilisation.
+- Licence du code : décision de l'éditeur attendue.
+- Étapes 5b (questions publiques modérées) et 5c (réponse du député) : en attente
+  d'un avis juridique.
+
+---
+
+## 3. Canaux pour interpeller son député (X, LinkedIn, autres) — À DÉCIDER
+
+Ce qui existe : le message part par e-mail (Gmail, Outlook.com, Yahoo, logiciel
+de l'appareil, ou copier-coller). Les données de l'Assemblée contiennent aussi des
+comptes publics de députés : Twitter/X (411 entrées dans la base, anciens députés
+compris), Facebook (372), Instagram (278), LinkedIn (149).
+
+Challenge :
+- **Changement de nature** : un e-mail est privé ; un message sur X est
+  **public**. Le site préremplirait une interpellation publique : risque de
+  harcèlement en masse, ou de publications agressives attribuées à l'usage du
+  site. Le texte proposé devrait rester factuel (le vote, la question), modifiable
+  par l'utilisateur, sans ton polémique.
+- **Ce qui est techniquement possible sans compte ni API**, par simple lien :
+  - X : lien de publication préremplie mentionnant le compte du député
+    (`twitter.com/intent/tweet?text=…`, toujours actif **À VÉRIFIER**) ;
+  - Bluesky : lien de publication préremplie (**À VÉRIFIER**), mais les comptes
+    Bluesky des députés ne sont pas dans les données de l'Assemblée ;
+  - LinkedIn, Facebook, Instagram : **pas de message prérempli vers une
+    personne** par lien, à ma connaissance (**À VÉRIFIER**) ; au mieux, ouvrir le
+    profil du député avec le message copié dans le presse-papiers.
+- Les comptes listés par l'Assemblée peuvent être anciens ou inactifs.
+
+Proposition : commencer par X seulement, en option discrète sous « Envoyer avec »,
+avec un texte court et factuel ; LinkedIn et Facebook : bouton « Ouvrir son
+profil » + « Copier le message ». Décision de principe de l'éditeur d'abord
+(publique ou non).
+
+---
+
+## 4. Données et contenus
+
+### 4.1 Lettre mensuelle : la vérifier — PRÊT (prioritaire, avant le 03/12)
+
+Constat : la lettre mensuelle **n'est pas l'agrégation de 4 lettres
+hebdomadaires**. Elle est composée par les mêmes règles sur le mois civil
+précédent (`lettre/abonnes.py`, `periode`). Les plafonds d'affichage (nombre de
+votes, de textes, d'interventions montrés) sont-ils adaptés à un mois ?
+L'agenda « à venir » a-t-il un sens dans une lettre du 3 ? Jamais vérifié.
+
+Proposition : composer la lettre mensuelle d'octobre 2026 de plusieurs députés,
+la relire avec l'éditeur, ajuster les plafonds. À faire avant l'envoi du 03/12.
+
+### 4.2 Thèmes de prédilection d'un député (« nuage de mots ») — À DÉCIDER
+
+Données : 325 373 interventions, environ 18,8 millions de mots (base du
+10/11/2026).
+
+Challenge :
+- Un nuage de mots brut montre surtout des mots vides et le vocabulaire de
+  procédure (« amendement », « article », « collègues »). Il faut une méthode :
+  les mots **plus fréquents chez ce député que chez l'ensemble des députés**
+  (pondération statistique de type TF-IDF), après retrait des mots de procédure.
+  Méthode déterministe, la même pour tous, sans IA (règle du projet).
+- Mieux qu'un nuage (peu lisible, tailles trompeuses) : une liste classée des
+  thèmes et expressions caractéristiques, rattachés aux **thèmes du site**
+  (ceux de la lettre), avec le nombre d'interventions.
+- Biais à expliquer dans la Méthodologie : rapporteurs et ministres de la veille
+  parlent beaucoup d'un seul texte ; la présidence de séance est exclue.
+
+### 4.3 Catégorie « guignol » (interventions sans rapport, invectives, obstruction) — À DÉCIDER (fortement déconseillé en l'état)
+
+Challenge :
+- **Contraire à la règle du site** : « Aucune note, aucun classement : des faits ».
+  Qualifier une intervention d'inutile est un **jugement**, et ce jugement serait
+  attribué au site.
+- **Risque juridique** : désigner nommément un député comme auteur
+  d'interventions « inutiles » ou « guignolesques » expose à une contestation
+  (diffamation, **À VÉRIFIER** avec un juriste) et ruine la neutralité qui fait la
+  valeur du site, y compris auprès des députés (voir 6.1).
+- **Infaisable sans IA ou lecture humaine** pour juger du « hors sujet », et la
+  règle du projet exclut tout contenu généré par IA propre à chaque député.
+
+Ce qui est objectivable, à partir des comptes rendus officiels, sans jugement :
+- rappels à l'ordre et sanctions disciplinaires prononcés par la présidence
+  (s'ils sont repérables dans les données, **À VÉRIFIER**) ;
+- rappels au règlement demandés par le député ;
+- part des interventions très courtes (interpellations, exclamations notées au
+  compte rendu) ;
+- part des interventions portant sur le texte inscrit à l'ordre du jour.
+
+À approfondir ensemble : quel comportement précis veut-on montrer, et peut-on le
+mesurer par un fait officiel plutôt que par une appréciation ?
+
+### 4.4 Positions sur un mot-clé ou un thème, à la demande (ex. « loi Duplomb ») — À DÉCIDER
+
+Demande d'utilisateurs : voir les votes et interventions d'un député (ou de tous)
+sur un sujet.
+
+Faisabilité : bonne.
+- Le texte surnommé « loi Duplomb » est dans la base (« Proposition de loi visant
+  à lever les contraintes à l'exercice du métier d'agriculteur »,
+  DLR5L17N50819) ; « Duplomb » apparaît dans 331 interventions.
+- SQLite (bibliothèque standard) dispose de la recherche plein texte (FTS5,
+  vérifié dans l'environnement de travail ; **À VÉRIFIER** sur le serveur).
+
+Challenge :
+- **Les surnoms ne sont pas dans les données officielles** : il faut une table
+  d'alias validée par l'éditeur (« loi Duplomb » → dossier), comme les intitulés.
+- Site statique : la recherche doit passer par le service `/api` (index plein
+  texte sur le serveur) ; charge et abus à surveiller (limitation des requêtes).
+- Une recherche par mot dans les interventions remonte des mentions, pas des
+  positions : il faut distinguer **votes** (position nette) et **interventions**
+  (citations, à lire).
+
+Proposition : commencer par une recherche de **textes** (titres, intitulés, alias)
+qui mène aux votes de chaque député sur ces textes ; puis la recherche dans les
+interventions.
+
+### 4.5 Refonte des fiches (décidée le 26/11/2026) — PRÊT
+
+Fait : barre de résultat, « Où en est ce texte », hémicycle (29/11/2026).
+Reste, dans l'ordre de `docs/propositions/2026-11-25-refonte-lettre-et-site.md`
+§ 3 :
+1. votes par thème (lien avec 4.2 et 4.4) ;
+2. page « Comprendre » ;
+3. faits marquants ;
+4. activité dans le temps ;
+5. images de partage propres à chaque fiche ;
+6. photo (droits **À VÉRIFIER**, voir 2.4).
+
+### 4.6 Autres contenus — divers statuts
+
+- Intitulés en langage courant des nouveaux textes : chaque semaine, sur demande
+  (« propose les libellés des nouveaux textes »). — EN ATTENTE du point du lundi.
+- Lettre d'exemple de l'accueil (`MD_EXEMPLE_LETTRE`) : circonscription fixe ou
+  tirage chaque semaine. — À DÉCIDER.
+- Page « Composition de l'Assemblée » (données et hémicycle déjà disponibles). —
+  À DÉCIDER.
+- Cas à vérifier : texte sur les réseaux sociaux et les mineurs, promulgué après
+  une décision « non conforme » du Conseil constitutionnel. — PRÊT.
+- Adresse e-mail manquante d'Isabelle Delyon. — À VÉRIFIER.
+- Étape 6 (débats en commission) : pas commencée.
+
+---
+
+## 5. Référencement
+
+- FAIT (29-30/11/2026) : sitemap, robots.txt, llms.txt, adresses officielles,
+  données structurées, page « Présidentielle 2027 », Bing.
+- Faits datés de la page 2027 à revérifier à chaque actualité électorale
+  (`collecte/elections.py`, `VERIFIE_LE`). — EN ATTENTE.
+- IndexNow (signaler à Bing les pages modifiées) ; versions Markdown des pages
+  (llms.txt v2.1). — À DÉCIDER, intérêt incertain.
+- Liens externes de la page « Pourquoi ? » à cliquer par l'éditeur. — EN ATTENTE.
+
+---
+
+## 6. Communication et bêta-test
+
+### 6.1 E-mail aux députés pour qu'ils testent le site — À DÉCIDER
+
+Challenge :
+- **Le moment** : un député découvrira d'abord sa propre fiche. Toute erreur sur
+  ses chiffres sera vue par lui et son équipe. Mieux vaut avoir vérifié la lettre
+  (0 et 4.1), la page Confidentialité et les points juridiques (2.3) avant.
+- **Commencer petit** : un pilote auprès de 15 à 20 députés de tous les groupes
+  (même message, même règle, choisis par tirage au sort pour rester neutre),
+  puis les 577.
+- **Envoi** : 577 messages identiques depuis une adresse nouvelle risquent d'être
+  classés comme indésirables par la messagerie de l'Assemblée. Envoi étalé,
+  personnalisé (nom du député, lien vers sa fiche), depuis l'adresse de
+  l'éditeur, avec désinscription possible.
+- **Cadre** : prospection vers des adresses professionnelles, en lien avec leur
+  fonction : en principe admise si l'expéditeur est identifié et que le
+  destinataire peut s'y opposer (règles CNIL **À VÉRIFIER**).
+- **Préparer la réception** : formulaire ou adresse dédiée pour les
+  signalements, engagement de délai de correction, réponse type aux demandes de
+  retrait (le site publie des données publiques ; on corrige les erreurs, on ne
+  retire pas un député à sa demande). Attendre aussi des contestations sur les
+  indicateurs : la Méthodologie doit être prête à être lue de près.
+- **Collaborateurs** : ce sont souvent eux qui lisent ; prévoir un message qui
+  leur parle aussi.
+
+Proposition : brouillon de l'e-mail rédigé par Claude, validé par l'éditeur,
+envoyé par l'éditeur.
+
+---
+
+## Ordre proposé
+
+1. **4.1** Lettre mensuelle (avant le 03/12).
+2. **0** Surveillance des envois et rendu de la lettre.
+3. **2.1 et 2.2** Contrôles automatiques (peu de travail, protège tout le reste).
+4. **1.3 puis 1.1** Statistiques agrégées (après réécriture de la page
+   Confidentialité).
+5. **2.3** Audit RGPD (préalable à 6.1).
+6. **4.4** Recherche par texte et alias, puis **4.5** refonte des fiches (votes
+   par thème) et **4.2** thèmes de prédilection.
+7. **6.1** Pilote auprès de quelques députés, puis tous.
+8. **3** Canaux sociaux, selon la décision de principe.
+
+## Questions à l'éditeur
+
+1. Statistiques (1.1, 1.3) : réservées à l'éditeur, ou publiées sur les fiches ?
+2. Messages par utilisateur (1.2) : renoncer, ou étudier la version agrégée ?
+3. Canaux (3) : accepte-t-on de préremplir des messages **publics** ?
+4. « Guignol » (4.3) : quel comportement précis veut-on montrer, et accepte-t-on
+   de s'en tenir à des faits officiels (rappels à l'ordre, rappels au règlement) ?
+5. Députés (6.1) : d'accord pour un pilote d'abord ?
