@@ -463,6 +463,27 @@ class Indicateurs(unittest.TestCase):
         self.assertIn("7 clics · <a", stats)
         self.assertIn("aucun classement des députés", stats)
 
+    def test_bouton_x(self):
+        c = lambda v: [{"type": "Twitter", "valeur": v}]
+        self.assertEqual(fiche.compte_x(c("@NathalieOziol")), "NathalieOziol")
+        self.assertEqual(fiche.compte_x(c("@X@FlorenceGoulet4")), "FlorenceGoulet4")
+        self.assertEqual(fiche.compte_x(c("@x.com/paulchristophle")), "paulchristophle")
+        self.assertIsNone(fiche.compte_x(c("@Romain Eskenazi")))
+        self.assertIsNone(fiche.compte_x([{"type": "Mèl", "valeur": "a@b.fr"}]))
+        texte = fiche.texte_x("Ada", "Votre vote du 10/07/2025 (scrutin n° 2)", 2)
+        self.assertEqual(texte, "@Ada Votre vote du 10/07/2025 (scrutin n° 2) : pourriez-vous "
+                                "expliquer ce vote ? https://www.assemblee-nationale.fr/dyn/17/"
+                                "scrutins/2")
+        self.assertLessEqual(len(texte), 280)
+        self.db.executemany("INSERT INTO contacts (acteur_uid, type, valeur) VALUES (?,?,?)",
+                            [("PA1", "Mèl", "ada.durand@assemblee-nationale.fr"),
+                             ("PA1", "Twitter", "@AdaDurand")])
+        _, _, html = fiche.corps(self.db, "PA1", api_url="https://x.fr")
+        self.assertIn('id="envoi-x"', html)
+        self.assertIn('data-compte="AdaDurand"', html)
+        self.assertIn("text=%40AdaDurand%20", html)
+        self.assertIn("Sur X, votre message est <b>public</b>", html)
+
     def test_page_elections_2027(self):
         from collecte import elections
         dossier = os.path.join(self.tmp.name, "site-2027")

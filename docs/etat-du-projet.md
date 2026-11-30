@@ -100,6 +100,15 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **30/11/2026** — Bouton « X (message public) » dans le bloc « Lui écrire » des
+  fiches (décision de l'éditeur : préremplir sur X comme pour l'e-mail) : mention du
+  compte publié par l'Assemblée (356 députés en exercice sur 574 au 10/11/2026 ;
+  valeurs mal saisies corrigées quand c'est sans ambiguïté, sinon ignorées), objet du
+  message et, pour un vote, lien du scrutin officiel ; le visiteur relit et publie
+  lui-même. Avertissement « message public » sur la fiche et dans la page
+  Confidentialité ; clic compté comme les autres envois. Lien
+  `twitter.com/intent/tweet` : À VÉRIFIER après mise en ligne (inaccessible depuis
+  la session de travail).
 - **30/11/2026** — Intitulés : revue des anciens libellés à verbe d'appréciation
   (prévue le 26/11/2026), validée par l'éditeur (groupes A et B, branche
   `projet/libelles-revue-2026-11-30`). A, libellés validés remplacés :

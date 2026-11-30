@@ -154,7 +154,7 @@ juridique) :
 
 ---
 
-## 3. Canaux pour interpeller son député (X, LinkedIn, autres) — PRÊT pour X (décision du 30/11/2026), À DÉCIDER pour les autres
+## 3. Canaux pour interpeller son député (X, LinkedIn, autres) — FAIT pour X (30/11/2026, lien à vérifier en ligne), À DÉCIDER pour les autres
 
 Ce qui existe : le message part par e-mail (Gmail, Outlook.com, Yahoo, logiciel
 de l'appareil, ou copier-coller). Les données de l'Assemblée contiennent aussi des

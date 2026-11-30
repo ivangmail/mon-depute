@@ -25,7 +25,7 @@
         new Blob([corps], { type: 'application/x-www-form-urlencoded' }));
     } catch (erreur) { /* le comptage ne doit jamais gêner l'envoi */ }
   }
-  ['envoi-gmail', 'envoi-outlook', 'envoi-yahoo', 'envoi-defaut', 'copier'].forEach(function (id) {
+  ['envoi-gmail', 'envoi-outlook', 'envoi-yahoo', 'envoi-defaut', 'copier', 'envoi-x'].forEach(function (id) {
     var bouton = document.getElementById(id);
     if (bouton) bouton.addEventListener('click', compter);
   });
@@ -45,6 +45,16 @@
     lien('envoi-yahoo', 'https://compose.mail.yahoo.com/?to=' + e(adresse) +
       '&subject=' + e(o) + '&body=' + e(t));
     lien('envoi-defaut', 'mailto:' + adresse + '?subject=' + e(o) + '&body=' + e(t));
+    // X : message public et court (mêmes règles que texte_x dans fiche.py).
+    var x = document.getElementById('envoi-x');
+    if (x) {
+      var court = '@' + x.dataset.compte + ' ';
+      if (contexte.scrutin !== '0') {
+        court += o + ' : pourriez-vous expliquer ce vote ? ' +
+          x.dataset.urlScrutin.replace('{}', contexte.scrutin);
+      }
+      x.href = 'https://twitter.com/intent/tweet?text=' + e(court);
+    }
   }
   objet.addEventListener('input', actualiser);
   texte.addEventListener('input', actualiser);

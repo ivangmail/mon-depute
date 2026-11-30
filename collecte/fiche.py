@@ -157,6 +157,35 @@ def liens_envoi(adresse, objet, corps_message):
     }
 
 
+URL_X = "https://twitter.com/intent/tweet?text={}"  # lien de publication préremplie (À VÉRIFIER)
+
+
+def compte_x(contacts):
+    """Compte X (Twitter) publié par l'Assemblée, sans « @ », ou None. Quelques
+    valeurs sont mal saisies (« @X@nom », « @x.com/nom ») : on en extrait le nom
+    quand il est sans ambiguïté, sinon on l'ignore (« @Prénom Nom »)."""
+    import re
+    for c in contacts:
+        if c["type"] != "Twitter":
+            continue
+        valeur = (c["valeur"] or "").strip()
+        m = (re.fullmatch(r"@?([A-Za-z0-9_]{1,15})", valeur)
+             or re.search(r"(?:x|twitter)\.com/([A-Za-z0-9_]{1,15})$", valeur)
+             or re.fullmatch(r".*@([A-Za-z0-9_]{1,15})", valeur))
+        if m:
+            return m.group(1)
+    return None
+
+
+def texte_x(compte, objet, scrutin=None):
+    """Message public court pour X : la mention du député, l'objet du message et,
+    pour un vote, le lien du scrutin officiel. À compléter par le visiteur sur X."""
+    if scrutin:
+        return (f"@{compte} {objet} : pourriez-vous expliquer ce vote ? "
+                f"{URL_SCRUTIN.format(scrutin)}")
+    return f"@{compte} "
+
+
 def message_au_depute(acteur, depute, scrutin=None):
     """Objet et texte du message pré-rempli, à compléter par le visiteur.
 
@@ -426,6 +455,12 @@ def corps(db, uid, racine="", api_url=None, hemicycles=None, suivi=None, sollici
     if adresse:
         objet, texte = message_au_depute(a, d)
         envois = liens_envoi(adresse, objet, texte)
+        compte = compte_x(contacts)
+        # X : message public, prérempli comme l'e-mail (décision de l'éditeur du 30/11/2026).
+        x = (f' <a class="bouton" id="envoi-x" target="_blank" rel="noopener"'
+             f' data-compte="{escape(compte)}" data-url-scrutin="{escape(URL_SCRUTIN)}"'
+             f' href="{escape(URL_X.format(quote(texte_x(compte, objet), safe="")))}">'
+             f'X (message public)</a>' if compte else "")
         # data-api et data-depute : comptage des clics sur les boutons d'envoi
         # (député, scrutin, origine), sans donnée personnelle.
         compteur = (f' data-api="{escape(api_url)}" data-depute="{escape(uid)}"'
@@ -444,10 +479,11 @@ def corps(db, uid, racine="", api_url=None, hemicycles=None, suivi=None, sollici
 <a class="bouton" id="envoi-outlook" target="_blank" rel="noopener" href="{escape(envois['outlook'])}">Outlook.com</a>
 <a class="bouton" id="envoi-yahoo" target="_blank" rel="noopener" href="{escape(envois['yahoo'])}">Yahoo Mail</a>
 <a class="bouton" id="envoi-defaut" href="{escape(envois['defaut'])}">Le logiciel de mon appareil</a>
-<button class="bouton" type="button" id="copier">Copier le message</button></p>
+<button class="bouton" type="button" id="copier">Copier le message</button>{x}</p>
 <p id="courrier-retour" class="doux petit" aria-live="polite"></p>
 <p class="doux petit">Une autre messagerie (Orange, Free, La Poste…) ? Utilisez « Copier le message »,
- puis collez-le dans un nouveau message.</p>
+ puis collez-le dans un nouveau message.{
+ ' Sur X, votre message est <b>public</b> et mentionne son compte ; vous le relisez sur X avant de le publier.' if compte else ''}</p>
 </div>
 <script src="{racine}ecrire.js"></script>"""
     lignes_contact = []

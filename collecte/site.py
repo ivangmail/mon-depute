@@ -1033,6 +1033,9 @@ def confidentialite(api_url, editeur=None, contact=None, sauvegarde_distante=Fal
  navigateur. Vous l’envoyez ensuite avec votre propre messagerie (Gmail, Outlook.com, Yahoo Mail,
  le logiciel de votre appareil) ou en le copiant. Il part de votre adresse, directement vers celle
  du député : ce site ne voit ni votre message ni votre adresse, et ne le transmet pas.</p>
+<p>Si vous choisissez X, le site ouvre X avec un message prérempli qui mentionne le compte du
+ député : ce message sera <b>public</b> une fois que vous l’aurez publié vous-même. Ce site ne
+ publie rien à votre place et n’a accès à aucun compte.</p>
 {clics}
 
 <h2>Les données sur les députés</h2>
