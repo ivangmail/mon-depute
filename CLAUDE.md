@@ -6,11 +6,15 @@ règles, journal des décisions, travail à plusieurs sessions.
 - À la fin de chaque tâche, relire `docs/feuille-de-route.md`, y mettre à jour le
   statut du point traité et proposer la suite à l'éditeur.
 - Répondre en français. Vérité d'abord : « À VÉRIFIER » plutôt que deviner.
-- Seule la session Claude Code pousse sur `main`. Les autres sessions poussent
-  sur des branches `projet/<sujet>`, jamais sur `main`, et n'ouvrent de PR
-  qu'avec l'accord de l'éditeur.
-- Une seule session Claude Code active à la fois. Avant toute modification,
-  récupérer le dernier `main` et partir de là.
+- Seule la session Claude Code **principale** pousse sur `main`. Les autres
+  sessions (Claude Projet, autres sessions Claude Code) poussent sur des branches
+  `projet/<sujet>`, jamais sur `main`, et n'ouvrent de PR qu'avec l'accord de
+  l'éditeur. Une décision prise, elles préparent leur branche prête à fusionner
+  (modifications, journal des décisions, feuille de route, tests) : voir
+  « Travail à plusieurs sessions » dans `docs/etat-du-projet.md`.
+- Une session qui ne sait pas si elle est la principale le demande à l'éditeur
+  avant de pousser. Avant toute modification, récupérer le dernier `main` et
+  partir de là.
 - Une décision inscrite au journal des décisions fait foi ; toute contradiction
   est soumise à l'éditeur avant d'agir.
 - Ne jamais demander ni recevoir de secret (clés, phrases secrètes, contenu de
