@@ -77,23 +77,9 @@ def nom_affiche(acteur, depute):
     return f"{acteur['prenom']} {acteur['nom']}".removesuffix(f" ({depute['departement']})")
 
 
-TITRE_MAX = 70   # au-delà, Bing signale un titre trop long (Google le tronque)
-MARQUE = " · Mon député"
-
-
-def titre_fiche(acteur, depute, limite=TITRE_MAX):
-    """Titre de la page d'un député, complété tant qu'il tient dans la limite :
-    « Prénom Nom, députée du Rhône (3e circ.) : votes et activité · Mon député »,
-    sinon sans la marque, sinon sans « : votes et activité ». Le nom et la
-    circonscription ne sont jamais retirés ; « Français établis hors de France »
-    devient « Français de l’étranger » si le titre déborde."""
-    base = f"{nom_affiche(acteur, depute)}, {qualite(acteur, depute)}"
-    if len(base) > limite:
-        base = base.replace("Français établis hors de France", "Français de l’étranger")
-    for suite in (" : votes et activité" + MARQUE, " : votes et activité", MARQUE, ""):
-        if len(base + suite) <= limite:
-            return base + suite
-    return base
+def titre_fiche(acteur, depute):
+    """« Marie-Charlotte Garin, députée du Rhône (3e circ.) : votes et activité »."""
+    return f"{nom_affiche(acteur, depute)}, {qualite(acteur, depute)} : votes et activité"
 
 
 def adresse(site_url, chemin):

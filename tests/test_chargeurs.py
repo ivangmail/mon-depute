@@ -376,7 +376,7 @@ class Indicateurs(unittest.TestCase):
         self.assertIn('"@type":"ProfilePage"', page)
         self.assertIn("assemblee-nationale.fr/dyn/deputes/PA3", page)
         self.assertIn("<title>Zoé Petit, ", page)
-        self.assertIn(" : votes et activité</title>", page)
+        self.assertIn(" : votes et activité · Mon député</title>", page)
         self.assertIn("d’après les données de l’Assemblée nationale.", page)
         llms = pathlib.Path(dossier, "llms.txt").read_text(encoding="utf-8")
         self.assertTrue(llms.startswith("# Mon député\n\n> Site indépendant"))
@@ -1230,23 +1230,10 @@ class Referencement(unittest.TestCase):
         d = {"en_exercice": 0, "departement": "Ain", "num_circo": 1}
         self.assertEqual(r.titre_fiche(a, d),
                          "Léo Martin, ancien député de l’Ain (1re circ.) : votes et activité")
-        a4 = {"prenom": "Léo", "nom": "Roux", "civilite": "M."}
-        d4 = {"en_exercice": 1, "departement": "Ain", "num_circo": 1}
-        self.assertEqual(r.titre_fiche(a4, d4),
-                         "Léo Roux, député de l’Ain (1re circ.) : votes et activité · Mon député")
-        # Titre trop long : la marque, puis « votes et activité », sont retirés.
-        a3 = {"prenom": "Marie-Ange", "nom": "Rousselot", "civilite": "Mme"}
-        d3 = {"en_exercice": 0, "departement": "Français établis hors de France", "num_circo": 6}
-        self.assertEqual(r.titre_fiche(a3, d3),
-                         "Marie-Ange Rousselot, ancienne députée des Français de l’étranger"
-                         " (6e circ.)")
-        d3 = {"en_exercice": 1, "departement": "Rhône", "num_circo": 6}
-        self.assertEqual(r.titre_fiche(a3, d3),
-                         "Marie-Ange Rousselot, députée du Rhône (6e circ.) : votes et activité")
         a2 = {"prenom": "Alexandra", "nom": "Martin (Gironde)", "civilite": "Mme"}
         d2 = {"en_exercice": 1, "departement": "Gironde", "num_circo": 1}
         self.assertTrue(r.titre_fiche(a2, d2).startswith(
             "Alexandra Martin, députée de la Gironde (1re circ.)"))
         d = {"en_exercice": 1, "departement": "Inconnu", "num_circo": 2}
         self.assertEqual(r.titre_fiche(a, d),
-                         "Léo Martin, député (Inconnu, 2e circ.) : votes et activité · Mon député")
+                         "Léo Martin, député (Inconnu, 2e circ.) : votes et activité")
