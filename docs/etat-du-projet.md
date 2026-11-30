@@ -91,6 +91,13 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **30/11/2026** — Feuille de route (`docs/feuille-de-route.md`), décisions de
+  l'éditeur : statistiques de clics et d'abonnés **publiées** (agrégées, avec une
+  moyenne plutôt que l'utilisateur le plus actif) ; messages par utilisateur en
+  **version agrégée** seulement ; message prérempli sur **X** proposé comme pour
+  l'e-mail ; catégorie « guignol » à définir plus tard, après une étude concrète
+  des nuages de mots ; **pilote** auprès de quelques députés avant les 577, dont
+  Marie-Charlotte Garin (Rhône, 3e).
 - **30/11/2026** — Titres des fiches complets (« Prénom Nom, députée du Rhône (3e
   circ.) : votes et activité · Mon député »), même au-delà de 70 caractères.
   L'avertissement « title too long » de Bing est ignoré : Google ne fixe pas de

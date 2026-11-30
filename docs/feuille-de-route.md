@@ -13,7 +13,7 @@ Règles :
   (dépend d'un tiers) ;
 - « À VÉRIFIER » signale une affirmation non confirmée à la source.
 
-Dernière mise à jour : 30/11/2026.
+Dernière mise à jour : 30/11/2026 (décisions de l'éditeur).
 
 ---
 
@@ -38,7 +38,7 @@ anonymes** (`lettre/abonnes.py`, table `compteurs` : une ligne par jour et par
 Confidentialité promet : « Sans compte · Sans cookie », et pour le courrier au
 député : « ce site ne le voit pas et n'en garde aucune trace ».
 
-### 1.1 Clics « Écrire à son député » / « L'interroger sur ce vote », par texte et par député — À DÉCIDER
+### 1.1 Clics « Écrire à son député » / « L'interroger sur ce vote », par texte et par député — PRÊT (publiés, décision du 30/11/2026)
 
 Demande : compter chaque clic, depuis le site ou la lettre, en ne gardant que le
 texte concerné et le député, pas l'utilisateur.
@@ -63,7 +63,7 @@ Challenge :
 Proposition : compteur agrégé, visible par l'éditeur seul dans le point du lundi
 au début ; publication éventuelle plus tard, avec un seuil (voir 1.3).
 
-### 1.2 Nombre de messages par utilisateur — À DÉCIDER (déconseillé en l'état)
+### 1.2 Nombre de messages par utilisateur — PRÊT (version agrégée, moyenne publiée, décision du 30/11/2026)
 
 Demande : savoir combien de messages chaque utilisateur envoie, sans connaître les
 textes.
@@ -83,7 +83,7 @@ l'envoi de chaque lettre (« cette semaine, X abonnés ont cliqué au moins une
 fois ») grâce à un jeton propre à chaque lettre, jamais conservé avec l'abonné.
 Plus complexe ; à étudier seulement si 1.1 montre un usage réel.
 
-### 1.3 Nombre d'abonnés par député — PRÊT (si l'éditeur valide le seuil)
+### 1.3 Nombre d'abonnés par député — PRÊT (publié, seuil « moins de 5 » à confirmer)
 
 Faisable immédiatement : la base des abonnés connaît la circonscription de chaque
 abonné ; un comptage par circonscription ne garde aucune identité.
@@ -154,7 +154,7 @@ juridique) :
 
 ---
 
-## 3. Canaux pour interpeller son député (X, LinkedIn, autres) — À DÉCIDER
+## 3. Canaux pour interpeller son député (X, LinkedIn, autres) — PRÊT pour X (décision du 30/11/2026), À DÉCIDER pour les autres
 
 Ce qui existe : le message part par e-mail (Gmail, Outlook.com, Yahoo, logiciel
 de l'appareil, ou copier-coller). Les données de l'Assemblée contiennent aussi des
@@ -186,7 +186,7 @@ profil » + « Copier le message ». Décision de principe de l'éditeur d'abord
 
 ## 4. Données et contenus
 
-### 4.1 Lettre mensuelle : la vérifier — PRÊT (prioritaire, avant le 03/12)
+### 4.1 Lettre mensuelle : la vérifier — EN COURS (prioritaire, avant le 03/12)
 
 Constat : la lettre mensuelle **n'est pas l'agrégation de 4 lettres
 hebdomadaires**. Elle est composée par les mêmes règles sur le mois civil
@@ -214,7 +214,7 @@ Challenge :
 - Biais à expliquer dans la Méthodologie : rapporteurs et ministres de la veille
   parlent beaucoup d'un seul texte ; la présidence de séance est exclue.
 
-### 4.3 Catégorie « guignol » (interventions sans rapport, invectives, obstruction) — À DÉCIDER (fortement déconseillé en l'état)
+### 4.3 Catégorie « guignol » (interventions sans rapport, invectives, obstruction) — EN ATTENTE (à définir après l'étude des nuages de mots, 4.2)
 
 Challenge :
 - **Contraire à la règle du site** : « Aucune note, aucun classement : des faits ».
@@ -304,7 +304,7 @@ Reste, dans l'ordre de `docs/propositions/2026-11-25-refonte-lettre-et-site.md`
 
 ## 6. Communication et bêta-test
 
-### 6.1 E-mail aux députés pour qu'ils testent le site — À DÉCIDER
+### 6.1 E-mail aux députés pour qu'ils testent le site — PRÊT (pilote d'abord, dont Marie-Charlotte Garin, décision du 30/11/2026)
 
 Challenge :
 - **Le moment** : un député découvrira d'abord sa propre fiche. Toute erreur sur
@@ -348,9 +348,6 @@ envoyé par l'éditeur.
 
 ## Questions à l'éditeur
 
-1. Statistiques (1.1, 1.3) : réservées à l'éditeur, ou publiées sur les fiches ?
-2. Messages par utilisateur (1.2) : renoncer, ou étudier la version agrégée ?
-3. Canaux (3) : accepte-t-on de préremplir des messages **publics** ?
-4. « Guignol » (4.3) : quel comportement précis veut-on montrer, et accepte-t-on
-   de s'en tenir à des faits officiels (rappels à l'ordre, rappels au règlement) ?
-5. Députés (6.1) : d'accord pour un pilote d'abord ?
+Réponses du 30/11/2026 (inscrites au journal) : statistiques publiées, avec une
+moyenne ; messages par utilisateur en version agrégée ; X oui ; « guignol » après
+l'étude des nuages de mots ; pilote d'abord, dont Marie-Charlotte Garin.
