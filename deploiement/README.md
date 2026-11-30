@@ -93,6 +93,31 @@ Pour voir ce qui partirait sans rien envoyer :
 runuser -u mondepute -- bash -c 'set -a; . /etc/mon-depute.env; cd /srv/mon-depute/code; python3 -m lettre envoyer --a-blanc'
 ```
 
+## Contrôles quotidiens
+
+Après la tâche quotidienne, même si une de ses étapes a échoué, systemd lance
+`python3 -m lettre controler` (`ExecStopPost` du service). Il vérifie :
+
+- que la tâche s'est bien terminée ;
+- que chaque fichier de l'Assemblée a changé depuis moins de 3 jours et a bien
+  été chargé ;
+- que le nombre de députés en exercice est vraisemblable et qu'aucune table n'a
+  perdu de lignes depuis la veille ;
+- que le site a été régénéré depuis moins de 30 heures et que son plan existe ;
+- que le site, `/api/sante`, le géocodage de l'IGN et l'API des communes
+  répondent ;
+- que le code n'a pas été modifié sur le serveur (il signale aussi un retard sur
+  le dépôt, à titre d'information) ;
+- qu'il reste au moins 10 % d'espace disque.
+
+En cas d'alerte, l'éditeur (`MD_CONTACT`) reçoit un e-mail le jour même ; le
+point du lundi reprend les alertes de la semaine. Pour lancer les contrôles à la
+main, sans e-mail :
+
+```bash
+runuser -u mondepute -- bash -c 'set -a; . /etc/mon-depute.env; cd /srv/mon-depute/code; python3 -m lettre controler --site /srv/mon-depute/site'
+```
+
 ## Intitulés en langage courant
 
 Les textes qui vont apparaître dans les lettres (votés depuis deux semaines ou

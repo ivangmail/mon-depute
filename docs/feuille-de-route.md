@@ -99,7 +99,7 @@ Challenge :
 
 ## 2. Sécurité et conformité
 
-### 2.1 Contrôle des données de l'Assemblée (fraîcheur, intégrité) — PRÊT
+### 2.1 Contrôle des données de l'Assemblée (fraîcheur, intégrité) — FAIT (30/11/2026, voir deploiement/README.md « Contrôles quotidiens »)
 
 Demande : vérifier que les sources (« les API ») sont bien rafraîchies et non
 modifiées.
@@ -121,7 +121,7 @@ Challenge et proposition :
   d'adresse (géocodage IGN, API des communes) : une vérification quotidienne
   qu'ils répondent.
 
-### 2.2 Contrôle de notre service `/api` et du site — PRÊT
+### 2.2 Contrôle de notre service `/api` et du site — FAIT en partie (30/11/2026 : site, `/api/sante`, code modifié sur le serveur, disque ; reste la limitation des requêtes dans Caddy et la revue des protections du formulaire)
 
 - Vérification quotidienne que `/api/sante` répond et que les pages principales
   ont bien été régénérées (date du bandeau).

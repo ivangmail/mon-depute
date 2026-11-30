@@ -17,3 +17,8 @@ ExecStart=/usr/bin/python3 -m lettre purger
 # jour, et signalés par e-mail à l'éditeur le lundi. Un échec ne bloque pas l'envoi.
 ExecStart=-/usr/bin/python3 -m lettre libelles --notifier
 ExecStart=/usr/bin/python3 -m lettre envoyer
+# Contrôles quotidiens, même si une étape a échoué (systemd transmet alors le
+# résultat dans SERVICE_RESULT) : e-mail à l'éditeur en cas d'alerte.
+ExecStopPost=-/usr/bin/python3 -m lettre controler --site /srv/mon-depute/site --notifier
+# Temps laissé aux contrôles (services lents, base occupée).
+TimeoutStopSec=600

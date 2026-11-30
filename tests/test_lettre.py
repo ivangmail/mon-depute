@@ -795,6 +795,77 @@ class Lettre(unittest.TestCase):
         self.assertIn("RATTACHEMENTS À VÉRIFIER", message.get_content())
         self.assertIn("/scrutins/42", message.get_content())
 
+    def test_controles_quotidiens(self):
+        import dataclasses
+        import sqlite3
+        import subprocess
+        from unittest import mock
+        from collecte import controles
+        from lettre.__main__ import controler, signaler_libelles
+        maintenant = datetime.datetime(2025, 7, 14, 18, 0, tzinfo=datetime.timezone.utc)
+        db = sqlite3.connect(self.config.donnees)
+        db.executemany("INSERT INTO imports (fichier, jeu, url, last_modified, telecharge_le,"
+                       " charge_le) VALUES (?,?,?,?,?,?)", [
+                           ("frais.zip", "a", "u", "Mon, 14 Jul 2025 02:00:00 GMT", "x", "x"),
+                           ("vieux.zip", "b", "u", "Wed, 02 Jul 2025 02:00:00 GMT", "x", "x"),
+                           ("rate.zip", "c", "u", "Mon, 14 Jul 2025 02:00:00 GMT", "x", None)])
+        db.commit()
+        db.close()
+        site = os.path.join(self.tmp.name, "site")
+        os.makedirs(site)
+        open(os.path.join(site, "index.html"), "w").close()
+
+        def lecteur(url):  # services simulés : le géocodage de l'IGN est en panne
+            if "geopf" in url:
+                return 503, b""
+            return 200, b'{"etat": "ok", "features": []}' if "sante" in url else b"[]"
+
+        def executer(commande, **_):  # code identique au dépôt, deux modifications de retard
+            sortie = "2\n" if "rev-list" in commande else ""
+            return subprocess.CompletedProcess(commande, 0, sortie, "")
+
+        config = dataclasses.replace(self.config, contact="editeur@exemple.fr")
+        journal = []
+        with mock.patch.dict(os.environ, {"SERVICE_RESULT": "exit-code", "EXIT_STATUS": "1"}):
+            n = controler(config, site, True, maintenant, lecteur, executer, journal.append)
+        texte = "\n".join(journal)
+        self.assertIn("La tâche quotidienne a échoué (résultat : exit-code, code 1)", texte)
+        self.assertIn("vieux.zip de l'Assemblée n'a pas changé depuis 12 jours", texte)
+        self.assertIn("rate.zip a été téléchargé mais pas chargé", texte)
+        self.assertNotIn("frais.zip", texte)
+        self.assertIn("députés en exercice dans la base : nombre invraisemblable", texte)
+        self.assertIn("Le géocodage de l'IGN ne répond pas correctement", texte)
+        self.assertNotIn("service de la lettre ne répond pas", texte)
+        self.assertIn("2 modification(s) de retard", texte)
+        self.assertIn(f"Contrôles : {n} alertes", texte)
+        message = self.courriels()[-1]
+        self.assertEqual(message["Subject"], f"Mon député : {n} alertes des contrôles quotidiens")
+        # Le lendemain, une table qui a perdu des lignes est signalée.
+        db = sqlite3.connect(self.config.donnees)
+        db.execute("UPDATE controles SET valeur = valeur + 100 WHERE mesure = 'scrutins'")
+        db.commit()
+        db.close()
+        journal = []
+        controler(config, site, False, maintenant + datetime.timedelta(days=1), lecteur,
+                  executer, journal.append)
+        self.assertTrue(any("Table scrutins" in m and "baisse anormale" in m for m in journal))
+        # Code modifié sur le serveur.
+        modifie = lambda c, **_: subprocess.CompletedProcess(
+            c, 0, " M collecte/site.py\n" if "status" in c else "0\n", "")
+        self.assertEqual(controles.code("/depot", modifie)[0],
+                         ["Des fichiers du code ont été modifiés sur le serveur : "
+                          "collecte/site.py"])
+        # Le point du lundi reprend les alertes de la semaine.
+        vide = os.path.join(self.tmp.name, "vide.csv")
+        open(vide, "w").close()
+        from collecte import libelles, rattachements
+        with mock.patch.object(libelles, "FICHIER", vide), \
+                mock.patch.object(rattachements, "FICHIER", vide):
+            signaler_libelles(config, "2025-07-21", True, lambda m: None)
+        point = self.courriels()[-1].get_content()
+        self.assertIn("CONTRÔLES AUTOMATIQUES : alertes des 7 derniers jours", point)
+        self.assertIn("- 14/07/2025 : La tâche quotidienne a échoué", point)
+
     def test_bilan_des_abonnements(self):
         db = abonnes.ouvrir(self.config.abonnes)
         a, _ = abonnes.inscrire(db, "ada@exemple.fr", "10", "2", "hebdomadaire", T0)

@@ -11,16 +11,20 @@
     python -m lettre libelles           textes à venir sans intitulé en langage courant ;
                                         --notifier : le lundi, point de la semaine à l'éditeur
                                         (bilan des abonnements, intitulés à décider)
+    python -m lettre controler --site DOSSIER  contrôles quotidiens (collecte, données,
+                                        site, services, code, disque) ; --notifier :
+                                        e-mail à l'éditeur s'il y a une alerte
 
 La configuration vient des variables d'environnement MD_* (voir lettre/config.py).
 """
 
 import argparse
 import datetime
+import os
 import sqlite3
 import sys
 
-from collecte import libelles, rattachements
+from collecte import base as base_donnees, controles, libelles, rattachements
 
 from . import abonnes, config as configuration, courriel, envoi, sauvegarde
 from .stockage import ErreurStockage
@@ -111,6 +115,49 @@ def _plages(numeros):
     return ", ".join(morceaux)
 
 
+DEPOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def controler(cfg, site, notifier=False, maintenant=None, lecteur=controles.lire,
+              executer=None, journal=print):
+    """Contrôles quotidiens (collecte.controles). Lancé par systemd après la tâche
+    quotidienne, même en cas d'échec (ExecStopPost) : SERVICE_RESULT dit alors
+    comment elle s'est terminée. Avec notifier, prévient l'éditeur par e-mail
+    s'il y a au moins une alerte. Renvoie le nombre d'alertes."""
+    import subprocess
+    maintenant = maintenant or datetime.datetime.now(datetime.timezone.utc)
+    aujourdhui = maintenant.date().isoformat()
+    alertes = controles.tache(os.environ.get("SERVICE_RESULT"), os.environ.get("EXIT_STATUS"))
+    db = base_donnees.ouvrir(cfg.donnees, journal=journal)
+    try:
+        db.executescript(controles.TABLES)
+        with db:
+            alertes += controles.sources(db, maintenant) + controles.volumes(db, aujourdhui)
+        alertes += controles.site(site, maintenant) + controles.services(cfg.site_url, lecteur)
+        alertes_code, infos = controles.code(DEPOT, executer or subprocess.run)
+        alertes += alertes_code + controles.espace(os.path.dirname(os.path.abspath(cfg.donnees)))
+        with db:
+            controles.noter(db, aujourdhui, alertes)
+    finally:
+        db.close()
+    for a in alertes:
+        journal(f"ALERTE : {a}")
+    for i in infos:
+        journal(i)
+    journal(f"Contrôles : {len(alertes)} alerte{'s' if len(alertes) > 1 else ''}")
+    if notifier and alertes and cfg.contact:
+        n = len(alertes)
+        lignes = ["Bonjour,", "", f"Les contrôles quotidiens du {controles.jour_fr(aujourdhui)} "
+                  f"signalent {n} alerte{'s' if n > 1 else ''} :", ""]
+        lignes += [f"- {a}" for a in alertes] + [""] + infos + ([""] if infos else [])
+        lignes += ["Pour diagnostiquer, demandez à Claude en lui collant ce message, ou "
+                   "consultez sur le serveur : journalctl -u mon-depute-quotidien --since today"]
+        sujet = f"Mon député : {n} alerte{'s' if n > 1 else ''} des contrôles quotidiens"
+        courriel.envoyer(cfg, courriel.construire(cfg, cfg.contact, sujet, "\n".join(lignes)))
+        journal(f"Alertes envoyées à l'éditeur ({cfg.contact})")
+    return len(alertes)
+
+
 def signaler_libelles(cfg, aujourdhui=None, notifier=False, journal=print):
     """Liste dans le journal les textes qui vont apparaître dans les lettres sans
     décision sur leur intitulé. Avec notifier, le lundi, envoie à l'éditeur
@@ -122,6 +169,9 @@ def signaler_libelles(cfg, aujourdhui=None, notifier=False, journal=print):
     try:
         sans, proposes = libelles.a_faire(donnees, aujourdhui)
         douteux = rattachements.suspects(donnees, aujourdhui)
+        semaine = (datetime.date.fromisoformat(aujourdhui)
+                   - datetime.timedelta(days=7)).isoformat()
+        alertes = controles.depuis(donnees, semaine)
     finally:
         donnees.close()
     for g in douteux:
@@ -181,6 +231,11 @@ def signaler_libelles(cfg, aujourdhui=None, notifier=False, journal=print):
                            f"scrutins/{g['numeros'][-1]}"]
             lignes += ["", "Pour corriger, ou noter qu'un rattachement est juste, demandez à "
                        "Claude : « vérifie les rattachements signalés ».", ""]
+        if alertes:
+            lignes += ["CONTRÔLES AUTOMATIQUES : alertes des 7 derniers jours"]
+            lignes += [f"- {controles.jour_fr(a[0])} : {a[1]}" for a in alertes] + [""]
+        else:
+            lignes += ["CONTRÔLES AUTOMATIQUES : aucune alerte ces 7 derniers jours.", ""]
         lignes += ["Les lettres hebdomadaires partent mercredi."]
         en_attente = len(sans) + len(proposes)
         pluriel = lambda n, mot: f"{n} {mot}{'s' if n > 1 else ''}"
@@ -212,6 +267,10 @@ def main():
                              help="textes à venir sans intitulé en langage courant")
     p.add_argument("--notifier", action="store_true",
                    help="le lundi, prévient l'éditeur par e-mail s'il y en a")
+    p = commandes.add_parser("controler", help="contrôles quotidiens")
+    p.add_argument("--site", required=True, help="dossier du site généré")
+    p.add_argument("--notifier", action="store_true",
+                   help="prévient l'éditeur par e-mail s'il y a une alerte")
     args = parseur.parse_args()
     try:
         cfg = configuration.depuis_environnement()
@@ -228,6 +287,8 @@ def main():
         return sauvegarder(cfg, args.dossier)
     elif args.commande == "libelles":
         signaler_libelles(cfg, notifier=args.notifier)
+    elif args.commande == "controler":
+        controler(cfg, args.site, notifier=args.notifier)
     elif args.commande in ("sauvegardes", "restaurer"):
         depot = sauvegarde.depot(cfg)
         if depot is None:

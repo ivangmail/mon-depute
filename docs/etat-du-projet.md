@@ -91,6 +91,14 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **30/11/2026** — Contrôles quotidiens (`collecte/controles.py`, `python3 -m lettre
+  controler`, lancés par systemd après la tâche quotidienne même en cas d'échec) :
+  résultat de la tâche, fraîcheur (3 jours) et chargement des fichiers de
+  l'Assemblée, nombre de députés, baisse des volumes, site régénéré, services
+  (site, /api/sante, IGN, API des communes), code modifié sur le serveur, disque.
+  E-mail à l'éditeur le jour même en cas d'alerte ; section dans le point du lundi.
+  Intégrité des fichiers de l'Assemblée : pas d'empreinte signée publiée à notre
+  connaissance (À VÉRIFIER), seulement des contrôles de vraisemblance.
 - **30/11/2026** — Lettre mensuelle vérifiée (avant l'envoi du 03/12) : composée
   par les mêmes règles que l'hebdomadaire sur le mois civil précédent (pas une
   agrégation de quatre lettres) ; plafonds d'affichage jugés adaptés (votes sur
