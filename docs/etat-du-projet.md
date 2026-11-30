@@ -331,11 +331,11 @@ dans `/etc/systemd/system/` puis `systemctl daemon-reload`.)
   temps, images de partage, photo (droits À VÉRIFIER).
 - Cas à vérifier : texte sur les réseaux sociaux et les mineurs, promulgué après
   une décision « non conforme » du Conseil constitutionnel.
-- Référencement, suites possibles : page sur les prochaines législatives
-  (calendrier incertain, selon l'éditeur le 29/11/2026 : 2029 en principe après la
-  dissolution de 2024, 2027 si le président élu en 2027 dissout l'Assemblée ; à
-  rédiger au conditionnel), versions Markdown des pages (llms.txt v2.1),
-  IndexNow (signaler à Bing les pages modifiées). Image de partage propre à chaque fiche : voir la refonte.
+- Référencement, suites possibles (page « Présidentielle 2027 » faite le
+  29/11/2026) : versions Markdown des pages (llms.txt v2.1), IndexNow (signaler à
+  Bing les pages modifiées), page « Composition de l'Assemblée ». Image de partage
+  propre à chaque fiche : voir la refonte. Faits datés de la page 2027 à revérifier à
+  chaque actualité électorale (`collecte/elections.py`, `VERIFIE_LE`).
 - Licence du code : décision de l'éditeur attendue.
 - Étape 5b (questions publiques modérées) et 5c (réponse du député) : en attente
   d'un avis juridique. Étape 6 (débats en commission) : pas commencée.
