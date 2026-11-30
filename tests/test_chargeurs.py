@@ -1249,4 +1249,4 @@ class Referencement(unittest.TestCase):
             "Alexandra Martin, députée de la Gironde (1re circ.)"))
         d = {"en_exercice": 1, "departement": "Inconnu", "num_circo": 2}
         self.assertEqual(r.titre_fiche(a, d),
-                         "Léo Martin, député (Inconnu, 2e circ.) : votes et activité · Mon député")
+                         "Léo Martin, député (Inconnu, 2e circ.) : votes et activité")
