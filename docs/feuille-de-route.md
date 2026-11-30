@@ -283,7 +283,8 @@ Reste, dans l'ordre de `docs/propositions/2026-11-25-refonte-lettre-et-site.md`
 ### 4.6 Autres contenus — divers statuts
 
 - Intitulés en langage courant des nouveaux textes : chaque semaine, sur demande
-  (« propose les libellés des nouveaux textes »). — EN ATTENTE du point du lundi.
+  (« propose les libellés des nouveaux textes »). — FAIT pour le point du lundi du
+  30/11/2026 (20 textes) ; à refaire chaque lundi.
 - Lettre d'exemple de l'accueil (`MD_EXEMPLE_LETTRE`) : circonscription fixe ou
   tirage chaque semaine. — À DÉCIDER.
 - Page « Composition de l'Assemblée » (données et hémicycle déjà disponibles). —

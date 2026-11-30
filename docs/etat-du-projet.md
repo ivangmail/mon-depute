@@ -91,6 +91,20 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **30/11/2026** — Intitulés des 20 textes signalés par le point du lundi du
+  30/11/2026 (`docs/propositions/2026-11-30-libelles.md`, branche
+  `projet/libelles-2026-11-30`) validés par l'éditeur : 19 libellés et « titre
+  officiel » pour DLR5L17N51549. Trois libellés changés après vérification dans les
+  textes de l'Assemblée : DLR5L17N54858 « Étendre le droit de retrait aux canicules…»
+  (texte n° 3128 : le droit de retrait existe déjà, la condition de danger grave et
+  imminent est levée), DLR5L17N55144 « … louées 150 € par mois en moyenne » (n° 3375,
+  loyer mensuel moyen hors assurance), DLR5L16N47217 « Changer les critères de
+  catastrophe naturelle et l'indemnisation… » (texte de la commission n° 3528).
+  Retouche de DLR5L17N55071 (« , et » au lieu du point-virgule, séparateur du CSV).
+  DLR5L17N50645 : dossier de la PPL n° 388 (15/10/2024), suppression de « non
+  spécifiquement consacrés aux animaux » confirmée (texte de la commission n° 3523).
+  Reste À VÉRIFIER : pas de texte de commission publié pour DLR5L17N55142 (rapport
+  n° 3536).
 - **30/11/2026** — Nombre d'abonnés publié sur la fiche de chaque député en
   exercice (bloc « Suivre son activité par e-mail ») : « N personnes suivent son
   activité par e-mail (en moyenne, X par député en exercice) », « moins de 5 » sous
