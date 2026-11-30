@@ -91,6 +91,11 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **30/11/2026** — Titres des fiches complets (« Prénom Nom, députée du Rhône (3e
+  circ.) : votes et activité · Mon député »), même au-delà de 70 caractères.
+  L'avertissement « title too long » de Bing est ignoré : Google ne fixe pas de
+  limite et se contente de couper l'affichage (essai d'une limite à 70 caractères
+  annulé le même jour).
 - **30/11/2026** — Portrait des fiches : « Parmi les législatures connues (depuis
   2002), elle a aussi été députée sous la 16e. » remplace « Depuis 2002, … », qui
   laissait croire à une présence continue depuis 2002.
