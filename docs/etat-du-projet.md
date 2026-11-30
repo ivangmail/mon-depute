@@ -100,6 +100,23 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **30/11/2026** — Intitulés : revue des anciens libellés à verbe d'appréciation
+  (prévue le 26/11/2026), validée par l'éditeur (groupes A et B, branche
+  `projet/libelles-revue-2026-11-30`). A, libellés validés remplacés :
+  DLR5L17N53069 « Prolonger l'encadrement des loyers… » (l'ancien libellé
+  « Rééquilibrer les relations entre propriétaires et locataires » ne disait pas
+  ce que fait le texte : T.A. n° 196, n° 3393), DLR5L17N50731 (« Mieux » retiré),
+  DLR5L17N54298 (« durablement » retiré ; accompagnement de plein droit jusqu'à
+  25 ans, n° 3381), DLR5L17N53699 (« plus attractive » retiré ; plafond non cité,
+  il change en navette). B, « titre officiel » remplacé par un libellé validé :
+  DLR5L17N55099 (« multirécidivistes » inexact : une récidive suffit, n° 3334 ;
+  « 3 ans » en chiffres pour tenir en 120 caractères, choix de l'éditeur),
+  DLR5L17N54989, DLR5L17N54445, DLR5L17N55074, DLR5L17N51330, DLR5L17N55014.
+  Restent en titre officiel : N54608 (projet de loi logement), N51095, N54776.
+  À VÉRIFIER : dispositif de DLR5L17N55014 non lu (n° 3269 : page de garde
+  seule) ; DLR5L17N50731 sourcé par une tribune (JDN, 13/11/2026) ; rattachement
+  de DLR5L17N54298 à la PPL n° 2774 ; portée du délai d'un an de l'article
+  L. 823-6 du code général de la fonction publique (DLR5L17N54989).
 - **30/11/2026** — Clics « Écrire » et « L'interroger » comptés et publiés (choix de
   l'éditeur : 1 a, seuil 5, moyenne par utilisateur reportée) : un clic sur un bouton
   d'envoi (Gmail, Outlook.com, Yahoo Mail, logiciel de l'appareil, copier) envoie au

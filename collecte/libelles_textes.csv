@@ -7,39 +7,41 @@
 # Les lignes qui commencent par # sont ignorées.
 # Les 20 premières lignes ont été validées par l'éditeur du site le 23/11/2026 ; les
 # 5 dernières le 26/11/2026 (proposition de Projet du 24/11/2026, retouchée).
+# Revue du 30/11/2026 (règle « sans jugement ni appréciation ») : 4 libellés
+# validés remplacés, 6 textes passés de « titre officiel » à un libellé validé.
 dossier;statut;libelle;titre_officiel
 DLR5L17N54629;validé;Budget de l'État pour 2027;Projet de loi de finances pour 2027
 DLR5L17N54951;validé;Budget de la Sécurité sociale pour 2027;Projet de loi de financement de la sécurité sociale pour 2027
 DLR5L17N55223;validé;Ajustements de fin d'année du budget de l'État pour 2026;Projet de loi de finances de fin de gestion pour 2026
-DLR5L17N50731;validé;Mieux protéger les infrastructures essentielles du pays et renforcer la cybersécurité;Projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité
+DLR5L17N50731;validé;Transposer les directives européennes sur la résilience des infrastructures critiques et la cybersécurité (NIS 2);Projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité
 DLR5L17N54776;validé;Une réponse d'ensemble aux violences sexuelles et sexistes contre les femmes et les enfants;Apporter une réponse intégrale au phénomène des violences sexuelles et sexistes contre les femmes et les enfants
 DLR5L17N54777;validé;Adapter l'organisation de la justice à la lutte contre les violences sexuelles et intrafamiliales;Adapter l'autorité judiciaire à la lutte contre les violences sexuelles et intrafamiliales
-DLR5L17N54298;validé;Protéger durablement, après 18 ans, les jeunes suivis par l'aide sociale à l'enfance ou la justice des mineurs;Protéger durablement les jeunes majeurs de l'aide sociale à l'enfance et de la protection judiciaire de la jeunesse
+DLR5L17N54298;validé;Accompagner de plein droit jusqu'à 25 ans les jeunes majeurs sortis de l'aide sociale à l'enfance ou de la PJJ;Protéger durablement les jeunes majeurs de l'aide sociale à l'enfance et de la protection judiciaire de la jeunesse
 DLR5L17N53331;validé;Outre-mer : rétablir les règles ordinaires pour devenir propriétaire d'un bien occupé de longue date;Rétablir le droit commun de la prescription acquisitive dans les collectivités régies par l'article 73 de la Constitution ainsi qu'à Saint-Martin et Saint-Barthélemy
 DLR5L17N54096;validé;Expérimenter une gestion territoriale unifiée du centre sportif (CREPS) de Vichy;Proposition de loi relative à l'expérimentation d'une gouvernance territoriale unifiée pour le centre de ressources, d'expertise et de performance sportive (CREPS) de Vichy
 DLR5L17N53886;validé;Assouplir l'autorisation des établissements médico-sociaux expérimentaux;Proposition de loi visant à assouplir la procédure d'autorisation des établissements et services médico-sociaux à caractère expérimental
 DLR5L17N53095;validé;Approuver la convention d'extradition entre la France et la Colombie;Projet de loi autorisant l'approbation de la convention d'extradition entre le Gouvernement de la République française et le Gouvernement de la République de Colombie
 DLR5L17N54557;validé;Supprimer les zones à faibles émissions (ZFE);Abroger les zones à faibles émissions-mobilités
 DLR5L17N53330;validé;Permettre en 2026 de débloquer exceptionnellement la participation et l'intéressement;Déblocage exceptionnel de la participation et de l'intéressement en 2026
-DLR5L17N53699;validé;Rendre l'épargne salariale plus attractive et permettre un déblocage exceptionnel;Proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en oeuvre d'une procédure de déblocage exceptionnelle
+DLR5L17N53699;validé;Permettre un déblocage exceptionnel de l'épargne salariale et ajouter des cas de déblocage anticipé;Proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en oeuvre d'une procédure de déblocage exceptionnelle
 DLR5L17N51962;validé;Pérenniser et étendre l'expérimentation « Territoires zéro chômeur de longue durée »;Exercer l'accès à l'emploi, pérenniser et étendre progressivement l'expérimentation Territoires zéro chômeur longue durée comme solution de retour à l'emploi pour les personnes privées durablement d'emploi
-DLR5L17N53069;validé;Rééquilibrer les relations entre propriétaires et locataires;Retrouver la confiance et l'équilibre dans les rapports locatifs
+DLR5L17N53069;validé;Prolonger l'encadrement des loyers et modifier les règles de contestation du loyer;Retrouver la confiance et l'équilibre dans les rapports locatifs
 DLR5L17N51095;validé;Lutter contre la vie chère outre-mer en renforçant la concurrence et la régulation économique;Proposition de loi visant à lutter contre la vie chère en renforçant le droit de la concurrence et de la régulation économique outre-mer
 DLR5L17N53359;validé;Intelligence artificielle : présumer que ses fournisseurs utilisent les contenus culturels;Proposition de loi relative à l'instauration d'une présomption d'utilisation des contenus culturels par les fournisseurs d'intelligence artificielle
 DLR5L17N54277;validé;Pour un traité qui interdise ou encadre les armes autonomes, et une position européenne commune;Un traité juridiquement contraignant prévoyant des interdictions et des réglementations aux systèmes d'armes autonomes et l'élaboration d'une position commune européenne sur ce sujet
 DLR5L17N54254;validé;Révision de la directive européenne sur les médias audiovisuels et défense de l'exception culturelle;La révision de la directive « Services de médias audiovisuels » et la défense de l'exception culturelle européenne
-DLR5L17N51330;titre officiel;;Renforcer l'effectivité des droits voisins de la presse
+DLR5L17N51330;validé;Droits voisins de la presse : données dues par les plateformes, rémunération fixée par l'Arcom à défaut d'accord;Renforcer l'effectivité des droits voisins de la presse
 DLR5L17N54608;titre officiel;;La relance et la décentralisation du logement
 DLR5L17N54898;titre officiel;;Créer un parcours de soins intégralement pris en charge par la sécurité sociale pour toutes les victimes de violences sexuelles
 DLR5L17N54901;titre officiel;;Créer un corps de fonctionnaires de catégorie B pour les accompagnants d'élèves en situation de handicap
-DLR5L17N54445;titre officiel;;Moderniser et rééquilibrer le fonctionnement du titre-restaurant
+DLR5L17N54445;validé;Titre-restaurant : fin du papier en 2028, usage pour tout produit alimentaire, remises aux employeurs interdites;Moderniser et rééquilibrer le fonctionnement du titre-restaurant
 DLR5L17N54998;titre officiel;;Régulariser les travailleurs sans-papiers
 DLR5L17N53870;titre officiel;;Instaurer la responsabilité pénale des mineurs à 16 ans et renforcer la responsabilité pénale des parents
-DLR5L17N55014;titre officiel;;Baisser les prix du carburant à la pompe par l'encadrement des marges des raffineurs
+DLR5L17N55014;validé;Encadrer les marges des raffineurs de carburant;Baisser les prix du carburant à la pompe par l'encadrement des marges des raffineurs
 DLR5L17N53339;titre officiel;;Limiter à deux ans le versement du revenu de solidarité active pour les personnes aptes à travailler
-DLR5L17N55074;titre officiel;;Maintenir les pharmacies existantes dans les communes rurales
-DLR5L17N55099;titre officiel;;Suspendre les prestations sociales pour les fraudeurs multirécidivistes
-DLR5L17N54989;titre officiel;;Améliorer le dispositif du temps partiel thérapeutique pour les fonctionnaires
+DLR5L17N55074;validé;Permettre de rouvrir une pharmacie dans une commune qui a perdu la dernière, et l'y maintenir dix ans;Maintenir les pharmacies existantes dans les communes rurales
+DLR5L17N55099;validé;Permettre au juge de suspendre jusqu'à 3 ans les prestations sociales d'une personne condamnée en récidive pour fraude;Suspendre les prestations sociales pour les fraudeurs multirécidivistes
+DLR5L17N54989;validé;Fonctionnaires : supprimer la limite d'un an du temps partiel thérapeutique et le délai avant d'en bénéficier à nouveau;Améliorer le dispositif du temps partiel thérapeutique pour les fonctionnaires
 DLR5L17N52293;validé;Suspendre les prestations et aides publiques des personnes condamnées pour certains délits commis en manifestation;Suspendre les droits aux prestations et aux aides publiques pour les personnes reconnues coupables d'exactions lors de rassemblements ou de manifestations
 DLR5L17N54288;validé;Demander la révision de la définition de l'« œuvre européenne » dans la directive sur les médias audiovisuels;Réviser la définition de l'œuvre européenne
 DLR5L17N55033;validé;Inviter le Gouvernement à faire de l'égalité entre les territoires une priorité de toutes les politiques publiques;Faire de l'égalité entre les territoires une priorité de l'ensemble des politiques publiques
