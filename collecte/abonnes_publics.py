@@ -43,6 +43,8 @@ def phrase(n, moyenne):
         qui = f"{n} personnes suivent"
     else:
         qui = f"Moins de {SEUIL} personnes suivent"
-    moyenne_txt = f"{moyenne:.1f}".replace(".", ",").replace(",0", "")
+    if moyenne < 1:  # « en moyenne, 0 » serait trompeur
+        return f"{qui} son activité par e-mail (en moyenne, moins d’un par député en exercice)."
+    moyenne_txt = f"{moyenne:.1f}".replace(".", ",").removesuffix(",0")
     return (f"{qui} son activité par e-mail (en moyenne, {moyenne_txt} par député"
             " en exercice).")

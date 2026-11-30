@@ -419,6 +419,11 @@ class Indicateurs(unittest.TestCase):
         self.assertEqual(abonnes_publics.phrase(3, 1.75),
                          "Moins de 5 personnes suivent son activité par e-mail "
                          "(en moyenne, 1,8 par député en exercice).")
+        self.assertEqual(abonnes_publics.phrase(1, 0.01),
+                         "Moins de 5 personnes suivent son activité par e-mail "
+                         "(en moyenne, moins d’un par député en exercice).")
+        self.assertEqual(abonnes_publics.phrase(12, 10.0).split("(")[1],
+                         "en moyenne, 10 par député en exercice).")
         self.assertEqual(abonnes_publics.phrase(12, 2.0),
                          "12 personnes suivent son activité par e-mail "
                          "(en moyenne, 2 par député en exercice).")
