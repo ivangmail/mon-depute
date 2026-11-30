@@ -6,7 +6,8 @@ from . import abonnes, contenu, courriel
 def envoyer_lettre(cfg, liens, donnees, db, abonne, debut, fin, a_blanc=False, cache=None):
     """Compose la lettre de l'abonné pour la période et l'envoie.
 
-    Renvoie (résultat, sujet) où résultat vaut « envoyee », « vide » (aucune
+    Renvoie (résultat, sujet) où résultat vaut « envoyee », « envoyee allegee »
+    (mise en page réduite parce que la lettre était trop lourde), « vide » (aucune
     activité : rien ne part) ou « vacant » (pas de député en exercice dans la
     circonscription). Dans les trois cas la période est marquée comme traitée,
     pour que la lettre suivante couvre la période fixe suivante. Une erreur
@@ -30,4 +31,5 @@ def envoyer_lettre(cfg, liens, donnees, db, abonne, debut, fin, a_blanc=False, c
         courriel.envoyer(cfg, courriel.construire(
             cfg, abonne["email"], sujet, texte, html, liens["desabonner"]))
         abonnes.marquer_envoye(db, abonne["id"], fin)
-    return "envoyee", sujet
+    return ("envoyee" if lettre.get("mise_en_page") == "complète"
+            else f"envoyee allegee ({lettre.get('mise_en_page')})"), sujet

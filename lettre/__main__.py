@@ -34,6 +34,7 @@ def envoyer(cfg, a_blanc=False, instant=None, journal=print):
     donnees.row_factory = sqlite3.Row
     db = abonnes.ouvrir(cfg.abonnes)
     envoyees = vides = vacants = echecs = 0
+    allegees = {}  # mise en page réduite (lettre trop lourde) : nombre par niveau
     cache = {}
     try:
         for abonne, debut, fin in abonnes.dus(db, instant):
@@ -52,6 +53,8 @@ def envoyer(cfg, a_blanc=False, instant=None, journal=print):
                 vides += 1
             else:
                 envoyees += 1
+                if resultat.startswith("envoyee allegee"):
+                    allegees[resultat] = allegees.get(resultat, 0) + 1
                 if a_blanc:
                     journal(f"[à blanc] {abonne['email']} : {sujet}")
     finally:
@@ -59,6 +62,9 @@ def envoyer(cfg, a_blanc=False, instant=None, journal=print):
         donnees.close()
     journal(f"{envoyees} lettres envoyées, {vides} sans activité, "
             f"{vacants} sièges vacants, {echecs} échecs")
+    for niveau, n in sorted(allegees.items()):
+        journal(f"dont {n} trop lourdes, envoyées en mise en page "
+                f"« {niveau[niveau.find('(') + 1:-1]} » (limite : TAILLE_HTML_MAX)")
     return envoyees, vides, vacants, echecs
 
 

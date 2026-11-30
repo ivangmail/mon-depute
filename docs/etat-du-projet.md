@@ -91,6 +91,14 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **30/11/2026** — Lettre mensuelle vérifiée (avant l'envoi du 03/12) : composée
+  par les mêmes règles que l'hebdomadaire sur le mois civil précédent (pas une
+  agrégation de quatre lettres) ; plafonds d'affichage jugés adaptés (votes sur
+  textes entiers coupés à 8 avec la mention « N votes… les 8 qui ont réuni le plus
+  de députés »). Taille : octobre 2026, 574 lettres, médiane 73 Ko, maximum 86 Ko ;
+  juin 2026, 3 lettres au-dessus de la limite de 90 Ko. Ajout d'un repli par
+  étapes : mise en page visuelle sans les frises d'étapes, puis version simple ;
+  le journal d'envoi compte les lettres allégées.
 - **30/11/2026** — Feuille de route (`docs/feuille-de-route.md`), décisions de
   l'éditeur : statistiques de clics et d'abonnés **publiées** (agrégées, avec une
   moyenne plutôt que l'utilisateur le plus actif) ; messages par utilisateur en

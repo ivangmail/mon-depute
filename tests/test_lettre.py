@@ -246,6 +246,30 @@ class Lettre(unittest.TestCase):
             self.assertEqual(envoyer(self.config, instant=jour_j, journal=lambda m: None)[0], 0)
             self.assertEqual(len(self.courriels()), 2)
 
+    def test_lettre_trop_lourde_envoyee_allegee(self):
+        from unittest import mock
+        from lettre import contenu
+        jour_j = datetime.datetime(2025, 7, 17, 8, 0, tzinfo=datetime.timezone.utc)
+        self.demande()
+        lien = [m for m in self.courriels()[0].get_content().split()
+                if "/api/confirmer?jeton=" in m][0].split("?")[1]
+        with mock.patch("lettre.abonnes.maintenant", return_value=jour_j), \
+                mock.patch.object(contenu, "TAILLE_HTML_MAX", 100):
+            # Première lettre trop lourde : elle part en version simple, et la page de
+            # confirmation l'annonce comme d'habitude.
+            _, _, page = self.appeler("GET", "/api/confirmer", requete=lien)
+            self.assertIn("première lettre vient de partir", page)
+            self.assertEqual(len(self.courriels()), 2)
+            # Si elle part avec l'envoi quotidien, le journal la signale.
+            db = abonnes.ouvrir(self.config.abonnes)
+            db.execute("UPDATE abonnes SET dernier_envoi = NULL")
+            db.commit()
+            db.close()
+            journal = []
+            envoyer(self.config, instant=jour_j, journal=journal.append)
+        self.assertIn("1 lettres envoyées", journal[0])
+        self.assertIn("dont 1 trop lourdes, envoyées en mise en page « simple »", journal[1])
+
     def test_confirmation_sans_activite_ou_envoi_en_panne(self):
         from unittest import mock
         self.demande()
@@ -480,8 +504,18 @@ class Lettre(unittest.TestCase):
         self.assertNotIn(contenu.MARQUE, texte + html + sujet)
         # Trop lourde, la lettre repart dans sa version simple, désabonnement compris.
         from unittest import mock
+        _, _, complet = contenu.rendre(lettre, "https://s.fr", "https://a/g", "https://a/d")
+        self.assertEqual(lettre["mise_en_page"], "complète")
         with mock.patch.object(contenu, "TAILLE_HTML_MAX", 100):
             _, _, simple = contenu.rendre(lettre, "https://s.fr", "https://a/g", "https://a/d")
+        self.assertEqual(lettre["mise_en_page"], "simple")
+        # Un peu trop lourde : la mise en page visuelle est gardée, sans les frises.
+        sans_frise = contenu.rendre({**lettre, "parcours": {}}, "https://s.fr", "https://a/g",
+                                    "https://a/d")[2]
+        if len(sans_frise.encode()) < len(complet.encode()):
+            with mock.patch.object(contenu, "TAILLE_HTML_MAX", len(sans_frise.encode())):
+                contenu.rendre(lettre, "https://s.fr", "https://a/g", "https://a/d")
+            self.assertEqual(lettre["mise_en_page"], "sans frise")
         # Seul l'intitulé du scrutin est cliquable, pas la ligne entière.
         self.assertIn('<li>10/07/2025 · Contre · <a href="https://www.assemblee-nationale.fr'
                       '/dyn/17/scrutins/2">Le texte B</a> (rejeté) · son groupe : contre '

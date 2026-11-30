@@ -186,7 +186,12 @@ profil » + « Copier le message ». Décision de principe de l'éditeur d'abord
 
 ## 4. Données et contenus
 
-### 4.1 Lettre mensuelle : la vérifier — EN COURS (prioritaire, avant le 03/12)
+### 4.1 Lettre mensuelle : la vérifier — FAIT (30/11/2026)
+
+Résultat : voir le journal du 30/11/2026 (repli sans frise ajouté). Reste à voir
+le rendu réel dans une messagerie après l'envoi du 03/12 (point 0).
+
+Analyse initiale :
 
 Constat : la lettre mensuelle **n'est pas l'agrégation de 4 lettres
 hebdomadaires**. Elle est composée par les mêmes règles sur le mois civil

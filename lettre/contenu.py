@@ -996,9 +996,16 @@ def rendre(l, site_url, lien_gestion, lien_desabonnement, contact=None, visuel=T
     corps = ('<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:15px;'
              'line-height:1.5;color:#1c1f26;max-width:620px;margin:0 auto;padding:16px">'
              + "".join(html) + "</div>")
+    # Mise en page retenue, notée dans la lettre pour le journal d'envoi : visuelle
+    # complète ; visuelle sans les frises d'étapes (« Où en sont ces textes » garde sa
+    # phrase), qui pèsent environ 20 Ko ; à défaut, la version simple.
+    l["mise_en_page"] = "simple"
     if visuel:
         from . import visuel as mise_en_page
-        riche = mise_en_page.html(l, site_url, lien_gestion, lien_desabonnement, contact)
-        if len(riche.encode()) <= TAILLE_HTML_MAX:
-            corps = riche
+        for niveau, variante in (("complète", l), ("sans frise", {**l, "parcours": {}})):
+            riche = mise_en_page.html(variante, site_url, lien_gestion, lien_desabonnement,
+                                      contact)
+            if len(riche.encode()) <= TAILLE_HTML_MAX:
+                corps, l["mise_en_page"] = riche, niveau
+                break
     return sujet, "\n".join(texte), corps

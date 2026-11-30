@@ -182,7 +182,7 @@ class Application:
                     "période : votre première lettre partira avec la prochaine.",
             "vacant": "Le siège de votre circonscription est actuellement vacant : vous "
                       "recevrez une lettre quand un député y siégera.",
-        }.get(premiere, "")
+        }.get((premiere or "").split(" ")[0], "")  # « envoyee allegee (…) » compris
         return self._page("Abonnement confirmé", (
             f"<p>Vous recevrez {LIBELLES[abonne['frequence']]} l'activité de votre député, "
             "quand il y en a. Chaque lettre contient un lien pour changer la fréquence, "
