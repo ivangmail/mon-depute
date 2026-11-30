@@ -1127,7 +1127,7 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
                 note += f", mandat clos le {fiche.jour(d['date_fin'])}"
             (en_exercice if d["en_exercice"] else anciens).append(
                 (chemins[uid], referencement.nom_affiche(acteur, d), note))
-        publier(chemins[uid], f"{titre} · {NOM_SITE}", description, contenu, "../",
+        publier(chemins[uid], titre, description, contenu, "../",
                 donnees, type_og="profile")
     journal(f"{len(deputes)} fiches écrites dans {dossier}")
 

@@ -91,6 +91,11 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **30/11/2026** — Titres des fiches limités à 70 caractères (avertissement de Bing) :
+  « Prénom Nom, députée du Rhône (3e circ.) : votes et activité · Mon député » si le
+  titre tient, sinon sans « · Mon député », sinon sans « : votes et activité » ;
+  « Français de l'étranger » pour les Français établis hors de France si nécessaire.
+  Nom et circonscription toujours présents (2 titres dépassent encore, sur 655).
 - **30/11/2026** — Portrait des fiches : « Parmi les législatures connues (depuis
   2002), elle a aussi été députée sous la 16e. » remplace « Depuis 2002, … », qui
   laissait croire à une présence continue depuis 2002.
