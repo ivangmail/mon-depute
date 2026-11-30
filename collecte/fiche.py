@@ -341,14 +341,16 @@ def _carte(valeur, libelle, detail=""):
             + (f'<small>{escape(detail)}</small>' if detail else "") + "</div>")
 
 
-def formulaire_abonnement(nom, d, racine, api_url):
+def formulaire_abonnement(nom, d, racine, api_url, suivi=None):
     """Formulaire d'abonnement à la lettre, pour un député en exercice. Les thèmes
-    à mettre en avant sont facultatifs, dans un bloc replié."""
+    à mettre en avant sont facultatifs, dans un bloc replié. suivi : phrase sur le
+    nombre d'abonnés (collecte.abonnes_publics), ou None."""
     cases = "".join(f'<label class="case"><input type="checkbox" name="themes" '
                     f'value="{escape(t)}"> {escape(t)}</label>' for t in THEMES)
     return f"""
 <section class="bloc">
 <h2>Suivre son activité par e-mail</h2>
+{f'<p class="doux petit">{escape(suivi)}</p>' if suivi else ''}
 <form id="abonnement" method="post" action="{escape(api_url)}/api/abonnement">
 <input type="hidden" name="departement" value="{escape(d['num_departement'] or '')}">
 <input type="hidden" name="circo" value="{escape(str(d['num_circo'] or ''))}">
@@ -376,7 +378,7 @@ def formulaire_abonnement(nom, d, racine, api_url):
 """
 
 
-def corps(db, uid, racine="", api_url=None, hemicycles=None):
+def corps(db, uid, racine="", api_url=None, hemicycles=None, suivi=None):
     """Renvoie (titre, description, html du contenu principal)."""
     a = db.execute("SELECT * FROM acteurs WHERE uid = ?", (uid,)).fetchone()
     d = db.execute("SELECT * FROM deputes WHERE acteur_uid = ?", (uid,)).fetchone()
@@ -545,7 +547,7 @@ def corps(db, uid, racine="", api_url=None, hemicycles=None):
           "Aucune intervention de 20 mots ou plus.")}
 </section>
 
-{formulaire_abonnement(nom, d, racine, api_url) if api_url and d['en_exercice'] else ''}
+{formulaire_abonnement(nom, d, racine, api_url, suivi) if api_url and d['en_exercice'] else ''}
 <section>
 <h2>Lui écrire</h2>
 {ecrire}

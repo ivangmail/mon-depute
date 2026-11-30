@@ -83,7 +83,7 @@ l'envoi de chaque lettre (« cette semaine, X abonnés ont cliqué au moins une
 fois ») grâce à un jeton propre à chaque lettre, jamais conservé avec l'abonné.
 Plus complexe ; à étudier seulement si 1.1 montre un usage réel.
 
-### 1.3 Nombre d'abonnés par député — PRÊT (publié, seuil « moins de 5 » à confirmer)
+### 1.3 Nombre d'abonnés par député — FAIT (30/11/2026, publié sur les fiches, seuil de 5)
 
 Faisable immédiatement : la base des abonnés connaît la circonscription de chaque
 abonné ; un comptage par circonscription ne garde aucune identité.

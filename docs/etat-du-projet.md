@@ -91,6 +91,12 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **30/11/2026** — Nombre d'abonnés publié sur la fiche de chaque député en
+  exercice (bloc « Suivre son activité par e-mail ») : « N personnes suivent son
+  activité par e-mail (en moyenne, X par député en exercice) », « moins de 5 » sous
+  le seuil de 5 (décision de l'éditeur). Base des abonnés lue en lecture seule
+  (`collecte/abonnes_publics.py`, MD_ABONNES) ; rien n'est affiché sans abonné.
+  Page Confidentialité complétée.
 - **30/11/2026** — Contrôles quotidiens (`collecte/controles.py`, `python3 -m lettre
   controler`, lancés par systemd après la tâche quotidienne même en cas d'échec) :
   résultat de la tâche, fraîcheur (3 jours) et chargement des fichiers de

@@ -9,7 +9,7 @@ import json
 import os
 from html import escape
 
-from . import elections, etranger, fiche, hemicycle, indicateurs, referencement, themes
+from . import abonnes_publics, elections, etranger, fiche, hemicycle, indicateurs, referencement, themes
 
 NOM_SITE = "Mon député"
 TITRE_ACCUEIL = "Mon député · l’activité de votre député à l’Assemblée nationale"
@@ -955,6 +955,10 @@ def confidentialite(api_url, editeur=None, contact=None, sauvegarde_distante=Fal
  sont gardées, sur le serveur{distante}.</li>
 <li><b>Statistiques :</b> le site compte, jour par jour, le nombre d’inscriptions, de
  confirmations et de désabonnements. Ces nombres ne sont reliés à aucune adresse.</li>
+<li><b>Nombre d’abonnés publié :</b> la fiche de chaque député indique combien de personnes
+ suivent son activité par e-mail, circonscription par circonscription. En dessous de 5, elle
+ écrit seulement « moins de 5 », pour qu’un petit nombre ne permette pas de deviner qui est
+ abonné.</li>
 <li><b>Envoi :</b> les lettres sont acheminées par un prestataire d’envoi d’e-mails, qui reçoit
  votre adresse pour cette seule opération.</li>
 </ul>
@@ -1030,13 +1034,15 @@ def dessiner_hemicycles(db, deputes, dossier):
 
 def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None,
             hebergeur=None, sauvegarde_distante=False, exemple=None, site_url=None,
-            aujourdhui=None):
+            aujourdhui=None, abonnes=None):
     """editeur : nom de l'éditeur du site. S'il est fourni, la page Mentions
     légales est générée et liée depuis le pied de chaque page.
     exemple : lettre réelle à publier dans exemple-lettre.html (voir
     exemple_lettre), seulement si le service d'abonnement est en place.
     site_url : adresse publique du site (MD_SITE_URL). Sans elle, ni plan du
-    site ni adresse officielle des pages : il leur faut des adresses absolues."""
+    site ni adresse officielle des pages : il leur faut des adresses absolues.
+    abonnes : {(département, circonscription): abonnés actifs}
+    (abonnes_publics.par_circonscription) ; sans lui, rien n'est affiché."""
     api_url = (api_url or "").rstrip("/") or None
     site_url = (site_url or "").rstrip("/") or None
     aujourdhui = aujourdhui or datetime.date.today().isoformat()
@@ -1111,10 +1117,17 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
             donnees=elections.donnees(site_url) if site_url else None, type_og="article")
     journal(f"{len(hemicycles)} hémicycles dessinés")
     en_exercice, anciens = [], []
+    nb_en_exercice = sum(1 for d in deputes if d["en_exercice"])
+    total_abonnes = sum(abonnes.values()) if abonnes else 0
+    moyenne = total_abonnes / nb_en_exercice if nb_en_exercice else 0
     for d in deputes:
         uid = d["acteur_uid"]
-        titre, description, contenu = fiche.corps(db, uid, racine="../",
-                                                  api_url=api_url, hemicycles=hemicycles)
+        suivi = None
+        if total_abonnes and d["en_exercice"]:
+            n = abonnes.get(abonnes_publics.cle(d["num_departement"], d["num_circo"]), 0)
+            suivi = abonnes_publics.phrase(n, moyenne)
+        titre, description, contenu = fiche.corps(db, uid, racine="../", api_url=api_url,
+                                                  hemicycles=hemicycles, suivi=suivi)
         donnees = None
         if site_url:
             acteur = db.execute("SELECT * FROM acteurs WHERE uid = ?", (uid,)).fetchone()

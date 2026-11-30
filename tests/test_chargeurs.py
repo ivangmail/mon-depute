@@ -401,6 +401,39 @@ class Indicateurs(unittest.TestCase):
         self.assertIn(f"{chemins['PA3']}</loc><lastmod>2026-11-22</lastmod>", plan3)
         self.assertIn(f"{chemins['PA1']}</loc><lastmod>2026-11-20</lastmod>", plan3)
 
+    def test_nombre_d_abonnes_publie(self):
+        import sqlite3
+        from collecte import abonnes_publics
+        chemin = os.path.join(self.tmp.name, "abonnes.sqlite")
+        db = sqlite3.connect(chemin)
+        db.execute("CREATE TABLE abonnes (num_departement TEXT, num_circo TEXT, statut TEXT,"
+                   " email TEXT)")
+        db.executemany("INSERT INTO abonnes VALUES (?,?,?,?)",
+                       [("10", "2", "actif", f"a{i}@x.fr") for i in range(6)]
+                       + [("10", "02", "attente", "b@x.fr"), ("75", "1", "actif", "c@x.fr")])
+        db.commit()
+        db.close()
+        comptes = abonnes_publics.par_circonscription(chemin)
+        self.assertEqual(comptes, {("10", "2"): 6, ("75", "1"): 1})
+        self.assertIsNone(abonnes_publics.par_circonscription(os.path.join(self.tmp.name, "x")))
+        self.assertEqual(abonnes_publics.phrase(3, 1.75),
+                         "Moins de 5 personnes suivent son activité par e-mail "
+                         "(en moyenne, 1,8 par député en exercice).")
+        self.assertEqual(abonnes_publics.phrase(12, 2.0),
+                         "12 personnes suivent son activité par e-mail "
+                         "(en moyenne, 2 par député en exercice).")
+        dossier = os.path.join(self.tmp.name, "site-abonnes")
+        chemins = site.generer(self.db, dossier, journal=lambda m: None, api_url="https://x.fr",
+                               abonnes=comptes)
+        page = pathlib.Path(dossier, chemins["PA1"]).read_text(encoding="utf-8")
+        self.assertIn("6 personnes suivent son activité par e-mail", page)
+        # Sans base des abonnés, rien n'est affiché.
+        site.generer(self.db, dossier, journal=lambda m: None, api_url="https://x.fr")
+        page = pathlib.Path(dossier, chemins["PA1"]).read_text(encoding="utf-8")
+        self.assertNotIn("personnes suivent", page)
+        confidentialite = pathlib.Path(dossier, "confidentialite.html").read_text(encoding="utf-8")
+        self.assertIn("Nombre d’abonnés publié", confidentialite)
+
     def test_page_elections_2027(self):
         from collecte import elections
         dossier = os.path.join(self.tmp.name, "site-2027")
