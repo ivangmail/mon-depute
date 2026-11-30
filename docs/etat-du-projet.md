@@ -112,9 +112,12 @@ toute proposition antérieure.
   DLR5L17N55099 (« multirécidivistes » inexact : une récidive suffit, n° 3334 ;
   « 3 ans » en chiffres pour tenir en 120 caractères, choix de l'éditeur),
   DLR5L17N54989, DLR5L17N54445, DLR5L17N55074, DLR5L17N51330, DLR5L17N55014.
-  Restent en titre officiel : N54608 (projet de loi logement), N51095, N54776.
+  Restent inchangés : N54608 (titre officiel, projet de loi logement), N51095 et
+  N54776 (libellés validés conservés) ; formulation corrigée à la fusion.
   À VÉRIFIER : dispositif de DLR5L17N55014 non lu (n° 3269 : page de garde
-  seule) ; DLR5L17N50731 sourcé par une tribune (JDN, 13/11/2026) ; rattachement
+  seule) ; pour DLR5L17N53069, le texte n° 3393 modifie bien l'article 140 de la loi
+  ELAN (encadrement des loyers), mais « prolonger » et la contestation du loyer
+  n'ont pas été retrouvés à la fusion ; DLR5L17N50731 sourcé par une tribune (JDN, 13/11/2026) ; rattachement
   de DLR5L17N54298 à la PPL n° 2774 ; portée du délai d'un an de l'article
   L. 823-6 du code général de la fonction publique (DLR5L17N54989).
 - **30/11/2026** — Clics « Écrire » et « L'interroger » comptés et publiés (choix de
