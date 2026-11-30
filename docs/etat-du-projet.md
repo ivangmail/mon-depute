@@ -91,6 +91,9 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **30/11/2026** — Portrait des fiches : « Parmi les législatures connues (depuis
+  2002), elle a aussi été députée sous la 16e. » remplace « Depuis 2002, … », qui
+  laissait croire à une présence continue depuis 2002.
 - **29/11/2026** — Page « Présidentielle 2027 : dates, dissolution et
   législatives » (`presidentielle-legislatives-2027.html`, `collecte/elections.py`),
   lien « Élections 2027 » dans la navigation, liens depuis l'accueil et « Pourquoi ? ».

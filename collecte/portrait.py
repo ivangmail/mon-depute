@@ -95,10 +95,9 @@ def rediger(acteur, depute, commissions, legislatures, aujourdhui=None):
     autres = sorted(int(l) for l in legislatures if l and int(l) != 17)
     if autres:
         phrases.append(
-            f"Depuis 2002, {pronom.lower()} a aussi été député{e} sous "
-            + ("la " if len(autres) == 1 else "les ")
-            + enumerer(f"{n}e" for n in autres)
-            + (" législature." if len(autres) == 1 else " législatures."))
+            f"Parmi les législatures connues (depuis 2002), {pronom.lower()} a aussi été"
+            f" député{e} sous " + ("la " if len(autres) == 1 else "les ")
+            + enumerer(f"{n}e" for n in autres) + ".")
 
     if depute["groupe_libelle"]:
         verbe = "siège" if en_exercice else "siégeait en dernier lieu"

@@ -491,7 +491,8 @@ class Portrait(unittest.TestCase):
         self.assertIn("née le 15/06/1980 à Lyon (Rhône), est députée de la"
                       " 1re circonscription (Ain, 01). Elle a 45 ans.", texte)
         self.assertIn("Elle siège depuis le 07/07/2024.", texte)
-        self.assertIn("Depuis 2002, elle a aussi été députée sous les 15e et 16e législatures.",
+        self.assertIn("Parmi les législatures connues (depuis 2002), elle a aussi été députée"
+                      " sous les 15e et 16e.",
                       texte)
         self.assertIn("membre de la commission des lois (secrétaire).", texte)
         self.assertIn("Profession déclarée : technicien.", texte)
