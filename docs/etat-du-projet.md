@@ -103,7 +103,8 @@ toute proposition antérieure.
 - **01/12/2026** — Tâche planifiée des intitulés (claude.ai, « Intitulés Mon
   député (lundi) ») : déplacée de 19 h 37 à **20 h 36, heure de Paris**, le lundi.
   En heure d'été, le point du lundi part vers 19 h 25–19 h 35 à Paris (tâche
-  quotidienne à 17:23 UTC, fuseau du serveur À VÉRIFIER avec `timedatectl`) :
+  quotidienne à 17:23 UTC, serveur en UTC confirmé par `timedatectl` le
+  01/12/2026) :
   l'ancien horaire laissait quelques minutes de marge. Consigne alignée sur le
   circuit du 30/11/2026 (choix « a ») : après validation, la tâche prépare une
   branche `projet/libelles-AAAA-MM-JJ` prête à fusionner (CSV, journal, feuille de
@@ -113,7 +114,8 @@ toute proposition antérieure.
   mais impossible avec l'outil des tâches planifiées (choix des connecteurs non
   disponible pour l'organisation) ; la tâche garde tous les connecteurs du compte.
   L'alerte en cas d'échec de la tâche quotidienne existe déjà (contrôles du
-  30/11/2026). Surveillance extérieure du serveur : écartée.
+  30/11/2026), installée sur le serveur (`ExecStopPost` vérifié par l'éditeur le
+  01/12/2026). Surveillance extérieure du serveur : écartée.
 
 - **30/11/2026** — Bouton « X (message public) » dans le bloc « Lui écrire » des
   fiches (décision de l'éditeur : préremplir sur X comme pour l'e-mail) : mention du
