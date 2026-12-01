@@ -103,6 +103,9 @@ Règles :
   sessions cloud refuse la suppression de branches distantes (HTTP 403 constaté
   le 01/12/2026) : l'éditeur les supprime sur GitHub (page « Branches »).
 
+Nommage des sessions : une session par tâche, titre `[domaine] <tâche>`, voir
+`docs/lexique-sessions.md` (décision de l'éditeur du 01/12/2026).
+
 Avis d'autres IA (ChatGPT ou autre), décision de l'éditeur du 01/12/2026 :
 
 1. L'éditeur ouvre une session dédiée et y dépose la réponse (PDF ou texte),

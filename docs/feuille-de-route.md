@@ -15,7 +15,7 @@ Règles :
 - « À VÉRIFIER » signale une affirmation non confirmée à la source.
 
 Dernière mise à jour : 01/12/2026 (tâche planifiée des intitulés ; organisation
-des sessions).
+des sessions ; lexique des sessions).
 
 ---
 
@@ -365,10 +365,13 @@ Proposition : `docs/propositions/2026-12-01-organisation-sessions.md`.
 
 ### 7.3 Avis d'autres IA dans le circuit des propositions — FAIT (01/12/2026, « Travail à plusieurs sessions »)
 
-### 7.4 Une session par tâche, nommée par domaine — À DÉCIDER
+### 7.4 Une session par tâche, nommée par domaine — FAIT (01/12/2026, `docs/lexique-sessions.md`) ; « qui propose le domaine » À DÉCIDER
 
-Convention de nommage jugée pas claire par l'éditeur le 01/12/2026 : exemples
-demandés, à valider avant de l'inscrire dans `docs/etat-du-projet.md`.
+Neuf domaines gardés par l'éditeur le 01/12/2026 (`[principale]`, `[BdD]`,
+`[archi]`, `[contrôles]`, `[récurrent]`, `[évol]`, `[contenu]`, `[revue]`,
+`[orga]`). Reste à décider : la session propose-t-elle elle-même titre, domaine
+et branche (recommandation, puis une ligne dans `CLAUDE.md`), ou l'éditeur les
+fixe-t-il ?
 
 ### 7.5 Branches fusionnées à supprimer — EN ATTENTE (éditeur, sur GitHub)
 
