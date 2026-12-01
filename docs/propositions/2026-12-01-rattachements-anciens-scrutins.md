@@ -1,7 +1,9 @@
 # Rattachement des anciens votes sur l'ensemble à leur texte (point 4.4)
 
 Session `[évol] 4.4 Recherche par texte et surnom`, branche `projet/recherche-texte-surnom`,
-partie de `main` au commit `c034d32`. Proposition du 01/12/2026, **à valider par l'éditeur**.
+partie de `main` au commit `c034d32`. Proposition du 01/12/2026.
+
+**Décision de l'éditeur le 01/12/2026 : les 150 rattachements sont validés.**
 
 ## Le constat
 
@@ -194,8 +196,7 @@ Points d'attention :
 | 5728 | 25/02/2026 | proposition de loi visant à garantir l'égal accès de tous à l'accompagnement et aux soins palliatifs (deuxième… | DLR5L17N51672 | Soins palliatifs et d’accompagnement |
 | 5729 | 25/02/2026 | proposition de loi relative au droit à l'aide à mourir (deuxième lecture). | DLR5L17N51670 | Fin de vie |
 
-## Décision attendue
+## Décision
 
-- Valider les 150 lignes (ou en écarter certaines, par numéro de scrutin).
-- Après validation, la note « proposé le 01/12/2026, à valider par l'éditeur » devient
-  « validé par l'éditeur le JJ/MM/AAAA » dans `collecte/rattachements_scrutins.csv`.
+Validé par l'éditeur le 01/12/2026, sans exception : la note de chaque ligne de
+`collecte/rattachements_scrutins.csv` porte « validé par l'éditeur le 01/12/2026 ».

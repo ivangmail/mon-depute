@@ -52,8 +52,8 @@ class Surnoms(unittest.TestCase):
             self.assertEqual(surnoms.lire(os.path.join(tmp, "absent.csv")), [])
 
     def test_fichier_livre(self):
-        # Le fichier livré se lit ; la loi Duplomb y est, en attente de validation.
-        self.assertIn(("DLR5L17N50819", "proposé", "loi Duplomb"), surnoms.lire())
+        # Le fichier livré se lit ; la loi Duplomb y est, validée le 01/12/2026.
+        self.assertIn("loi Duplomb", surnoms.valides()["DLR5L17N50819"])
 
 
 class RattachementsAnciensScrutins(unittest.TestCase):

@@ -4,5 +4,6 @@
 # relu par l'éditeur, affiché et pris en compte par la recherche de textes) ;
 # surnom (60 caractères au plus) ; titre officiel, pour la relecture.
 # Les lignes qui commencent par # sont ignorées.
+# « loi Duplomb » validé par l'éditeur le 01/12/2026.
 dossier;statut;surnom;titre_officiel
-DLR5L17N50819;proposé;loi Duplomb;Proposition de loi visant à lever les contraintes à l'exercice du métier d'agriculteur
+DLR5L17N50819;validé;loi Duplomb;Proposition de loi visant à lever les contraintes à l'exercice du métier d'agriculteur
