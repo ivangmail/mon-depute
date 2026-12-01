@@ -505,8 +505,10 @@ def methodologie(db):
  chaque vote sur l’ensemble du texte la position de chaque groupe et le vote de chaque député.</p>
 <ul>
 <li><b>Textes retenus :</b> ceux que l’Assemblée a votés sur l’ensemble par un scrutin public
- pendant la législature. Les votes sur les articles, les amendements, les motions ou une partie
- d’un budget ne sont pas présentés. Un texte rejeté avant le vote sur l’ensemble (motion de rejet
+ pendant la législature. Ce vote est le plus souvent intitulé « l’ensemble de… », parfois du seul
+ nom du texte (« la proposition de loi… »). Les votes sur les articles, les amendements, les
+ motions ou une partie d’un budget ne sont pas présentés, ni, pour l’instant, les votes sur
+ l’article unique d’un texte. Un texte rejeté avant le vote sur l’ensemble (motion de rejet
  préalable, par exemple) ou adopté à main levée n’a pas de vote nominatif sur l’ensemble.</li>
 <li><b>Période couverte :</b> la législature en cours seulement (17ᵉ législature), depuis
  {depuis} du premier scrutin public publié, jusqu’à la dernière mise à jour des données (date en

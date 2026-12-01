@@ -100,6 +100,23 @@ class Textes(unittest.TestCase):
         self.assertEqual(textes.nom(dlc), "Protéger les enfants")  # intitulé validé
         self.assertEqual(textes.nom(dla), dla["titre"])
 
+    def test_vote_intitule_du_seul_nom_du_texte(self):
+        # « la proposition de résolution… » est un vote sur le texte entier ;
+        # « l'article unique de… » n'est pas retenu (À DÉCIDER).
+        self.db.executemany("INSERT INTO dossiers (uid, titre) VALUES (?,?)",
+                            [("DLD", "Résolution D"), ("DLE", "Proposition de loi E")])
+        self.db.executemany(
+            "INSERT INTO scrutins (uid, numero, date, titre, dossier_uid) VALUES (?,?,?,?,?)",
+            [("S5", 5, "2025-08-01", "la proposition de résolution visant à D (article 34-1 "
+                                     "de la Constitution).", "DLD"),
+             ("S6", 6, "2025-08-02", "le projet de loi autorisant l’approbation de F "
+                                     "(première lecture).", "DLD"),
+             ("S7", 7, "2025-08-03", "l'article unique de la proposition de loi E "
+                                     "(première lecture).", "DLE")])
+        liste = {t["uid"]: [s["numero"] for s in t["scrutins"]] for t in self.lister()}
+        self.assertEqual(liste["DLD"], [5, 6])
+        self.assertNotIn("DLE", liste)
+
     def test_page_de_recherche(self):
         html = textes.page_recherche(self.lister())
         self.assertIn('data-q="proposition de loi visant a lever les contraintes du metier d '

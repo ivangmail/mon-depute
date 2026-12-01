@@ -29,14 +29,20 @@ CHEMIN_RECHERCHE = "textes.html"
 DOSSIER_PAGES = "textes"
 SCRIPT = "textes.js"
 
-# Scrutin sur l'ensemble d'un texte. Les votes sur « l'ensemble de la première
-# partie » d'un budget ne portent pas sur le texte entier : ils sont écartés.
+# Scrutin sur l'ensemble d'un texte. Il est le plus souvent intitulé « l'ensemble
+# de… », parfois du seul nom du texte (« la proposition de loi… », « le projet de
+# loi… », « la proposition de résolution… » : 16 votes au 01/12/2026, dont le vote
+# solennel n° 8705). Les votes sur « l'ensemble de la première partie » d'un budget
+# ne portent pas sur le texte entier : ils sont écartés. Les votes sur « l'article
+# unique » d'un texte ne sont pas retenus (À DÉCIDER, voir la feuille de route).
 _TITRE = "replace(lower(s.titre), '’', char(39))"
-ENSEMBLE = f"""({_TITRE} LIKE 'l' || char(39) || 'ensemble%'
+ENSEMBLE = f"""(({_TITRE} LIKE 'l' || char(39) || 'ensemble%'
     AND {_TITRE} NOT LIKE 'l' || char(39) || 'ensemble de la premi_re partie%'
     AND {_TITRE} NOT LIKE 'l' || char(39) || 'ensemble de la deuxi_me partie%'
     AND {_TITRE} NOT LIKE 'l' || char(39) || 'ensemble de la troisi_me partie%'
-    AND {_TITRE} NOT LIKE 'l' || char(39) || 'ensemble de la quatri_me partie%')"""
+    AND {_TITRE} NOT LIKE 'l' || char(39) || 'ensemble de la quatri_me partie%')
+    OR {_TITRE} LIKE 'la proposition de loi%' OR {_TITRE} LIKE 'le projet de loi%'
+    OR {_TITRE} LIKE 'la proposition de r_solution%')"""
 
 NON_INSCRITS = "NI"
 COLONNES = ("pour", "contre", "abstention", "sans")
