@@ -26,7 +26,7 @@ des sessions ; lexique des sessions).
 | 30/11/2026 | Point du lundi (e-mail à l'éditeur) : intitulés à proposer s'il en signale | FAIT (20 textes validés) |
 | 07/12/2026 | Tâche des intitulés à 20 h 36 : premier passage avec la branche prête à fusionner (consigne du 01/12/2026) | EN ATTENTE |
 | 02/12/2026 | Lettre hebdomadaire : premier envoi avec « L'interroger sur ce vote », frise, thèmes | EN ATTENTE |
-| 03/12/2026 | Lettres mensuelles (voir 4.1 : jamais vérifiées) | EN ATTENTE |
+| 03/12/2026 | Lettres mensuelles (vérifiées le 30/11/2026, voir 4.1) : capture d'écran de la lettre reçue, ligne « dont N trop lourdes » du journal d'envoi | EN ATTENTE |
 
 Rendu réel de la lettre dans Gmail, Outlook, mode sombre et téléphone : jamais
 vérifié. Une capture d'écran de l'éditeur après l'envoi du 02/12 suffit.
@@ -376,10 +376,10 @@ Neuf domaines gardés par l'éditeur le 01/12/2026 (`[principale]`, `[BdD]`,
 et branche (recommandation, puis une ligne dans `CLAUDE.md`), ou l'éditeur les
 fixe-t-il ?
 
-### 7.5 Branches fusionnées à supprimer — EN ATTENTE (éditeur, sur GitHub)
+### 7.5 Branches fusionnées à supprimer — FAIT (01/12/2026, par l'éditeur sur GitHub ; vérifié : seule `main` reste)
 
 Suppression acceptée par l'éditeur le 01/12/2026, refusée par le proxy git de la
-session (HTTP 403) : `ccr-b158afea-texobv`, `projet/contacts`,
+session (HTTP 403), faite par l'éditeur : `ccr-b158afea-texobv`, `projet/contacts`,
 `projet/libelles-2026-11-24`, `projet/libelles-revue-2026-11-30`,
 `projet/references`, `travail/presidentielle-2027`. Après fusion :
 `projet/regle-journal-sessions`, `projet/taches-planifiees`,
@@ -387,16 +387,19 @@ session (HTTP 403) : `ccr-b158afea-texobv`, `projet/contacts`,
 
 ## Ordre proposé
 
-1. **4.1** Lettre mensuelle (avant le 03/12).
-2. **0** Surveillance des envois et rendu de la lettre.
-3. **2.1 et 2.2** Contrôles automatiques (peu de travail, protège tout le reste).
-4. **1.3 puis 1.1** Statistiques agrégées (après réécriture de la page
-   Confidentialité).
-5. **2.3** Audit RGPD (préalable à 6.1).
-6. **4.4** Recherche par texte et alias, puis **4.5** refonte des fiches (votes
-   par thème) et **4.2** thèmes de prédilection.
-7. **6.1** Pilote auprès de quelques députés, puis tous.
-8. **3** Canaux sociaux, selon la décision de principe.
+Mis à jour le 01/12/2026. Faits : 4.1 (lettre mensuelle), 2.1 et 2.2 en partie
+(contrôles), 1.3 et 1.1 (statistiques), 2.3 (audit RGPD), 3 pour X.
+
+1. **0** Surveillance des envois du 02/12 et du 03/12 et rendu réel de la lettre.
+2. **4.4** Recherche par texte et alias (session dédiée `[évol]`), puis **4.5**
+   refonte des fiches (votes par thème) et **4.2** thèmes de prédilection.
+3. **6.1** Pilote auprès de quelques députés (dont Marie-Charlotte Garin), puis tous ;
+   cadrage RGPD propre à cette prise de contact.
+4. **2.2** Reste des contrôles : limitation des requêtes dans Caddy, revue des
+   protections du formulaire.
+5. **2.3** Suites de l'audit à l'éditeur : région Scaleway, journaux d'envoi,
+   relecture juridique.
+6. **3** Autres canaux que X, selon décision.
 
 ## Questions à l'éditeur
 
