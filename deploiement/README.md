@@ -93,6 +93,18 @@ Pour voir ce qui partirait sans rien envoyer :
 runuser -u mondepute -- bash -c 'set -a; . /etc/mon-depute.env; cd /srv/mon-depute/code; python3 -m lettre envoyer --a-blanc'
 ```
 
+## Demande d'un abonné (accès, effacement)
+
+Pour répondre à une personne qui demande ce que le site conserve sur elle, ou son
+effacement (RGPD, articles 15 et 17), sans requête SQL à la main :
+
+```bash
+runuser -u mondepute -- bash -c 'set -a; . /etc/mon-depute.env; cd /srv/mon-depute/code; python3 -m lettre abonne adresse@exemple.fr'
+```
+
+Ajouter `--effacer` à la fin de la commande Python pour tout effacer ; l'adresse
+disparaît des copies de sauvegarde au plus tard 14 jours après.
+
 ## Contrôles quotidiens
 
 Après la tâche quotidienne, même si une de ses étapes a échoué, systemd lance

@@ -34,8 +34,10 @@ DECALAGE = 2
 COURRIEL = re.compile(r"^[^@\s<>\"',;]+@[^@\s<>\"',;]+\.[^@\s<>\"',;]{2,}$")
 
 SCHEMA = """
+-- AUTOINCREMENT : un numéro d'abonné n'est jamais réattribué, sinon les liens
+-- signés d'un ancien abonné vaudraient pour le suivant (audit RGPD du 01/12/2026).
 CREATE TABLE IF NOT EXISTS abonnes (
-    id                  INTEGER PRIMARY KEY,
+    id                  INTEGER PRIMARY KEY AUTOINCREMENT,
     email               TEXT NOT NULL,
     num_departement     TEXT NOT NULL,
     num_circo           TEXT NOT NULL,
@@ -49,8 +51,6 @@ CREATE TABLE IF NOT EXISTS abonnes (
     UNIQUE (email, num_departement, num_circo)
 );
 
--- Nombres par jour, sans aucune donnée personnelle : seul moyen de suivre les
--- désabonnements, puisqu'un désabonnement efface la ligne de l'abonné.
 -- Clics sur un bouton d'envoi d'un message au député (« Écrire », « L'interroger
 -- sur ce vote ») : jour, député, scrutin (0 si aucun), origine. Rien d'autre :
 -- ni adresse IP, ni identifiant. Publiés de façon agrégée (décision du 30/11/2026).
@@ -63,6 +63,8 @@ CREATE TABLE IF NOT EXISTS clics (
     PRIMARY KEY (jour, depute, scrutin, origine)
 );
 
+-- Nombres par jour, sans aucune donnée personnelle : seul moyen de suivre les
+-- désabonnements, puisqu'un désabonnement efface la ligne de l'abonné.
 CREATE TABLE IF NOT EXISTS compteurs (
     jour      TEXT NOT NULL,
     evenement TEXT NOT NULL,           -- inscription, confirmation, desabonnement
@@ -83,7 +85,34 @@ def ouvrir(chemin):
     if "themes" not in [c[1] for c in db.execute("PRAGMA table_info(abonnes)")]:
         db.execute("ALTER TABLE abonnes ADD COLUMN themes TEXT")
         db.commit()
+    _sans_reattribution(db)
     return db
+
+
+def _sans_reattribution(db):
+    """Base créée avant le 01/12/2026 : la table des abonnés est recréée avec
+    AUTOINCREMENT, lignes et numéros copiés à l'identique. Les liens déjà envoyés
+    restent valables ; aucun numéro ne pourra plus être réattribué."""
+    sql = db.execute("SELECT sql FROM sqlite_master WHERE name = 'abonnes'").fetchone()[0]
+    if "AUTOINCREMENT" in sql.upper():
+        return
+    colonnes = ", ".join(c[1] for c in db.execute("PRAGMA table_info(abonnes)"))
+    creation = SCHEMA[SCHEMA.index("CREATE TABLE IF NOT EXISTS abonnes"):SCHEMA.index(");") + 2]
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        if "AUTOINCREMENT" in db.execute(
+                "SELECT sql FROM sqlite_master WHERE name = 'abonnes'").fetchone()[0].upper():
+            db.rollback()   # un autre processus vient de faire la migration
+            return
+        db.execute("ALTER TABLE abonnes RENAME TO abonnes_avant_migration")
+        db.execute(creation)
+        db.execute(f"INSERT INTO abonnes ({colonnes}) SELECT {colonnes}"
+                   " FROM abonnes_avant_migration")
+        db.execute("DROP TABLE abonnes_avant_migration")
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
 
 
 def compter(db, evenement, instant=None):

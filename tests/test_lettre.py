@@ -25,6 +25,36 @@ class Abonnes(unittest.TestCase):
     def tearDown(self):
         self.db.close()
 
+    def test_numero_jamais_reattribue(self):
+        """Audit RGPD du 01/12/2026 : sans AUTOINCREMENT, le numéro du dernier abonné
+        supprimé revenait au suivant, et ses anciens liens signés valaient pour lui."""
+        import sqlite3
+        secret = b"s" * 32
+        with tempfile.TemporaryDirectory() as dossier:
+            chemin = os.path.join(dossier, "ancienne.sqlite")
+            ancienne = sqlite3.connect(chemin)   # base créée avant la correction
+            ancienne.executescript(abonnes.SCHEMA.replace(" AUTOINCREMENT", ""))
+            ancienne.execute("INSERT INTO abonnes (email, num_departement, num_circo, frequence,"
+                             " statut, cree_le) VALUES ('a@x.fr', '10', '2', 'hebdomadaire',"
+                             " 'actif', '2026-11-01'), ('b@x.fr', '10', '2', 'hebdomadaire',"
+                             " 'actif', '2026-11-02')")
+            ancienne.commit()
+            ancienne.close()
+            db = abonnes.ouvrir(chemin)
+            self.assertIn("AUTOINCREMENT", db.execute(
+                "SELECT sql FROM sqlite_master WHERE name = 'abonnes'").fetchone()[0])
+            self.assertEqual([tuple(l) for l in db.execute(
+                "SELECT id, email, cree_le FROM abonnes ORDER BY id")],
+                [(1, "a@x.fr", "2026-11-01"), (2, "b@x.fr", "2026-11-02")])
+            lien = abonnes.jeton(secret, 2, "gerer")
+            abonnes.supprimer(db, 2)
+            nouveau, _ = abonnes.inscrire(db, "c@x.fr", "75", "1", "hebdomadaire")
+            nouveau = nouveau if isinstance(nouveau, int) else nouveau["id"]
+            self.assertEqual(nouveau, 3)
+            self.assertNotEqual(abonnes.verifier(secret, lien, "gerer"), nouveau)
+            db.close()
+            abonnes.ouvrir(chemin).close()   # réouverture : rien à refaire
+
     def test_adresses(self):
         self.assertEqual(abonnes.normaliser("  Ada@Exemple.FR "), "ada@exemple.fr")
         for mauvaise in ("", "ada", "ada@", "a b@exemple.fr", "ada@exemple", "a@b.fr, c@d.fr",
@@ -890,6 +920,27 @@ class Lettre(unittest.TestCase):
         db.close()
         self.assertEqual(lignes, [("PA1", 0, "site", 1), ("PA1", 12, "lettre", 4)])
         self.assertEqual(colonnes, ["jour", "depute", "scrutin", "origine", "nombre"])
+
+    def test_demande_d_acces_et_d_effacement(self):
+        from lettre.__main__ import abonne
+        db = abonnes.ouvrir(self.config.abonnes)
+        abonnes.inscrire(db, "ada@exemple.fr", "10", "2", "hebdomadaire", T0,
+                         themes=["Défense"])
+        abonnes.inscrire(db, "ada@exemple.fr", "75", "1", "mensuelle", T0)
+        abonnes.inscrire(db, "autre@exemple.fr", "10", "2", "hebdomadaire", T0)
+        db.close()
+        journal = []
+        self.assertEqual(abonne(self.config, " ADA@exemple.fr", journal=journal.append), 2)
+        texte = "\n".join(journal)
+        self.assertIn("circonscription 2 du département 10, hebdomadaire, statut attente", texte)
+        self.assertIn("thèmes mis en avant : Défense", texte)
+        self.assertNotIn("autre@", texte)
+        abonne(self.config, "ada@exemple.fr", effacer=True, journal=journal.append)
+        self.assertIn("2 abonnement(s) effacé(s)", journal[-1])
+        self.assertEqual(abonne(self.config, "ada@exemple.fr", journal=journal.append), 0)
+        db = abonnes.ouvrir(self.config.abonnes)
+        self.assertEqual(db.execute("SELECT count(*) FROM abonnes").fetchone()[0], 1)
+        db.close()
 
     def test_bilan_des_abonnements(self):
         db = abonnes.ouvrir(self.config.abonnes)

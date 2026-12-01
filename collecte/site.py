@@ -989,7 +989,8 @@ def confidentialite(api_url, editeur=None, contact=None, sauvegarde_distante=Fal
 <h2>La lettre d’information</h2>
 <p>Si vous vous abonnez à l’activité d’un député, sont conservées : votre adresse e-mail, la
  circonscription suivie, la fréquence choisie et, si vous en avez choisi, les thèmes à mettre en
- avant. Rien d’autre : ni nom, ni adresse postale, ni adresse IP.</p>
+ avant, ainsi que les dates de votre inscription, de sa confirmation (la preuve de votre
+ consentement) et du dernier envoi. Rien d’autre : ni nom, ni adresse postale, ni adresse IP.</p>
 <ul>
 <li><b>Finalité :</b> vous envoyer cette lettre, et rien d’autre. Votre adresse n’est ni cédée,
  ni utilisée pour un autre envoi.</li>
@@ -1007,8 +1008,9 @@ def confidentialite(api_url, editeur=None, contact=None, sauvegarde_distante=Fal
  suivent son activité par e-mail, circonscription par circonscription. En dessous de 5, elle
  écrit seulement « moins de 5 », pour qu’un petit nombre ne permette pas de deviner qui est
  abonné.</li>
-<li><b>Envoi :</b> les lettres sont acheminées par un prestataire d’envoi d’e-mails, qui reçoit
- votre adresse pour cette seule opération.</li>
+<li><b>Envoi et hébergement :</b> les lettres sont acheminées par le service d’envoi d’e-mails de
+ Scaleway, qui reçoit votre adresse pour cette seule opération. Scaleway héberge aussi le site, la
+ base des abonnés et ses copies de sauvegarde.</li>
 </ul>
 <p>Vous disposez d’un droit d’accès, de rectification et d’effacement de ces données, et du droit
  d’introduire une réclamation auprès de la CNIL.</p>""".replace("{distante}", distante) \

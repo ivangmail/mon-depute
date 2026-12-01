@@ -134,7 +134,7 @@ Challenge et proposition :
   double confirmation) et limitation du nombre de requêtes par adresse IP au niveau
   de Caddy.
 
-### 2.3 Audit RGPD de la base des abonnés — FAIT (01/12/2026, `docs/conformite-rgpd.md`) ; actions de sa section 5 À DÉCIDER
+### 2.3 Audit RGPD de la base des abonnés — FAIT (01/12/2026, `docs/conformite-rgpd.md`) ; actions 1 à 3 faites, 5 et 6 à l'éditeur
 
 Livrable proposé : une fiche de conformité dans `docs/` (ce n'est pas un avis
 juridique) :

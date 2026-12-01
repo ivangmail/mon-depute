@@ -132,9 +132,9 @@ peut pas savoir si une réattribution a déjà eu lieu sur le serveur.
 
 | # | Action | Type | Statut |
 |---|---|---|---|
-| 1 | Empêcher la réattribution des numéros d'abonnés (2.3) | Code | À DÉCIDER |
-| 2 | Nommer Scaleway et citer les dates conservées dans la page Confidentialité (3.1, 3.2) | Texte | À DÉCIDER |
-| 3 | Commande pour traiter une demande d'accès ou d'effacement à partir d'une adresse (`python3 -m lettre abonne ADRESSE`, affichage ou effacement), au lieu d'une requête SQL à la main | Code | À DÉCIDER |
+| 1 | Empêcher la réattribution des numéros d'abonnés (2.3) | Code | FAIT (01/12/2026 : table recréée avec AUTOINCREMENT au premier démarrage) |
+| 2 | Nommer Scaleway et citer les dates conservées dans la page Confidentialité (3.1, 3.2) | Texte | FAIT (01/12/2026) |
+| 3 | Commande pour traiter une demande d'accès ou d'effacement à partir d'une adresse (`python3 -m lettre abonne ADRESSE`, affichage ou effacement), au lieu d'une requête SQL à la main | Code | FAIT (01/12/2026, voir `deploiement/README.md`) |
 | 4 | Conserver ce registre (section 1) et le relire une fois par an | Document | FAIT (ce fichier) |
 | 5 | Vérifier la configuration réelle de Caddy, la région des services Scaleway et la durée des journaux d'envoi | Éditeur | À FAIRE |
 | 6 | Faire relire les points de la section 4 par un juriste | Éditeur | À FAIRE |

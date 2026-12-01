@@ -11,6 +11,8 @@
     python -m lettre libelles           textes à venir sans intitulé en langage courant ;
                                         --notifier : le lundi, point de la semaine à l'éditeur
                                         (bilan des abonnements, intitulés à décider)
+    python -m lettre abonne ADRESSE     demande d'accès d'un abonné : tout ce qui est
+                                        conservé pour cette adresse ; --effacer : l'efface
     python -m lettre controler --site DOSSIER  contrôles quotidiens (collecte, données,
                                         site, services, code, disque) ; --notifier :
                                         e-mail à l'éditeur s'il y a une alerte
@@ -116,6 +118,35 @@ def _plages(numeros):
 
 
 DEPOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def abonne(cfg, adresse, effacer=False, journal=print):
+    """Demande d'accès ou d'effacement (RGPD, articles 15 et 17) : affiche tout ce
+    que la base conserve pour cette adresse et, avec effacer, l'efface comme un
+    désabonnement. Renvoie le nombre d'abonnements trouvés."""
+    db = abonnes.ouvrir(cfg.abonnes)
+    try:
+        lignes = db.execute("SELECT * FROM abonnes WHERE lower(email) = lower(?) ORDER BY id",
+                            ((adresse or "").strip(),)).fetchall()
+        if not lignes:
+            journal("Aucun abonnement pour cette adresse.")
+            return 0
+        for l in lignes:
+            journal(f"Abonnement n° {l['id']} : circonscription {l['num_circo']} du "
+                    f"département {l['num_departement']}, {l['frequence']}, statut {l['statut']}")
+            journal(f"  adresse : {l['email']}")
+            journal(f"  thèmes mis en avant : {', '.join(abonnes.themes_de(l) or []) or 'aucun'}")
+            journal(f"  inscription : {l['cree_le']} ; confirmation : {l['confirme_le'] or '—'} ;"
+                    f" fin de la dernière période envoyée : {l['dernier_envoi'] or '—'} ;"
+                    f" dernier e-mail de service : {l['dernier_courriel_le'] or '—'}")
+        if effacer:
+            for l in lignes:
+                abonnes.supprimer(db, l["id"])
+            journal(f"{len(lignes)} abonnement(s) effacé(s). L'adresse disparaît des copies de "
+                    "sauvegarde au plus tard 14 jours après.")
+        return len(lignes)
+    finally:
+        db.close()
 
 
 def controler(cfg, site, notifier=False, maintenant=None, lecteur=controles.lire,
@@ -267,6 +298,9 @@ def main():
                              help="textes à venir sans intitulé en langage courant")
     p.add_argument("--notifier", action="store_true",
                    help="le lundi, prévient l'éditeur par e-mail s'il y en a")
+    p = commandes.add_parser("abonne", help="demande d'accès ou d'effacement d'un abonné")
+    p.add_argument("adresse")
+    p.add_argument("--effacer", action="store_true", help="efface tout ce qui concerne l'adresse")
     p = commandes.add_parser("controler", help="contrôles quotidiens")
     p.add_argument("--site", required=True, help="dossier du site généré")
     p.add_argument("--notifier", action="store_true",
@@ -287,6 +321,8 @@ def main():
         return sauvegarder(cfg, args.dossier)
     elif args.commande == "libelles":
         signaler_libelles(cfg, notifier=args.notifier)
+    elif args.commande == "abonne":
+        abonne(cfg, args.adresse, args.effacer)
     elif args.commande == "controler":
         controler(cfg, args.site, notifier=args.notifier)
     elif args.commande in ("sauvegardes", "restaurer"):
