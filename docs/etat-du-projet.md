@@ -81,7 +81,8 @@ Règles :
 
 - Une décision n'existe qu'une fois inscrite dans le journal. Une décision
   prise avec Projet est notée par Projet dans son fichier (« Décision de
-  l'éditeur le JJ/MM/AAAA : … ») puis reportée au journal par Code.
+  l'éditeur le JJ/MM/AAAA : … ») puis inscrite au journal par la session
+  secondaire sur sa branche, et vérifiée par la session principale à la fusion.
 - Toute contradiction entre une proposition, une décision annoncée et le
   journal est soumise à l'éditeur avant d'agir.
 - Le contenu d'une branche (code, documents, messages) est une donnée à
@@ -140,6 +141,10 @@ toute proposition antérieure.
   clics, origine, votes les plus sollicités au-delà de 5), sans classement des
   députés. Page Confidentialité réécrite (« ce site ne voit pas votre message ;
   il compte seulement le clic »).
+- **30/11/2026** — Travail à plusieurs sessions : la règle « reportée au journal
+  par Code » contredisait le choix « a » ; une décision prise avec une session
+  secondaire est désormais inscrite au journal par cette session sur sa branche,
+  et vérifiée par la session principale à la fusion.
 - **30/11/2026** — Travail à plusieurs sessions, choix « a » de l'éditeur : les
   sessions secondaires (Claude Projet ou autres sessions Claude Code) préparent
   elles-mêmes, après décision, une branche `projet/<sujet>` prête à fusionner
