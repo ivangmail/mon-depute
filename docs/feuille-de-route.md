@@ -258,6 +258,10 @@ solennels : `MAJEUR` dans `lettre/contenu.py`), et rattacher à leur texte ceux 
 mars 2026, comme les 150 autres. En attendant, la Méthodologie (« ceux que l'Assemblée
 a votés sur l'ensemble ») est un peu plus large que ce que la page montre.
 
+Période couverte précisée dans la Méthodologie (01/12/2026, branche
+`projet/recherche-texte-periode`) : 17ᵉ législature seulement, depuis le 08/10/2024.
+Remonter à la 16ᵉ législature : non demandé, À DÉCIDER si besoin.
+
 Décisions de l'éditeur du 01/12/2026 (journal) : recherche de **textes** seulement,
 index statique, votes sur l'ensemble du texte, vote de chaque député et ligne de
 chaque groupe (règle des 60 %) ; anciens votes rattachés par

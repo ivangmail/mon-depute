@@ -120,6 +120,12 @@ class Textes(unittest.TestCase):
         vide = dict.fromkeys(textes.COLONNES, 0)
         self.assertIn("Aucun vote", textes.position_groupe(vide, None, "UN"))
 
+    def test_methodologie_periode_couverte(self):
+        from collecte import site
+        html = site.methodologie(self.db)
+        self.assertIn("<b>Période couverte :</b>", html)
+        self.assertIn("depuis\n le 10/01/2025, date du premier scrutin public publié", html)
+
     def test_page_d_un_texte(self):
         liste = {t["uid"]: t for t in self.lister()}
         chemins = {"PA1": "deputes/ada-durand.html", "PA2": "deputes/leo-martin.html"}

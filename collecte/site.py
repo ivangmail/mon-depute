@@ -423,6 +423,8 @@ def methodologie(db):
     scrutins = n("SELECT count(*) FROM scrutins")
     commissions = n("SELECT count(*) FROM reunions WHERE type = 'commission'")
     feuilles = n("SELECT count(*) FROM reunions_comptees")
+    premier_scrutin = n("SELECT min(date) FROM scrutins")
+    depuis = f"le {fiche.jour(premier_scrutin)}, date" if premier_scrutin else "la date"
     moy = lambda cle: fiche.pourcent(m[("tous", cle)]["valeur"]) if ("tous", cle) in m else "—"
     return f"""
 <h1>Méthodologie</h1>
@@ -506,6 +508,12 @@ def methodologie(db):
  pendant la législature. Les votes sur les articles, les amendements, les motions ou une partie
  d’un budget ne sont pas présentés. Un texte rejeté avant le vote sur l’ensemble (motion de rejet
  préalable, par exemple) ou adopté à main levée n’a pas de vote nominatif sur l’ensemble.</li>
+<li><b>Période couverte :</b> la législature en cours seulement (17ᵉ législature), depuis
+ {depuis} du premier scrutin public publié, jusqu’à la dernière mise à jour des données (date en
+ haut de chaque page ; mise à jour chaque jour). Pour chaque vote, seuls les députés en mandat ce
+ jour-là sont présentés : un député arrivé en cours de législature n’apparaît qu’à partir de son
+ arrivée, un député parti jusqu’à son départ. Les votes des législatures précédentes ne sont pas
+ repris, y compris pour les députés qui siégeaient déjà avant 2024.</li>
 <li><b>Rattachement au texte :</b> les données de l’Assemblée indiquent le texte de chaque scrutin
  depuis mars 2026 seulement. Pour les votes plus anciens, le texte a été retrouvé d’après le titre
  du scrutin et les étapes du dossier le même jour, puis relu par l’éditeur du site.</li>
