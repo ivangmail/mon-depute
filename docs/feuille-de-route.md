@@ -1,7 +1,8 @@
 # Feuille de route — Mon député
 
 Document de référence, à relire **à la fin de chaque tâche** pour choisir la
-suivante. Il reprend tous les points ouverts du journal (`docs/etat-du-projet.md`)
+suivante. Il reprend tous les points ouverts du journal (alors dans
+`docs/etat-du-projet.md`, depuis le 01/12/2026 dans `docs/journal/`)
 au 30/11/2026 et les demandes de l'éditeur du même jour, avec pour chacune une
 analyse critique (« challenge »).
 
@@ -13,7 +14,8 @@ Règles :
   (dépend d'un tiers) ;
 - « À VÉRIFIER » signale une affirmation non confirmée à la source.
 
-Dernière mise à jour : 01/12/2026 (tâche planifiée des intitulés).
+Dernière mise à jour : 01/12/2026 (tâche planifiée des intitulés ; organisation
+des sessions).
 
 ---
 
@@ -352,6 +354,30 @@ Proposition : brouillon de l'e-mail rédigé par Claude, validé par l'éditeur,
 envoyé par l'éditeur.
 
 ---
+
+## 7. Organisation du travail à plusieurs sessions
+
+Proposition : `docs/propositions/2026-12-01-organisation-sessions.md`.
+
+### 7.1 Journal des décisions, un fichier par mois — FAIT (01/12/2026, `docs/journal/`)
+
+### 7.2 Inventaire des branches au début de chaque session — FAIT (01/12/2026, `CLAUDE.md`)
+
+### 7.3 Avis d'autres IA dans le circuit des propositions — FAIT (01/12/2026, « Travail à plusieurs sessions »)
+
+### 7.4 Une session par tâche, nommée par domaine — À DÉCIDER
+
+Convention de nommage jugée pas claire par l'éditeur le 01/12/2026 : exemples
+demandés, à valider avant de l'inscrire dans `docs/etat-du-projet.md`.
+
+### 7.5 Branches fusionnées à supprimer — EN ATTENTE (éditeur, sur GitHub)
+
+Suppression acceptée par l'éditeur le 01/12/2026, refusée par le proxy git de la
+session (HTTP 403) : `ccr-b158afea-texobv`, `projet/contacts`,
+`projet/libelles-2026-11-24`, `projet/libelles-revue-2026-11-30`,
+`projet/references`, `travail/presidentielle-2027`. Après fusion :
+`projet/regle-journal-sessions`, `projet/taches-planifiees`,
+`projet/libelles-2026-11-30` et `projet/organisation-sessions`.
 
 ## Ordre proposé
 

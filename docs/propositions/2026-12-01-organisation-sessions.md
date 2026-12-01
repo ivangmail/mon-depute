@@ -208,3 +208,15 @@ par l'éditeur figure déjà dans cette branche (feuille de route).
 5. Branches : fusionner `projet/regle-journal-sessions` et
    `projet/taches-planifiees` (session principale) ? Que faire de
    `projet/libelles-2026-11-30` ?
+
+---
+
+## 8. Décisions de l'éditeur le 01/12/2026
+
+1. Convention de nommage : pas claire, exemples demandés (À DÉCIDER).
+2. Ajout à `CLAUDE.md` : accepté. Claude Projet lit le dépôt par son connecteur
+   GitHub.
+3. Option A (un fichier par mois).
+4. Circuit des avis d'autres IA : accepté.
+5. « Fusionne » : `projet/regle-journal-sessions`, `projet/taches-planifiees` et
+   `projet/libelles-2026-11-30`.
