@@ -101,6 +101,23 @@ Règles :
 Décisions de l'éditeur, de la plus récente à la plus ancienne. Elles priment sur
 toute proposition antérieure.
 
+- **01/12/2026** — Tâche planifiée des intitulés (claude.ai, « Intitulés Mon
+  député (lundi) ») : déplacée de 19 h 37 à **20 h 36, heure de Paris**, le lundi.
+  En heure d'été, le point du lundi part vers 19 h 25–19 h 35 à Paris (tâche
+  quotidienne à 17:23 UTC, serveur en UTC confirmé par `timedatectl` le
+  01/12/2026) :
+  l'ancien horaire laissait quelques minutes de marge. Consigne alignée sur le
+  circuit du 30/11/2026 (choix « a ») : après validation, la tâche prépare une
+  branche `projet/libelles-AAAA-MM-JJ` prête à fusionner (CSV, journal, feuille de
+  route, tests) et donne la phrase « fusionne … » ; elle prime sur le skill
+  `libelles-mon-depute`, qui décrit encore l'ancien circuit (mise à jour par
+  l'éditeur, voir la feuille de route). Connecteurs limités à Gmail : souhaité,
+  mais impossible avec l'outil des tâches planifiées (choix des connecteurs non
+  disponible pour l'organisation) ; la tâche garde tous les connecteurs du compte.
+  L'alerte en cas d'échec de la tâche quotidienne existe déjà (contrôles du
+  30/11/2026), installée sur le serveur (`ExecStopPost` vérifié par l'éditeur le
+  01/12/2026). Surveillance extérieure du serveur : écartée.
+
 - **30/11/2026** — Bouton « X (message public) » dans le bloc « Lui écrire » des
   fiches (décision de l'éditeur : préremplir sur X comme pour l'e-mail) : mention du
   compte publié par l'Assemblée (356 députés en exercice sur 574 au 10/11/2026 ;
@@ -348,6 +365,12 @@ abonnés (copie locale + copie chiffrée dans Scaleway Object Storage, région
 Paris), collecte et régénération du site, purge des inscriptions non
 confirmées, signalement des textes sans intitulé (e-mail le lundi), envoi des
 lettres dues.
+
+Hors du serveur, une tâche planifiée de claude.ai, « Intitulés Mon député
+(lundi) », tourne le lundi à 20 h 36, heure de Paris : elle lit le point du lundi
+dans Gmail, propose les intitulés à l'éditeur et, après sa validation, prépare une
+branche `projet/libelles-AAAA-MM-JJ` prête à fusionner. C'est le seul usage
+récurrent de l'IA ; aucun appel à une IA n'a lieu sur le serveur.
 
 Commandes types pour l'éditeur (toujours en blocs séparés) :
 

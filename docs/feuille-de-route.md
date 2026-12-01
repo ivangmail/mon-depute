@@ -13,7 +13,7 @@ Règles :
   (dépend d'un tiers) ;
 - « À VÉRIFIER » signale une affirmation non confirmée à la source.
 
-Dernière mise à jour : 30/11/2026 (décisions de l'éditeur).
+Dernière mise à jour : 01/12/2026 (tâche planifiée des intitulés).
 
 ---
 
@@ -21,7 +21,8 @@ Dernière mise à jour : 30/11/2026 (décisions de l'éditeur).
 
 | Date | Quoi | Statut |
 |---|---|---|
-| 30/11/2026 | Point du lundi (e-mail à l'éditeur) : intitulés à proposer s'il en signale | EN ATTENTE |
+| 30/11/2026 | Point du lundi (e-mail à l'éditeur) : intitulés à proposer s'il en signale | FAIT (20 textes validés) |
+| 07/12/2026 | Tâche des intitulés à 20 h 36 : premier passage avec la branche prête à fusionner (consigne du 01/12/2026) | EN ATTENTE |
 | 02/12/2026 | Lettre hebdomadaire : premier envoi avec « L'interroger sur ce vote », frise, thèmes | EN ATTENTE |
 | 03/12/2026 | Lettres mensuelles (voir 4.1 : jamais vérifiées) | EN ATTENTE |
 
@@ -284,7 +285,16 @@ Reste, dans l'ordre de `docs/propositions/2026-11-25-refonte-lettre-et-site.md`
 
 - Intitulés en langage courant des nouveaux textes : chaque semaine, sur demande
   (« propose les libellés des nouveaux textes »). — FAIT pour le point du lundi du
-  30/11/2026 (20 textes) ; à refaire chaque lundi.
+  30/11/2026 (20 textes) ; à refaire chaque lundi. Tâche planifiée de claude.ai le
+  lundi à 20 h 36, heure de Paris ; consigne alignée sur le circuit des branches
+  prêtes à fusionner (01/12/2026).
+- Skill `libelles-mon-depute` (claude.ai) : remplacer l'ancien circuit (fichier de
+  proposition, « lis la branche ») par celui des branches prêtes à fusionner. —
+  PRÊT, à faire par l'éditeur dans les réglages des skills (texte fourni le
+  01/12/2026). En attendant, la consigne de la tâche planifiée prime sur le skill.
+- Connecteurs de la tâche planifiée limités à Gmail. — EN ATTENTE : impossible
+  avec l'outil des tâches planifiées ; réglage à chercher par l'éditeur dans
+  claude.ai (À VÉRIFIER qu'il existe).
 - Revue des anciens intitulés à verbe d'appréciation (décision du 26/11/2026). —
   FAIT le 30/11/2026 (10 lignes revues, branche `projet/libelles-revue-2026-11-30`,
   fusionnée le 30/11/2026) ; À VÉRIFIER : dispositif de DLR5L17N55014, formulation
