@@ -292,8 +292,8 @@ Reste, dans l'ordre de `docs/propositions/2026-11-25-refonte-lettre-et-site.md`
   prêtes à fusionner (01/12/2026).
 - Skill `libelles-mon-depute` (claude.ai) : remplacer l'ancien circuit (fichier de
   proposition, « lis la branche ») par celui des branches prêtes à fusionner. —
-  PRÊT, à faire par l'éditeur dans les réglages des skills (texte fourni le
-  01/12/2026). En attendant, la consigne de la tâche planifiée prime sur le skill.
+  FAIT le 01/12/2026 par l'éditeur dans les réglages des skills (déclaré par
+  l'éditeur, non vérifiable depuis une session Claude Code).
 - Connecteurs de la tâche planifiée limités à Gmail. — EN ATTENTE : impossible
   avec l'outil des tâches planifiées ; réglage à chercher par l'éditeur dans
   claude.ai (À VÉRIFIER qu'il existe).
