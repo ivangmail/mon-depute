@@ -1,0 +1,8 @@
+# Surnoms des textes, tels qu'on les entend dans le débat public (« loi Duplomb »).
+# Ils ne figurent pas dans les données officielles. Une ligne par surnom :
+# identifiant du dossier ; statut (« proposé » : pas encore affiché ; « validé » :
+# relu par l'éditeur, affiché et pris en compte par la recherche de textes) ;
+# surnom (60 caractères au plus) ; titre officiel, pour la relecture.
+# Les lignes qui commencent par # sont ignorées.
+dossier;statut;surnom;titre_officiel
+DLR5L17N50819;proposé;loi Duplomb;Proposition de loi visant à lever les contraintes à l'exercice du métier d'agriculteur

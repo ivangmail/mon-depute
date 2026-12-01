@@ -9,7 +9,8 @@ import json
 import os
 from html import escape
 
-from . import abonnes_publics, elections, etranger, fiche, hemicycle, indicateurs, referencement, themes
+from . import (abonnes_publics, elections, etranger, fiche, hemicycle, indicateurs, referencement,
+               textes, themes)
 
 NOM_SITE = "Mon député"
 TITRE_ACCUEIL = "Mon député · l’activité de votre député à l’Assemblée nationale"
@@ -138,6 +139,9 @@ table.hemi-groupes th,table.hemi-groupes td{padding:3px 10px 3px 0;white-space:n
 table.hemi-groupes td:not(:first-child),table.hemi-groupes th:not(:first-child){text-align:right}
 .hemi-pastille{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.35em;
 vertical-align:-.05em;border:1px solid var(--trait)}
+.vote-texte h3{font-size:1rem;margin:20px 0 8px}.vote-texte td:first-child{white-space:nowrap}
+details.votes-deputes{margin-top:16px}details.votes-deputes h4{margin:18px 0 6px;font-size:.95rem}
+details.votes-deputes p{font-size:.9rem;margin:0 0 6px}
 details.parcours{margin:6px 0 0}details.parcours summary{font-weight:400;font-size:.85rem;
 color:var(--accent)}details.parcours p{margin:6px 0 0}
 ol.frise{list-style:none;padding:0;margin:8px 0 4px;display:flex;flex-wrap:wrap;gap:10px 16px;
@@ -258,6 +262,7 @@ def page(titre, description, contenu, racine, fraicheur, mentions=False, entete=
 <div class="bandeau">Données de l’Assemblée nationale à jour au {escape(fraicheur or 'date inconnue')}</div>
 <nav class="barre"><div><a class="marque" href="{accueil}">{escape(NOM_SITE)}</a>
 <a href="{accueil}">Trouver un député</a>
+<a href="{racine}{textes.CHEMIN_RECHERCHE}">Chercher un texte</a>
 <a href="{racine}{elections.CHEMIN}">Élections 2027</a>
 <a href="{racine}pourquoi.html">Pourquoi ?</a>
 <a href="{racine}methodologie.html">Méthodologie</a></div></nav>
@@ -491,6 +496,28 @@ def methodologie(db):
 </ul>
 <p>Un taux élevé est la norme dans tous les groupes (médiane : {moy('loyaute')}). Voter contre
  son groupe n’est ni une qualité ni un défaut : la fiche liste simplement les votes concernés.</p>
+
+<h2 id="textes">Chercher un texte</h2>
+<p>La page <a href="{textes.CHEMIN_RECHERCHE}">Chercher un texte</a> retrouve un texte par les
+ mots de son titre officiel, de son intitulé en langage courant ou de son surnom, et montre pour
+ chaque vote sur l’ensemble du texte la position de chaque groupe et le vote de chaque député.</p>
+<ul>
+<li><b>Textes retenus :</b> ceux que l’Assemblée a votés sur l’ensemble par un scrutin public
+ pendant la législature. Les votes sur les articles, les amendements, les motions ou une partie
+ d’un budget ne sont pas présentés. Un texte rejeté avant le vote sur l’ensemble (motion de rejet
+ préalable, par exemple) ou adopté à main levée n’a pas de vote nominatif sur l’ensemble.</li>
+<li><b>Rattachement au texte :</b> les données de l’Assemblée indiquent le texte de chaque scrutin
+ depuis mars 2026 seulement. Pour les votes plus anciens, le texte a été retrouvé d’après le titre
+ du scrutin et les étapes du dossier le même jour, puis relu par l’éditeur du site.</li>
+<li><b>Surnoms</b> (« loi Duplomb ») : ils ne figurent pas dans les données officielles. Seuls
+ les surnoms relus par l’éditeur du site sont affichés et pris en compte par la recherche.</li>
+<li><b>Position du groupe :</b> même règle que pour les <a href="#loyaute">votes conformes à la
+ ligne du groupe</a> : la position qui réunit plus de {int(indicateurs.SEUIL_LIGNE * 100)} % des
+ voix de ses membres qui ont voté ; en dessous, le groupe est dit partagé.</li>
+<li><b>« N’a pas voté » :</b> député en mandat le jour du vote qui n’y a pas pris part (absent, ou
+ présent sans voter, comme le président de séance). Le groupe retenu est celui publié avec le
+ vote, sinon celui du député ce jour-là.</li>
+</ul>
 
 <h2 id="commission">Présence en commission</h2>
 <p><b>Calcul :</b> nombre de réunions de commission où le député est noté présent, divisé par
@@ -1091,6 +1118,26 @@ def dessiner_hemicycles(db, deputes, dossier):
     return resultat
 
 
+def publier_textes(db, dossier, chemins, publier, ecrire, journal, aujourdhui):
+    """Page « Chercher un texte » et une page par texte voté sur l'ensemble (point
+    4.4). Les pages d'anciens textes qui ne sont plus listés sont retirées."""
+    liste = textes.lister(db)
+    os.makedirs(os.path.join(dossier, textes.DOSSIER_PAGES), exist_ok=True)
+    ecrire(textes.SCRIPT, textes.TEXTES_JS)
+    publier(textes.CHEMIN_RECHERCHE, f"Chercher un texte · {NOM_SITE}",
+            "Retrouver un texte voté par l’Assemblée et le vote de chaque député sur l’ensemble.",
+            textes.page_recherche(liste))
+    ecrits = set()
+    for t in liste:
+        titre, description, contenu = textes.page_texte(db, t, chemins, aujourdhui)
+        publier(textes.chemin(t["uid"]), f"{titre} · {NOM_SITE}", description, contenu, "../")
+        ecrits.add(os.path.basename(textes.chemin(t["uid"])))
+    for ancien in os.listdir(os.path.join(dossier, textes.DOSSIER_PAGES)):
+        if ancien.endswith(".html") and ancien not in ecrits:
+            os.remove(os.path.join(dossier, textes.DOSSIER_PAGES, ancien))
+    journal(f"{len(liste)} textes votés sur l’ensemble publiés")
+
+
 def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None,
             hebergeur=None, sauvegarde_distante=False, exemple=None, site_url=None,
             aujourdhui=None, abonnes=None, clics=None):
@@ -1208,6 +1255,7 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
         publier(chemins[uid], f"{titre} · {NOM_SITE}", description, contenu, "../",
                 donnees, type_og="profile")
     journal(f"{len(deputes)} fiches écrites dans {dossier}")
+    publier_textes(db, dossier, chemins, publier, ecrire, journal, aujourdhui)
     publier("statistiques.html", f"Statistiques · {NOM_SITE}",
             "Abonnés et clics pour écrire aux députés, en nombres seulement.",
             statistiques(db, abonnes, clics, nb_en_exercice))
@@ -1219,7 +1267,8 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
         ecrire("sitemap.xml", referencement.plan_du_site(site_url, dates))
         ecrire(referencement.EMPREINTES, json.dumps(dates, ensure_ascii=False, indent=0))
         pages = [("./" if c == "index.html" else c, nom, note)
-                 for c, (nom, note) in sommaire.items() if not c.startswith("deputes/")]
+                 for c, (nom, note) in sommaire.items()
+                 if not c.startswith(("deputes/", textes.DOSSIER_PAGES + "/"))]
         pages.sort(key=lambda p: (p[0] != "./", p[0]))
         ecrire("llms.txt", referencement.llms(site_url, fraicheur, pages, en_exercice, anciens))
         modifiees = sum(1 for e, j in dates.values() if j == aujourdhui)

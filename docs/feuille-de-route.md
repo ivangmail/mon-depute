@@ -246,7 +246,28 @@ Ce qui est objectivable, à partir des comptes rendus officiels, sans jugement :
 À approfondir ensemble : quel comportement précis veut-on montrer, et peut-on le
 mesurer par un fait officiel plutôt que par une appréciation ?
 
-### 4.4 Positions sur un mot-clé ou un thème, à la demande (ex. « loi Duplomb ») — À DÉCIDER
+### 4.4 Positions sur un mot-clé ou un thème, à la demande (ex. « loi Duplomb ») — Recherche de textes : PRÊT (branche `projet/recherche-texte-surnom`, en attente de validation) ; interventions : À DÉCIDER
+
+Décisions de l'éditeur du 01/12/2026 (journal) : recherche de **textes** seulement,
+index statique, votes sur l'ensemble du texte, vote de chaque député et ligne de
+chaque groupe (règle des 60 %) ; anciens votes rattachés par
+`collecte/rattachements_scrutins.csv` (option B) ; surnoms dans
+`collecte/surnoms_textes.csv`, validés par l'éditeur.
+
+Fait (01/12/2026, session `[évol] 4.4 Recherche par texte et surnom`) : page
+« Chercher un texte » (`textes.html`, 186 textes sur les données du 01/12/2026) et une
+page par texte (`textes/<dossier>.html`), lien dans la barre de navigation, section
+Méthodologie, tests (`tests/test_textes.py`).
+
+Reste avant fusion, à l'éditeur :
+1. valider les 150 rattachements d'anciens votes
+   (`docs/propositions/2026-12-01-rattachements-anciens-scrutins.md`) ;
+2. valider le surnom « loi Duplomb » (statut « proposé » dans
+   `collecte/surnoms_textes.csv`) et, s'il le souhaite, en demander d'autres.
+
+Reste ensuite : recherche dans les interventions (index plein texte, service `/api`),
+dans une autre session ; lien depuis les fiches et la lettre vers la page d'un texte
+(À DÉCIDER).
 
 Demande d'utilisateurs : voir les votes et interventions d'un député (ou de tous)
 sur un sujet.
@@ -391,7 +412,8 @@ Mis à jour le 01/12/2026. Faits : 4.1 (lettre mensuelle), 2.1 et 2.2 en partie
 (contrôles), 1.3 et 1.1 (statistiques), 2.3 (audit RGPD), 3 pour X.
 
 1. **0** Surveillance des envois du 02/12 et du 03/12 et rendu réel de la lettre.
-2. **4.4** Recherche par texte et alias (session dédiée `[évol]`), puis **4.5**
+2. **4.4** Recherche par texte et surnom : branche `projet/recherche-texte-surnom`, à
+   valider (rattachements, surnom) puis fusionner ; ensuite **4.5**
    refonte des fiches (votes par thème) et **4.2** thèmes de prédilection.
 3. **6.1** Pilote auprès de quelques députés (dont Marie-Charlotte Garin), puis tous ;
    cadrage RGPD propre à cette prise de contact.

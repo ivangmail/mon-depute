@@ -178,6 +178,9 @@ dans `/etc/systemd/system/` puis `systemctl daemon-reload`.)
   dans `assemblee.sqlite` (`chargeurs.py`, schéma dans `base.py`), indicateurs
   (`indicateurs.py`), thèmes (`themes.py`, `themes_corrections.csv`), état des
   textes (`etapes.py`), intitulés (`libelles.py`, `libelles_textes.csv`),
+  rattachement des scrutins à leur texte (`rattachements.py`,
+  `rattachements_scrutins.csv`), recherche de textes et page de chaque texte
+  (`textes.py`), surnoms des textes (`surnoms.py`, `surnoms_textes.csv`),
   génération du site statique (`site.py`, `fiche.py`, scripts JS).
 - `lettre/` : abonnements (`abonnes.py`, base séparée `abonnes.sqlite`), API WSGI
   (`application.py`), contenu (`contenu.py`), mise en page e-mail en tableaux
