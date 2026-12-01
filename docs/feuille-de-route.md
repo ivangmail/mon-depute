@@ -299,8 +299,11 @@ Reste, dans l'ordre de `docs/propositions/2026-11-25-refonte-lettre-et-site.md`
   claude.ai (À VÉRIFIER qu'il existe).
 - Revue des anciens intitulés à verbe d'appréciation (décision du 26/11/2026). —
   FAIT le 30/11/2026 (10 lignes revues, branche `projet/libelles-revue-2026-11-30`,
-  fusionnée le 30/11/2026) ; À VÉRIFIER : dispositif de DLR5L17N55014, formulation
-  de DLR5L17N53069 (prolongation, contestation du loyer).
+  fusionnée le 30/11/2026) ; À VÉRIFIER : dispositif de DLR5L17N55014.
+  DLR5L17N53069 vérifié le 01/12/2026 (prolongation et action en diminution
+  confirmées dans le n° 3393) ; À VÉRIFIER : objet du second délai porté à un an.
+  À revoir si le texte définitif rend l'encadrement permanent (version de
+  l'Assemblée) au lieu de le prolonger (version du Sénat).
 - Lettre d'exemple de l'accueil (`MD_EXEMPLE_LETTRE`) : circonscription fixe ou
   tirage chaque semaine. — À DÉCIDER.
 - Page « Composition de l'Assemblée » (données et hémicycle déjà disponibles). —
