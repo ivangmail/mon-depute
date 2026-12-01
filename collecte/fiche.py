@@ -408,10 +408,12 @@ def formulaire_abonnement(nom, d, racine, api_url, suivi=None):
 """
 
 
-def corps(db, uid, racine="", api_url=None, hemicycles=None, suivi=None, sollicitations=None):
+def corps(db, uid, racine="", api_url=None, hemicycles=None, suivi=None, sollicitations=None,
+          recherche=""):
     """Renvoie (titre, description, html du contenu principal). suivi et
     sollicitations : phrases sur le nombre d'abonnés et de clics « Écrire » ou
-    « L'interroger » (collecte.abonnes_publics), ou None."""
+    « L'interroger » (collecte.abonnes_publics), ou None. recherche : bloc
+    « Chercher dans ses interventions » (collecte.interventions.section)."""
     a = db.execute("SELECT * FROM acteurs WHERE uid = ?", (uid,)).fetchone()
     d = db.execute("SELECT * FROM deputes WHERE acteur_uid = ?", (uid,)).fetchone()
     i = indicateurs.pour_depute(db, uid)
@@ -590,6 +592,7 @@ def corps(db, uid, racine="", api_url=None, hemicycles=None, suivi=None, sollici
           [(jour(x['date']), escape(x['sujet'] or ''),
             escape(x['texte'][:280] + ('…' if len(x['texte']) > 280 else ''))) for x in interventions],
           "Aucune intervention de 20 mots ou plus.")}
+{recherche}
 </section>
 
 {formulaire_abonnement(nom, d, racine, api_url, suivi) if api_url and d['en_exercice'] else ''}

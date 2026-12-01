@@ -219,7 +219,9 @@ CREATE TABLE IF NOT EXISTS interventions (
     code_grammaire   TEXT,
     sujet            TEXT,
     nb_mots          INTEGER,
-    texte            TEXT
+    texte            TEXT,
+    syceron          TEXT,   -- identifiant du paragraphe, ancre du compte rendu en ligne
+    numeros_textes   TEXT    -- numéros des textes du point débattu (« 1175 1187 »)
 );
 CREATE INDEX IF NOT EXISTS interventions_acteur ON interventions(acteur_uid);
 CREATE INDEX IF NOT EXISTS interventions_cr ON interventions(compte_rendu_uid);
@@ -288,7 +290,9 @@ def ouvrir(chemin, journal=None):
 
 # Colonnes ajoutées après la création des premières bases : CREATE TABLE IF NOT
 # EXISTS ne modifie pas une table existante, on les ajoute donc ici.
-COLONNES_AJOUTEES = (("dossiers", "commission_fond", "TEXT"),)
+COLONNES_AJOUTEES = (("dossiers", "commission_fond", "TEXT"),
+                     ("interventions", "syceron", "TEXT"),
+                     ("interventions", "numeros_textes", "TEXT"))
 
 
 def _ajouter_colonnes(connexion):

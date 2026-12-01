@@ -413,19 +413,28 @@ def _date_seance(brut):
     return f"{brut[:4]}-{brut[4:6]}-{brut[6:8]}"
 
 
+def numeros_textes(valeur):
+    """Numéros des textes annoncés à côté du titre d'un point de l'ordre du
+    jour : « (n° 1175 rectifié, 1187) » -> « 1175 1187 » ; None s'il n'y en a pas."""
+    numeros = re.findall(r"\d+", valeur or "")
+    return " ".join(str(int(n)) for n in numeros) or None
+
+
 def _parcourir(element, etat, sortie):
     """Parcourt le compte rendu dans l'ordre et note, pour chaque prise de
-    parole, le dernier titre de niveau 1 rencontré. Ce titre est un élément
-    voisin des prises de parole, pas leur parent : on le mémorise au passage."""
+    parole, le dernier titre de niveau 1 rencontré et les numéros des textes
+    qu'il annonce. Ce titre est un élément voisin des prises de parole, pas leur
+    parent : on le mémorise au passage."""
     for enfant in element:
         nom = enfant.tag.replace(NS, "")
         if nom == "point":
             titre = _texte_xml(enfant.find(NS + "texte"))
             if enfant.get("nivpoint") == "1" and titre:
                 etat["sujet"] = titre
+                etat["numeros"] = numeros_textes(enfant.get("valeur"))
             _parcourir(enfant, etat, sortie)
         elif nom == "paragraphe":
-            sortie.append((enfant, etat["sujet"]))
+            sortie.append((enfant, etat["sujet"], etat.get("numeros")))
         elif nom not in ("orateurs", "texte"):
             _parcourir(enfant, etat, sortie)
 
@@ -460,7 +469,7 @@ def charger_debats(db, chemins):
                     continue
                 paragraphes = []
                 _parcourir(contenu, {"sujet": None}, paragraphes)
-                for p, sujet in paragraphes:
+                for p, sujet, numeros in paragraphes:
                     texte = _texte_xml(p.find(NS + "texte"))
                     orateur = p.find(f"{NS}orateurs/{NS}orateur")
                     if not texte or orateur is None:
@@ -468,13 +477,13 @@ def charger_debats(db, chemins):
                     acteur = _acteur_reel(p.get("id_acteur"))
                     db.execute(
                         "INSERT INTO interventions (compte_rendu_uid, ordre, acteur_uid,"
-                        " orateur, qualite, role, code_grammaire, sujet, nb_mots, texte)"
-                        " VALUES (?,?,?,?,?,?,?,?,?,?)",
+                        " orateur, qualite, role, code_grammaire, sujet, nb_mots, texte,"
+                        " syceron, numeros_textes) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                         (uid, entier(p.get("ordre_absolu_seance")), acteur,
                          _texte_xml(orateur.find(NS + "nom")) or None,
                          _texte_xml(orateur.find(NS + "qualite")) or None,
                          p.get("roledebat"), p.get("code_grammaire"), sujet,
-                         len(texte.split()), texte))
+                         len(texte.split()), texte, p.get("id_syceron"), numeros))
     return db.execute("SELECT count(*) FROM interventions").fetchone()[0]
 
 
