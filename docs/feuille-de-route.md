@@ -246,7 +246,17 @@ Ce qui est objectivable, à partir des comptes rendus officiels, sans jugement :
 À approfondir ensemble : quel comportement précis veut-on montrer, et peut-on le
 mesurer par un fait officiel plutôt que par une appréciation ?
 
-### 4.4 Positions sur un mot-clé ou un thème, à la demande (ex. « loi Duplomb ») — Recherche de textes : PRÊT, branche `projet/recherche-texte-surnom` prête à fusionner ; interventions : À DÉCIDER
+### 4.4 Positions sur un mot-clé ou un thème, à la demande (ex. « loi Duplomb ») — Recherche de textes : FAIT (fusionnée le 01/12/2026) ; interventions : À DÉCIDER
+
+Suite repérée à la fusion (01/12/2026) — À FAIRE, session `[évol]` : la recherche ne
+retient que les scrutins dont le titre commence par « l'ensemble ». 16 votes sur un
+texte entier sont intitulés autrement (« la proposition de loi… », « le projet de
+loi… », « la proposition de résolution… ») et manquent, dont le vote solennel du
+13/10/2026 sur les violences sexuelles et sexistes (scrutin n° 8705). Élargir la règle
+`ENSEMBLE` de `collecte/textes.py` (la lettre, elle, retient aussi tous les scrutins
+solennels : `MAJEUR` dans `lettre/contenu.py`), et rattacher à leur texte ceux d'avant
+mars 2026, comme les 150 autres. En attendant, la Méthodologie (« ceux que l'Assemblée
+a votés sur l'ensemble ») est un peu plus large que ce que la page montre.
 
 Décisions de l'éditeur du 01/12/2026 (journal) : recherche de **textes** seulement,
 index statique, votes sur l'ensemble du texte, vote de chaque député et ligne de
