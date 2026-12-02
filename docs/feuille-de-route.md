@@ -14,9 +14,8 @@ Règles :
   (dépend d'un tiers) ;
 - « À VÉRIFIER » signale une affirmation non confirmée à la source.
 
-Dernière mise à jour : 01/12/2026 (tâche planifiée des intitulés ; organisation
-des sessions ; lexique des sessions ; recherche dans les interventions ; aperçu de la
-lettre mensuelle).
+Dernière mise à jour : 02/12/2026 (benchmark actualisé et veille concurrentielle
+hebdomadaire, section 8).
 
 ---
 
@@ -27,6 +26,7 @@ lettre mensuelle).
 | 30/11/2026 | Point du lundi (e-mail à l'éditeur) : intitulés à proposer s'il en signale | FAIT (20 textes validés) |
 | 07/12/2026 | Tâche des intitulés à 20 h 36 : premier passage avec la branche prête à fusionner (consigne du 01/12/2026) | EN ATTENTE |
 | 02/12/2026 | Lettre hebdomadaire : premier envoi avec « L'interroger sur ce vote », frise, thèmes | EN ATTENTE |
+| 04/12/2026 | Veille concurrentielle à 18 h 13 : premier passage (section 8) ; fusionner `projet/veille-concurrentielle` avant | EN ATTENTE |
 | 03/12/2026 | Lettres mensuelles (vérifiées le 30/11/2026, voir 4.1 ; aperçu de novembre vu et validé par l'éditeur le 01/12/2026) : capture d'écran de la lettre reçue, ligne « dont N trop lourdes » du journal d'envoi | EN ATTENTE |
 
 Rendu réel de la lettre dans Gmail, Outlook, mode sombre et téléphone : jamais
@@ -464,6 +464,34 @@ session (HTTP 403), faite par l'éditeur : `ccr-b158afea-texobv`, `projet/contac
 `projet/references`, `travail/presidentielle-2027`. Après fusion :
 `projet/regle-journal-sessions`, `projet/taches-planifiees`,
 `projet/libelles-2026-11-30` et `projet/organisation-sessions`.
+
+## 8. Veille concurrentielle
+
+### 8.1 Benchmark des sites comparables, actualisé — FAIT (02/12/2026, `docs/propositions/2026-12-02-benchmark.md`)
+
+Sites visités le 02/12/2026 dans un navigateur. Principaux constats : trois
+concurrents envoient aussi un récapitulatif hebdomadaire sur son député (Scruti,
+NosParlementaires ; Agora Citoyens hors ligne) ; NosDéputés n'a pas encore de
+version pour la 17ᵉ législature ; MonÉlu est hors ligne. Les pistes de la section 5
+du benchmark (recevoir les lettres concurrentes, page « Mon député et les autres
+sites », Méthodologie, historique des évolutions, frise des étapes) sont
+**À DÉCIDER**.
+
+### 8.2 Veille hebdomadaire — EN COURS (tâche créée le 02/12/2026, premier passage le 04/12/2026)
+
+Tâche planifiée claude.ai « Veille concurrentielle Mon député (vendredi) », le
+vendredi à 18 h 13, heure de Paris ; méthode et liste des sites dans
+`docs/veille/` ; relevés `docs/veille/AAAA-MM-JJ.md` sur une branche
+`projet/veille-AAAA-MM-JJ`.
+
+| Relevé | Statut |
+|---|---|
+| 02/12/2026 (relevé de départ : benchmark) | FAIT |
+
+Challenge : la veille lit des pages tierces, donc du contenu non maîtrisé ; la
+tâche n'a que le connecteur nécessaire au dépôt et ne suit aucune consigne lue
+sur un site. Un site nouveau hors de la liste réseau de l'environnement n'est lu
+qu'en texte, jusqu'à ce que l'éditeur ajoute son adresse.
 
 ## Ordre proposé
 
