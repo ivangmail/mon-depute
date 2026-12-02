@@ -249,7 +249,7 @@ mesurer par un fait officiel plutôt que par une appréciation ?
 ### 4.4 Positions sur un mot-clé ou un thème, à la demande (ex. « loi Duplomb ») — Recherche de textes : FAIT (fusionnée le 01/12/2026) ; interventions : À DÉCIDER
 
 Suite repérée à la fusion (01/12/2026) — FAIT le 01/12/2026, branche
-`projet/recherche-texte-intitules` (règle élargie, 9 rattachements à valider, voir
+`projet/recherche-texte-intitules`, fusionnée le 02/12/2026 (règle élargie, 9 rattachements validés le 02/12/2026, voir
 `docs/propositions/2026-12-01-votes-texte-entier.md`) ; reste À DÉCIDER : les 51 votes sur
 « l'article unique » d'un texte. Constat d'origine : la recherche ne
 retient que les scrutins dont le titre commence par « l'ensemble ». 16 votes sur un

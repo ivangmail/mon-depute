@@ -13,7 +13,7 @@ vote solennel n° 8705 du 13/10/2026), « le projet de loi… » (1), « la prop
 résolution… » (13). Sur les données du 01/12/2026 : 254 votes au lieu de 238, 202 textes
 au lieu de 186.
 
-## Rattachements à valider (9)
+## Rattachements validés par l'éditeur le 02/12/2026 (9)
 
 Ces 9 votes datent d'avant mars 2026 : les données n'indiquent pas leur dossier. Même
 méthode que pour les 150 précédents : titre identique à un document du dossier, décision du
