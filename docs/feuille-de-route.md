@@ -472,9 +472,11 @@ session (HTTP 403), faite par l'éditeur : `ccr-b158afea-texobv`, `projet/contac
 Sites visités le 02/12/2026 dans un navigateur. Principaux constats : trois
 concurrents envoient aussi un récapitulatif hebdomadaire sur son député (Scruti,
 NosParlementaires ; Agora Citoyens hors ligne) ; NosDéputés n'a pas encore de
-version pour la 17ᵉ législature ; MonÉlu est hors ligne. Les pistes de la section 5
-du benchmark (recevoir les lettres concurrentes, page « Mon député et les autres
-sites », Méthodologie, historique des évolutions, frise des étapes) sont
+version pour la 17ᵉ législature ; MonÉlu est hors ligne. Pistes de la section 5
+du benchmark : recevoir les lettres concurrentes **PRÊT** (02/12/2026 : l'éditeur
+s'abonne à Scruti, NosParlementaires et Datan, député 69-3 ; comparaison à faire
+avec la lettre de Mon député dès les premières lettres reçues) ; page « Mon député
+et les autres sites », Méthodologie, historique des évolutions, frise des étapes :
 **À DÉCIDER**.
 
 ### 8.2 Veille hebdomadaire — EN COURS (tâche créée le 02/12/2026, premier passage le 04/12/2026)
