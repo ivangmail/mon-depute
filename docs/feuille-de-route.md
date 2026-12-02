@@ -27,6 +27,7 @@ hebdomadaire, section 8).
 | 07/12/2026 | Tâche des intitulés à 20 h 36 : premier passage avec la branche prête à fusionner (consigne du 01/12/2026) | EN ATTENTE |
 | 02/12/2026 | Lettre hebdomadaire : premier envoi avec « L'interroger sur ce vote », frise, thèmes | EN ATTENTE |
 | 04/12/2026 | Veille concurrentielle à 18 h 13 : premier passage (section 8) ; fusionner `projet/veille-concurrentielle` avant | EN ATTENTE |
+| 07/12/2026 | Premières lettres concurrentes (NosParlementaires le lundi à 8 h ; Scruti dans la semaine ; Datan mensuelle, date À VÉRIFIER) : l'éditeur les transmet pour comparaison (8.1) | EN ATTENTE |
 | 03/12/2026 | Lettres mensuelles (vérifiées le 30/11/2026, voir 4.1 ; aperçu de novembre vu et validé par l'éditeur le 01/12/2026) : capture d'écran de la lettre reçue, ligne « dont N trop lourdes » du journal d'envoi | EN ATTENTE |
 
 Rendu réel de la lettre dans Gmail, Outlook, mode sombre et téléphone : jamais
@@ -473,8 +474,8 @@ Sites visités le 02/12/2026 dans un navigateur. Principaux constats : trois
 concurrents envoient aussi un récapitulatif hebdomadaire sur son député (Scruti,
 NosParlementaires ; Agora Citoyens hors ligne) ; NosDéputés n'a pas encore de
 version pour la 17ᵉ législature ; MonÉlu est hors ligne. Pistes de la section 5
-du benchmark : recevoir les lettres concurrentes **PRÊT** (02/12/2026 : l'éditeur
-s'abonne à Scruti, NosParlementaires et Datan, député 69-3 ; comparaison à faire
+du benchmark : recevoir les lettres concurrentes **EN COURS** (02/12/2026 : l'éditeur
+est inscrit à Scruti, NosParlementaires et Datan, députée 69-3 ; comparaison à faire
 avec la lettre de Mon député dès les premières lettres reçues) ; page « Mon député
 et les autres sites », Méthodologie, historique des évolutions, frise des étapes :
 **À DÉCIDER**.
