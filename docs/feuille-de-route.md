@@ -14,7 +14,7 @@ Règles :
   (dépend d'un tiers) ;
 - « À VÉRIFIER » signale une affirmation non confirmée à la source.
 
-Dernière mise à jour : 01/12/2026 (tâche planifiée des intitulés ; organisation
+Dernière mise à jour : 02/12/2026 (registre des intitulés) ; 01/12/2026 (tâche planifiée des intitulés ; organisation
 des sessions ; lexique des sessions ; recherche dans les interventions ; aperçu de la
 lettre mensuelle).
 
@@ -364,6 +364,11 @@ Reste, dans l'ordre de `docs/propositions/2026-11-25-refonte-lettre-et-site.md`
   confirmées dans le n° 3393) ; À VÉRIFIER : objet du second délai porté à un an.
   À revoir si le texte définitif rend l'encadrement permanent (version de
   l'Assemblée) au lieu de le prolonger (version du Sénat).
+- Registre des intitulés (`docs/historique-intitules.md`) : FAIT le 02/12/2026
+  (branche `projet/historique-intitules`, à fusionner). À faire : ajouter à la
+  consigne de la tâche planifiée du lundi et au skill `libelles-mon-depute`
+  l'ajout d'une section au registre à chaque validation. — PRÊT (consigne de la
+  tâche à modifier par l'éditeur, ou par une session sur sa demande).
 - Lettre d'exemple de l'accueil (`MD_EXEMPLE_LETTRE`) : circonscription fixe ou
   tirage chaque semaine. — À DÉCIDER.
 - Page « Composition de l'Assemblée » (données et hémicycle déjà disponibles). —

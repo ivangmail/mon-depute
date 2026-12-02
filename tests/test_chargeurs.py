@@ -1288,6 +1288,17 @@ class Libelles(unittest.TestCase):
         # Le fichier livré avec le code se lit sans erreur.
         self.assertTrue(libelles.lire())
 
+    def test_chaque_intitule_figure_dans_l_historique(self):
+        """Chaque texte du fichier, et chaque libellé validé en vigueur, figure dans
+        docs/historique-intitules.md (registre des décisions, demandé par l'éditeur
+        le 02/12/2026 pour répondre aux réclamations)."""
+        racine = pathlib.Path(__file__).resolve().parent.parent
+        historique = (racine / "docs" / "historique-intitules.md").read_text(encoding="utf-8")
+        for dossier, (statut, libelle) in libelles.lire().items():
+            self.assertIn(f"| {dossier} |", historique, dossier)
+            if statut == "validé":
+                self.assertIn(libelle, historique, dossier)
+
 
 class Referencement(unittest.TestCase):
     def test_article_des_departements(self):
