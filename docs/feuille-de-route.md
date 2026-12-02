@@ -15,7 +15,8 @@ Règles :
 - « À VÉRIFIER » signale une affirmation non confirmée à la source.
 
 Dernière mise à jour : 01/12/2026 (tâche planifiée des intitulés ; organisation
-des sessions ; lexique des sessions ; recherche dans les interventions).
+des sessions ; lexique des sessions ; recherche dans les interventions ; aperçu de la
+lettre mensuelle).
 
 ---
 
@@ -26,7 +27,7 @@ des sessions ; lexique des sessions ; recherche dans les interventions).
 | 30/11/2026 | Point du lundi (e-mail à l'éditeur) : intitulés à proposer s'il en signale | FAIT (20 textes validés) |
 | 07/12/2026 | Tâche des intitulés à 20 h 36 : premier passage avec la branche prête à fusionner (consigne du 01/12/2026) | EN ATTENTE |
 | 02/12/2026 | Lettre hebdomadaire : premier envoi avec « L'interroger sur ce vote », frise, thèmes | EN ATTENTE |
-| 03/12/2026 | Lettres mensuelles (vérifiées le 30/11/2026, voir 4.1) : capture d'écran de la lettre reçue, ligne « dont N trop lourdes » du journal d'envoi | EN ATTENTE |
+| 03/12/2026 | Lettres mensuelles (vérifiées le 30/11/2026, voir 4.1 ; aperçu de novembre vu et validé par l'éditeur le 01/12/2026) : capture d'écran de la lettre reçue, ligne « dont N trop lourdes » du journal d'envoi | EN ATTENTE |
 
 Rendu réel de la lettre dans Gmail, Outlook, mode sombre et téléphone : jamais
 vérifié. Une capture d'écran de l'éditeur après l'envoi du 02/12 suffit.
@@ -193,6 +194,8 @@ profil » + « Copier le message ». Décision de principe de l'éditeur d'abord
 
 Résultat : voir le journal du 30/11/2026 (repli sans frise ajouté). Reste à voir
 le rendu réel dans une messagerie après l'envoi du 03/12 (point 0).
+Aperçu de la lettre de novembre 2026 (69-3) vu et validé par l'éditeur le
+01/12/2026 (journal du 01/12/2026) ; débordement sur téléphone constaté, voir 4.7.
 
 Analyse initiale :
 
@@ -370,6 +373,26 @@ Reste, dans l'ordre de `docs/propositions/2026-11-25-refonte-lettre-et-site.md`
 - Adresse e-mail manquante d'Isabelle Delyon. — À VÉRIFIER.
 - Étape 6 (débats en commission) : pas commencée.
 
+### 4.7 Lettre trop large sur téléphone — REPORTÉ (décision du 01/12/2026)
+
+Constat du 01/12/2026, sur l'aperçu de la lettre mensuelle de novembre 2026
+(69-3), ouvert dans un navigateur (Chromium) : la lettre ne descend pas sous
+environ **436 px** de large. Sur un écran de 360 à 420 px, elle dépasse d'une
+vingtaine de pixels et défile de côté. La lettre hebdomadaire utilise la même
+mise en page (`lettre/visuel.py`) : touchée aussi (436 px sur un écran de 375 px,
+mesuré à la fusion le 02/12/2026).
+
+Challenge :
+- Cause probable, non confirmée : les étiquettes en `white-space:nowrap`
+  (thème, « VOTE SOLENNEL », position), dont certaines sont longues
+  (« ÉCONOMIE, ÉNERGIE ET CONSOMMATION »), dans des cartes à marges internes.
+- Gmail et Outlook peuvent réduire automatiquement une lettre trop large :
+  À VÉRIFIER sur la capture d'écran de l'éditeur (point 0) avant de corriger.
+
+Proposition : après les envois du 02/12 et du 03/12, mesurer la largeur minimale
+de plusieurs lettres, identifier l'élément en cause et autoriser le retour à la
+ligne des étiquettes ; test de non-régression sur la largeur minimale.
+
 ---
 
 ## 5. Référencement
@@ -448,8 +471,8 @@ Mis à jour le 01/12/2026. Faits : 4.1 (lettre mensuelle), 2.1 et 2.2 en partie
 (contrôles), 1.3 et 1.1 (statistiques), 2.3 (audit RGPD), 3 pour X.
 
 1. **0** Surveillance des envois du 02/12 et du 03/12 et rendu réel de la lettre.
-2. **4.4** Recherche dans les interventions : branche `projet/recherche-interventions`
-   prête à fusionner ; ensuite **4.5**
+   Puis **4.7** lettre trop large sur téléphone (reportée le 01/12/2026).
+2. **4.4** fait (textes et interventions, fusionnés les 01 et 02/12/2026) ; ensuite **4.5**
    refonte des fiches (votes par thème) et **4.2** thèmes de prédilection.
 3. **6.1** Pilote auprès de quelques députés (dont Marie-Charlotte Garin), puis tous ;
    cadrage RGPD propre à cette prise de contact.
