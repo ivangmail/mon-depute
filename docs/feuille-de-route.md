@@ -15,7 +15,7 @@ Règles :
 - « À VÉRIFIER » signale une affirmation non confirmée à la source.
 
 Dernière mise à jour : 01/12/2026 (tâche planifiée des intitulés ; organisation
-des sessions ; lexique des sessions).
+des sessions ; lexique des sessions ; recherche dans les interventions).
 
 ---
 
@@ -246,7 +246,29 @@ Ce qui est objectivable, à partir des comptes rendus officiels, sans jugement :
 À approfondir ensemble : quel comportement précis veut-on montrer, et peut-on le
 mesurer par un fait officiel plutôt que par une appréciation ?
 
-### 4.4 Positions sur un mot-clé ou un thème, à la demande (ex. « loi Duplomb ») — Recherche de textes : FAIT (fusionnée le 01/12/2026) ; interventions : À DÉCIDER
+### 4.4 Positions sur un mot-clé ou un thème, à la demande (ex. « loi Duplomb ») — Recherche de textes : FAIT (fusionnée le 01/12/2026) ; interventions : PRÊT, branche `projet/recherche-interventions` prête à fusionner
+
+Recherche dans les interventions (01/12/2026, session `[évol] 4.4 Recherche dans les
+interventions`) : sur chaque fiche, « Chercher dans ses interventions » (mot, expression
+entre guillemets, filtre par thème avec décompte), extrait surligné, lien vers le
+paragraphe du compte rendu officiel et vers la page du texte quand elle existe ;
+section Méthodologie (`#interventions`), tests (`tests/test_interventions.py`), essai
+dans Chromium sur les données du 01/12/2026. Décisions de l'éditeur : voir le journal.
+Après la fusion, sur le serveur : recharger les débats avec `--forcer` (deux colonnes
+ajoutées : ancre du paragraphe et numéros des textes ; sans rechargement, liens sans
+ancre et aucun thème).
+
+Suites repérées :
+- **Textes sans thème** — À DÉCIDER : 11 884 interventions portent sur un texte
+  sans thème et tombent dans « Autres sujets », dont 9 309 sur « Simplification de
+  la vie économique » (DLR5L16N49868, commission spéciale, absent de
+  `collecte/themes_corrections.csv`) ; les autres sont surtout des propositions de
+  résolution, sans commission saisie au fond. Classement à la main à valider par
+  l'éditeur.
+- Recherche chez **tous les députés** à la fois (« qui a parlé de… ») : demanderait
+  l'index plein texte sur le serveur (environ 57 Mo, FTS5 À VÉRIFIER sur le serveur) et
+  le service `/api` ; écartée pour l'instant (choix du fichier statique).
+- Rendu réel sur le site après déploiement : À VÉRIFIER par l'éditeur.
 
 Suite repérée à la fusion (01/12/2026) — FAIT le 01/12/2026, branche
 `projet/recherche-texte-intitules`, fusionnée le 02/12/2026 (règle élargie, 9 rattachements validés le 02/12/2026, voir
@@ -280,8 +302,7 @@ Validés par l'éditeur le 01/12/2026 : les 150 rattachements d'anciens votes
 (`docs/propositions/2026-12-01-rattachements-anciens-scrutins.md`) et le surnom
 « loi Duplomb ». D'autres surnoms : sur demande de l'éditeur.
 
-Reste ensuite : recherche dans les interventions (index plein texte, service `/api`),
-dans une autre session ; lien depuis les fiches et la lettre vers la page d'un texte
+Reste ensuite : recherche dans les interventions (faite le 01/12/2026, voir plus haut) ; lien depuis les fiches et la lettre vers la page d'un texte
 (À DÉCIDER).
 
 Demande d'utilisateurs : voir les votes et interventions d'un député (ou de tous)
@@ -427,7 +448,7 @@ Mis à jour le 01/12/2026. Faits : 4.1 (lettre mensuelle), 2.1 et 2.2 en partie
 (contrôles), 1.3 et 1.1 (statistiques), 2.3 (audit RGPD), 3 pour X.
 
 1. **0** Surveillance des envois du 02/12 et du 03/12 et rendu réel de la lettre.
-2. **4.4** Recherche par texte et surnom : branche `projet/recherche-texte-surnom`
+2. **4.4** Recherche dans les interventions : branche `projet/recherche-interventions`
    prête à fusionner ; ensuite **4.5**
    refonte des fiches (votes par thème) et **4.2** thèmes de prédilection.
 3. **6.1** Pilote auprès de quelques députés (dont Marie-Charlotte Garin), puis tous ;

@@ -9,7 +9,8 @@ import json
 import os
 from html import escape
 
-from . import (abonnes_publics, elections, etranger, fiche, hemicycle, indicateurs, referencement,
+from . import (abonnes_publics, elections, etranger, fiche, hemicycle, indicateurs, interventions,
+               referencement,
                textes, themes)
 
 NOM_SITE = "Mon député"
@@ -557,6 +558,34 @@ def methodologie(db):
  amendements en très grand nombre : le volume dépend beaucoup de la stratégie du groupe.</li>
 <li><b>Questions :</b> questions écrites, questions au Gouvernement et questions orales sans débat.</li>
 <li><b>Propositions de loi :</b> textes déposés pendant la législature, comme auteur ou cosignataire.</li>
+</ul>
+
+<h2 id="interventions">Chercher dans les interventions d’un député</h2>
+<p>Sur chaque fiche, la rubrique « Chercher dans ses interventions » retrouve les prises de parole
+ du député en séance publique par un mot, une expression ou un thème. Le texte cherché est
+ celui des comptes rendus officiels ; chaque résultat renvoie au paragraphe du compte rendu sur le
+ site de l’Assemblée.</p>
+<ul>
+<li><b>Interventions retenues :</b> toutes les prises de parole en séance publique depuis le
+ début de la législature, même très courtes (une interpellation, une exclamation notée au compte
+ rendu), y compris comme rapporteur ou comme membre du Gouvernement (la qualité est alors
+ indiquée). Les prises de parole faites en présidant la séance et les débats en commission ne
+ sont pas comprises.</li>
+<li><b>Recherche :</b> sans tenir compte des majuscules, des accents ni de la ponctuation. Un mot
+ trouve aussi les mots qui commencent ainsi (« agricult » trouve « agriculteurs ») ; plusieurs
+ mots doivent tous figurer dans l’intervention ; une expression entre guillemets est cherchée
+ telle quelle. Aucun synonyme, aucune interprétation.</li>
+<li><b>Thème :</b> celui du texte débattu, retrouvé par le numéro du texte annoncé au compte
+ rendu, puis classé selon la règle des <a href="#themes">thèmes</a>. Les interventions qui ne
+ portent sur aucun texte sont rangées à part : questions au Gouvernement (y compris les questions
+ orales sans débat), motions de censure, déclarations du Gouvernement et débats, autres sujets.
+ Le thème est celui du débat, pas celui de la phrase : une intervention sur un budget peut parler
+ d’agriculture.</li>
+<li><b>Ce que la recherche ne dit pas :</b> une intervention qui contient un mot le cite ; elle ne
+ dit pas à elle seule ce que pense le député, qui peut citer un adversaire, poser une question
+ ou ironiser. Seuls les <a href="{textes.CHEMIN_RECHERCHE}">votes</a> donnent une position nette.
+ Le nombre d’interventions trouvées dépend aussi du temps de parole, qui varie selon les rôles
+ (rapporteur, orateur du groupe).</li>
 </ul>
 
 <h2 id="medianes">Les médianes de comparaison</h2>
@@ -1128,10 +1157,11 @@ def dessiner_hemicycles(db, deputes, dossier):
     return resultat
 
 
-def publier_textes(db, dossier, chemins, publier, ecrire, journal, aujourdhui):
+def publier_textes(db, dossier, chemins, publier, ecrire, journal, aujourdhui, liste=None):
     """Page « Chercher un texte » et une page par texte voté sur l'ensemble (point
-    4.4). Les pages d'anciens textes qui ne sont plus listés sont retirées."""
-    liste = textes.lister(db)
+    4.4). Les pages d'anciens textes qui ne sont plus listés sont retirées.
+    liste : textes.lister(db), s'il a déjà été calculé."""
+    liste = textes.lister(db) if liste is None else liste
     os.makedirs(os.path.join(dossier, textes.DOSSIER_PAGES), exist_ok=True)
     ecrire(textes.SCRIPT, textes.TEXTES_JS)
     publier(textes.CHEMIN_RECHERCHE, f"Chercher un texte · {NOM_SITE}",
@@ -1189,7 +1219,7 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
         sommaire[chemin] = (titre.removesuffix(f" · {NOM_SITE}"), description)
         ecrire(chemin, page(titre, description, contenu, racine, fraicheur, mentions, entete))
 
-    ecrire("style.css", STYLE + elections.STYLE)
+    ecrire("style.css", STYLE + elections.STYLE + interventions.STYLE)
     ecrire("recherche.js", RECHERCHE_JS)
     ecrire("favicon.svg", referencement.FAVICON_SVG)
     for statique in ("partage.png", "favicon.ico"):
@@ -1237,6 +1267,12 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
     nb_en_exercice = sum(1 for d in deputes if d["en_exercice"])
     total_abonnes = sum(abonnes.values()) if abonnes else 0
     moyenne = total_abonnes / nb_en_exercice if nb_en_exercice else 0
+    # Interventions de chaque député, cherchées sur sa fiche (point 4.4).
+    liste_textes = textes.lister(db)
+    index = interventions.Index(db, {t["uid"] for t in liste_textes})
+    paroles = interventions.ecrire(db, dossier, [d["acteur_uid"] for d in deputes], index)
+    ecrire(interventions.SCRIPT, interventions.INTERVENTIONS_JS)
+    journal(f"{sum(n for n, _ in paroles.values())} interventions publiées pour la recherche")
     for d in deputes:
         uid = d["acteur_uid"]
         suivi = sollicitations = None
@@ -1249,7 +1285,9 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
             suivi = abonnes_publics.phrase(n, moyenne)
         titre, description, contenu = fiche.corps(db, uid, racine="../", api_url=api_url,
                                                   hemicycles=hemicycles, suivi=suivi,
-                                                  sollicitations=sollicitations)
+                                                  sollicitations=sollicitations,
+                                                  recherche=interventions.section(
+                                                      uid, *paroles[uid]))
         donnees = None
         if site_url:
             acteur = db.execute("SELECT * FROM acteurs WHERE uid = ?", (uid,)).fetchone()
@@ -1265,7 +1303,7 @@ def generer(db, dossier, journal=print, api_url=None, editeur=None, contact=None
         publier(chemins[uid], f"{titre} · {NOM_SITE}", description, contenu, "../",
                 donnees, type_og="profile")
     journal(f"{len(deputes)} fiches écrites dans {dossier}")
-    publier_textes(db, dossier, chemins, publier, ecrire, journal, aujourdhui)
+    publier_textes(db, dossier, chemins, publier, ecrire, journal, aujourdhui, liste_textes)
     publier("statistiques.html", f"Statistiques · {NOM_SITE}",
             "Abonnés et clics pour écrire aux députés, en nombres seulement.",
             statistiques(db, abonnes, clics, nb_en_exercice))
