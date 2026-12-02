@@ -365,10 +365,11 @@ Reste, dans l'ordre de `docs/propositions/2026-11-25-refonte-lettre-et-site.md`
   À revoir si le texte définitif rend l'encadrement permanent (version de
   l'Assemblée) au lieu de le prolonger (version du Sénat).
 - Registre des intitulés (`docs/historique-intitules.md`) : FAIT le 02/12/2026
-  (branche `projet/historique-intitules`, à fusionner). À faire : ajouter à la
-  consigne de la tâche planifiée du lundi et au skill `libelles-mon-depute`
-  l'ajout d'une section au registre à chaque validation. — PRÊT (consigne de la
-  tâche à modifier par l'éditeur, ou par une session sur sa demande).
+  (branche `projet/historique-intitules`, à fusionner). Ajout d'une section au
+  registre à chaque validation : consigne de la tâche planifiée du lundi mise à
+  jour le 02/12/2026 (étapes 2, 4 et 5 b) ; skill `libelles-mon-depute` mis à jour
+  et envoyé à l'éditeur le 02/12/2026. — EN ATTENTE : enregistrement du skill par
+  l'éditeur dans claude.ai (en attendant, la consigne de la tâche prime).
 - Lettre d'exemple de l'accueil (`MD_EXEMPLE_LETTRE`) : circonscription fixe ou
   tirage chaque semaine. — À DÉCIDER.
 - Page « Composition de l'Assemblée » (données et hémicycle déjà disponibles). —
