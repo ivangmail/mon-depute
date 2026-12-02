@@ -246,7 +246,7 @@ Ce qui est objectivable, à partir des comptes rendus officiels, sans jugement :
 À approfondir ensemble : quel comportement précis veut-on montrer, et peut-on le
 mesurer par un fait officiel plutôt que par une appréciation ?
 
-### 4.4 Positions sur un mot-clé ou un thème, à la demande (ex. « loi Duplomb ») — Recherche de textes : FAIT (fusionnée le 01/12/2026) ; interventions : PRÊT, branche `projet/recherche-interventions` prête à fusionner
+### 4.4 Positions sur un mot-clé ou un thème, à la demande (ex. « loi Duplomb ») — Recherche de textes : FAIT (fusionnée le 01/12/2026) ; interventions : FAIT (fusionnée le 02/12/2026)
 
 Recherche dans les interventions (01/12/2026, session `[évol] 4.4 Recherche dans les
 interventions`) : sur chaque fiche, « Chercher dans ses interventions » (mot, expression
