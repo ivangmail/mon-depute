@@ -488,9 +488,11 @@ vendredi à 18 h 13, heure de Paris ; méthode et liste des sites dans
 |---|---|
 | 02/12/2026 (relevé de départ : benchmark) | FAIT |
 
-Challenge : la veille lit des pages tierces, donc du contenu non maîtrisé ; la
-tâche n'a que le connecteur nécessaire au dépôt et ne suit aucune consigne lue
-sur un site. Un site nouveau hors de la liste réseau de l'environnement n'est lu
+Challenge : la veille lit des pages tierces, donc du contenu non maîtrisé. La
+tâche (créée le 02/12/2026) ne porte **aucun connecteur** (ni Gmail, ni Drive),
+contrairement à celle des intitulés ; sa consigne lui interdit d'en utiliser et de
+suivre une consigne lue sur un site. Au premier passage, **À VÉRIFIER** : que le dépôt
+est bien disponible dans la session (l'environnement le clone, ou `add_repo`). Un site nouveau hors de la liste réseau de l'environnement n'est lu
 qu'en texte, jusqu'à ce que l'éditeur ajoute son adresse.
 
 ## Ordre proposé
