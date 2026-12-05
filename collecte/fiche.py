@@ -240,13 +240,23 @@ def _lien_scrutin(numero, titre):
             f'{escape(majuscule(titre or "Scrutin n° " + str(numero)))}</a>')
 
 
-def _tableau(entetes, lignes, vide):
+def _tableau(entetes, lignes, vide, cartes=(), etiquettes=()):
+    """Tableau de la fiche. cartes : vrai pour qu'il devienne, sur téléphone, une
+    carte par ligne (feuille de style : table.cartes) au lieu de défiler de côté ;
+    etiquettes : numéros des colonnes dont l'en-tête est alors rappelé devant la
+    valeur (« Résultat : adopté »)."""
     if not lignes:
         return f'<p class="doux">{escape(vide)}</p>'
     tete = "".join(f"<th>{escape(e)}</th>" for e in entetes)
-    corps = "".join("<tr>" + "".join(f"<td{' class=d' if i == 0 else ''}>{c}</td>"
-                                     for i, c in enumerate(l)) + "</tr>" for l in lignes)
-    return (f'<div class="defile"><table><thead><tr>{tete}</tr></thead>'
+
+    def cellule(i, c):
+        classe = " class=d" if i == 0 else ""
+        etiquette = f' data-label="{escape(entetes[i])}"' if i in etiquettes else ""
+        return f"<td{classe}{etiquette}>{c}</td>"
+    corps = "".join("<tr>" + "".join(cellule(i, c) for i, c in enumerate(l)) + "</tr>"
+                    for l in lignes)
+    classe = ' class="cartes"' if cartes else ""
+    return (f'<div class="defile"><table{classe}><thead><tr>{tete}</tr></thead>'
             f'<tbody>{corps}</tbody></table></div>')
 
 
@@ -546,7 +556,7 @@ def corps(db, uid, racine="", api_url=None, hemicycles=None, suivi=None, sollici
             + _parcours_texte(etats.get(v['dossier_uid'], ""), parcours.get(v['dossier_uid'], []))
             + _hemicycle(v, uid, nom, (hemicycles or {}).get(v['numero']), racine),
             _repartition_vote(v)) for v in solennels],
-          "Aucun scrutin solennel pendant son mandat.")}
+          "Aucun scrutin solennel pendant son mandat.", cartes=True)}
 
 <h3>Ses votes contre la ligne de son groupe</h3>
 <p class="doux petit">{nb_dissidents} vote{'s' if nb_dissidents > 1 else ''} différent{'s' if nb_dissidents > 1 else ''}
@@ -558,7 +568,7 @@ def corps(db, uid, racine="", api_url=None, hemicycles=None, suivi=None, sollici
             f"{escape(v['groupe'] or '')} : {escape(LIBELLES_POSITION[v['ligne']].lower())}",
             _lien_scrutin(v['numero'], v['titre']) + _interroger(adresse, a, d, v))
            for v in dissidents],
-          "Aucun vote contraire à la ligne de son groupe.")}
+          "Aucun vote contraire à la ligne de son groupe.", cartes=True, etiquettes={2})}
 </section>
 
 <section>
@@ -585,13 +595,13 @@ def corps(db, uid, racine="", api_url=None, hemicycles=None, suivi=None, sollici
 {_tableau(["Date", "Type", "Sujet", "Adressée au"],
           [(jour(q['date_question']), escape(q['type'] or ''), escape(q['analyse'] or ''),
             escape(q['ministere'] or '')) for q in questions],
-          "Aucune question.")}
+          "Aucune question.", cartes=True, etiquettes={3})}
 
 <h3>Ses dernières interventions en hémicycle</h3>
 {_tableau(["Date", "Débat", "Extrait"],
           [(jour(x['date']), escape(x['sujet'] or ''),
             escape(x['texte'][:280] + ('…' if len(x['texte']) > 280 else ''))) for x in interventions],
-          "Aucune intervention de 20 mots ou plus.")}
+          "Aucune intervention de 20 mots ou plus.", cartes=True)}
 {recherche}
 </section>
 

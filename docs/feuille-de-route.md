@@ -391,6 +391,12 @@ lettre vérifié aussi (présences en commission, « Sa fiche complète », « S
 « Gérer votre abonnement », « Vous désabonner » : complets, non coupés). Priorité
 basse ; restent À VÉRIFIER : Gmail sur ordinateur, Outlook, Mail sur iPhone.
 
+Fiche du site sur téléphone (capture de l'éditeur du 05/12/2026) — FAIT le
+05/12/2026 : le tableau « Ses votes sur les textes entiers » débordait (622 px pour
+380) et cachait la colonne « Résultat ». Sous 640 px, les tableaux de la fiche
+deviennent des cartes (une par ligne) ; aucun débordement mesuré sur 60 fiches à 360
+et 412 px ; affichage sur ordinateur inchangé.
+
 Constat du 01/12/2026, sur l'aperçu de la lettre mensuelle de novembre 2026
 (69-3), ouvert dans un navigateur (Chromium) : la lettre ne descend pas sous
 environ **436 px** de large. Sur un écran de 360 à 420 px, elle dépasse d'une

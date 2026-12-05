@@ -62,6 +62,13 @@ padding:12px 14px;display:flex;flex-direction:column}
 .carte b{font-size:1.6rem;font-variant-numeric:tabular-nums}
 .carte small{color:var(--doux);font-size:.8rem;margin-top:2px}
 .defile{overflow-x:auto}
+@media(max-width:640px){
+table.cartes thead{display:none}
+table.cartes tr{display:block;padding:10px 0;border-bottom:1px solid var(--trait)}
+table.cartes td{display:block;padding:3px 0;border:0}
+table.cartes td.d,table.cartes td:nth-child(2){display:inline-block;margin-right:12px}
+table.cartes td:nth-child(3){font-weight:600}
+table.cartes td[data-label]::before{content:attr(data-label) " : ";color:var(--doux)}}
 table{width:100%;border-collapse:collapse;font-size:.92rem}
 th{text-align:left;font-weight:600;color:var(--doux);font-size:.8rem;
 padding:6px 12px 6px 0;border-bottom:1px solid var(--trait)}

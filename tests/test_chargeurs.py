@@ -463,6 +463,15 @@ class Indicateurs(unittest.TestCase):
         self.assertIn("7 clics · <a", stats)
         self.assertIn("aucun classement des députés", stats)
 
+    def test_tableaux_en_cartes_sur_telephone(self):
+        """Sur téléphone, les tableaux de la fiche deviennent des cartes (05/12/2026 :
+        le tableau des votes défilait de côté et cachait la colonne « Résultat »)."""
+        _, _, html = fiche.corps(self.db, "PA1")
+        self.assertIn('<table class="cartes">', html)
+        self.assertEqual(html.count('<table class="cartes">'),
+                         html.count('<div class="defile"><table'))
+        self.assertIn("table.cartes thead{display:none}", site.STYLE)
+
     def test_bouton_x(self):
         c = lambda v: [{"type": "Twitter", "valeur": v}]
         self.assertEqual(fiche.compte_x(c("@NathalieOziol")), "NathalieOziol")
