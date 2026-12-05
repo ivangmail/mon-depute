@@ -386,7 +386,9 @@ l'éditeur, Gmail sur Android, mode sombre) : **pas de débordement**. L'en-têt
 cartes de vote (barre de résultat, position, lien « L'interroger sur ce vote ») et la
 frise « Où en sont ces textes » (quatre étapes par ligne, libellés repliés) tiennent
 dans l'écran, sans réduction du texte ; le mode sombre est lisible. Le débordement
-mesuré dans un navigateur ne se voit donc pas dans Gmail sur Android. Priorité
+mesuré dans un navigateur ne se voit donc pas dans Gmail sur Android. Bas de la
+lettre vérifié aussi (présences en commission, « Sa fiche complète », « Signalez-la »,
+« Gérer votre abonnement », « Vous désabonner » : complets, non coupés). Priorité
 basse ; restent À VÉRIFIER : Gmail sur ordinateur, Outlook, Mail sur iPhone.
 
 Constat du 01/12/2026, sur l'aperçu de la lettre mensuelle de novembre 2026
