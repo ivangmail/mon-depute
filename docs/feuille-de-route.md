@@ -381,6 +381,14 @@ Reste, dans l'ordre de `docs/propositions/2026-11-25-refonte-lettre-et-site.md`
 
 ### 4.7 Lettre trop large sur téléphone — REPORTÉ (décision du 01/12/2026)
 
+Constat du 05/12/2026 sur la lettre hebdomadaire réellement reçue (captures de
+l'éditeur, Gmail sur Android, mode sombre) : **pas de débordement**. L'en-tête, les
+cartes de vote (barre de résultat, position, lien « L'interroger sur ce vote ») et la
+frise « Où en sont ces textes » (quatre étapes par ligne, libellés repliés) tiennent
+dans l'écran, sans réduction du texte ; le mode sombre est lisible. Le débordement
+mesuré dans un navigateur ne se voit donc pas dans Gmail sur Android. Priorité
+basse ; restent À VÉRIFIER : Gmail sur ordinateur, Outlook, Mail sur iPhone.
+
 Constat du 01/12/2026, sur l'aperçu de la lettre mensuelle de novembre 2026
 (69-3), ouvert dans un navigateur (Chromium) : la lettre ne descend pas sous
 environ **436 px** de large. Sur un écran de 360 à 420 px, elle dépasse d'une
