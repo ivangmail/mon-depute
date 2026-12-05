@@ -168,7 +168,7 @@
       actions.appendChild(element('a', 'Voir son activité',
                                   { href: circo.depute.lien, class: 'bouton plein' }));
       if (avecLettre) actions.appendChild(element('a', 'Recevoir sa lettre',
-                                  { href: circo.depute.lien + '#abonnement', class: 'bouton' }));
+                                  { href: circo.depute.lien + '#abonnement', class: 'bouton plein' }));
       carte.appendChild(actions);
     } else {
       carte.appendChild(element('p', 'Siège actuellement vacant', { class: 'nom' }));

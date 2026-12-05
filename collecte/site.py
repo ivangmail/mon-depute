@@ -202,6 +202,13 @@ text-transform:uppercase;color:var(--accent);margin-bottom:4px}
 .apercu .bref li.vote+li{border-top:0}
 .apercu .actions{margin:8px 0 12px}
 h2.titre-etapes{border:0;padding:0;margin:40px 0 14px}
+ol.parcours-court{list-style:none;padding:0;margin:14px 0 6px;display:flex;flex-wrap:wrap;
+gap:4px 8px;font-weight:600;font-size:.95rem;color:var(--accent)}
+ol.parcours-court li+li::before{content:"→ ";color:var(--doux);font-weight:400}
+.mobile-seul{display:none}
+.suivre{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:14px 0 6px;
+padding:12px 14px;border:1px solid var(--trait);border-radius:12px;background:var(--surface)}
+.suivre p{margin:0;flex:1 1 220px}
 .etapes li{background:var(--surface);border:1px solid var(--trait);border-radius:12px;
 padding:16px}
 .appel-lettre{background:var(--appel);color:#fff;border-radius:16px;padding:26px 28px;
@@ -213,7 +220,8 @@ margin:32px 0 20px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
 .appel-lettre .bouton:hover,.appel-lettre .bouton:focus-visible{background:var(--appel-texte);
 color:#183f5b}
 .appel-lettre a:focus-visible{outline-color:#fff}
-@media(max-width:760px){.une.avec-apercu{grid-template-columns:minmax(0,1fr);gap:4px}
+@media(max-width:760px){.bureau-seul{display:none}.mobile-seul{display:block;margin:24px 0 0}
+.une.avec-apercu{grid-template-columns:minmax(0,1fr);gap:4px}
 .une{padding:22px 16px 4px}.une h1{font-size:1.9rem}.appel-lettre{padding:22px 18px}}
 footer{border-top:1px solid var(--trait);color:var(--doux);font-size:.85rem}
 footer div{max-width:900px;margin:0 auto;padding:18px 16px 32px}
@@ -373,6 +381,8 @@ def accueil(deputes, chemins, lettre=False, exemple_lettre=False, apercu=None):
 <h1>Que fait votre député ?</h1>
 <p class="accroche">Ses votes, ses amendements, ses interventions et sa présence en commission,
  à partir des données officielles de l’Assemblée nationale.</p>
+<ol class="parcours-court" aria-label="Le parcours, en bref">
+<li>Votre adresse</li><li>Son activité</li>{"<li>Sa lettre par e-mail</li>" if lettre else ""}</ol>
 <section class="bloc adresse" aria-label="Trouver votre député par votre adresse">
 <label for="adresse">Votre adresse postale</label>
 <input id="adresse" type="search" autocomplete="off" placeholder="Ex. 8 bd du Port, Amiens">
@@ -387,7 +397,7 @@ def accueil(deputes, chemins, lettre=False, exemple_lettre=False, apercu=None):
 {pays_etranger}
 </section>
 </div>
-{carte}
+{f'<div class="bureau-seul">{carte}</div>' if carte else ""}
 </div>
 <h2 class="titre-etapes">Comment ça marche</h2>
 <ol class="etapes">
@@ -406,12 +416,14 @@ def accueil(deputes, chemins, lettre=False, exemple_lettre=False, apercu=None):
  contient un lien pour vous désabonner.</p></div>
 <a class="bouton" href="#adresse">Trouver mon député pour m’abonner</a>
 </section>""" if lettre else ""}
+{f'<div class="mobile-seul">{carte}</div>' if carte else ""}
 <p class="petit"><a href="pourquoi.html">Pourquoi suivre son député ?</a> ·
+ <a href="{textes.CHEMIN_RECHERCHE}">Chercher un texte (ex. loi Duplomb)</a> ·
  <a href="{elections.CHEMIN}">Présidentielle 2027 : faudra-t-il aussi réélire nos députés ?</a></p>
 <h2>Par nom ou département</h2>
 <form class="recherche" role="search" onsubmit="return false">
 <input id="q" type="search" autocomplete="off" aria-label="Rechercher un député"
- placeholder="Nom, département ou numéro de département">
+ placeholder="Nom ou département (ex. 69)">
 <select id="g" aria-label="Filtrer par groupe politique"><option value="">Tous les groupes</option>{options}</select>
 </form>
 <p class="doux petit" id="compteur" aria-live="polite">{len(actifs)} députés</p>

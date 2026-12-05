@@ -472,6 +472,27 @@ class Indicateurs(unittest.TestCase):
                          html.count('<div class="defile"><table'))
         self.assertIn("table.cartes thead{display:none}", site.STYLE)
 
+    def test_parcours_mis_en_avant(self):
+        """05/12/2026 : des visiteurs sur téléphone s'arrêtaient à la fiche sans voir la
+        lettre, dont le formulaire arrivait vers le 10e écran."""
+        self.db.execute("INSERT INTO contacts (acteur_uid, type, valeur) VALUES"
+                        " ('PA1', 'Mèl', 'ada.durand@assemblee-nationale.fr')")
+        _, _, html = fiche.corps(self.db, "PA1", api_url="https://x.fr")
+        haut = html[:html.index("<h2>Ses votes</h2>")]
+        self.assertIn('<a class="bouton plein" href="#abonnement">Recevoir sa lettre</a>', haut)
+        self.assertIn('<a class="bouton" href="#courrier">Lui écrire</a>', haut)
+        _, _, sans_service = fiche.corps(self.db, "PA1")
+        self.assertNotIn('href="#abonnement"', sans_service)   # pas de lettre : pas de bouton
+        dossier = os.path.join(self.tmp.name, "site-parcours")
+        site.generer(self.db, dossier, journal=lambda m: None, api_url="https://x.fr")
+        accueil = pathlib.Path(dossier, "index.html").read_text(encoding="utf-8")
+        self.assertLess(accueil.index('class="parcours-court"'), accueil.index('id="adresse"'))
+        self.assertIn("<li>Sa lettre par e-mail</li>", accueil)
+        self.assertIn('placeholder="Nom ou département (ex. 69)"', accueil)
+        self.assertIn('Chercher un texte (ex. loi Duplomb)</a>', accueil)
+        js = pathlib.Path(dossier, "adresse.js").read_text(encoding="utf-8")
+        self.assertIn("'#abonnement', class: 'bouton plein'", js)
+
     def test_bouton_x(self):
         c = lambda v: [{"type": "Twitter", "valeur": v}]
         self.assertEqual(fiche.compte_x(c("@NathalieOziol")), "NathalieOziol")

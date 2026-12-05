@@ -519,6 +519,20 @@ def corps(db, uid, racine="", api_url=None, hemicycles=None, suivi=None, sollici
             f'{i["votes_abstention"]} abstentions '
             f'({pourcent(i["votes_abstention"] / exprimes)}).</p>')
 
+    # En haut de la fiche, les deux actions, qui sont tout en bas : sur téléphone, le
+    # formulaire d'abonnement arrivait vers le 10e écran (constat du 05/12/2026).
+    boutons = []
+    if api_url and d["en_exercice"]:
+        boutons.append('<a class="bouton plein" href="#abonnement">Recevoir sa lettre</a>')
+    if adresse:
+        boutons.append('<a class="bouton" href="#courrier">Lui écrire</a>')
+    suivre = ""
+    if boutons:
+        quoi = ("Suivre son activité par e-mail, chaque semaine ou chaque mois, ou lui écrire."
+                if len(boutons) == 2 else
+                "Suivre son activité par e-mail, chaque semaine ou chaque mois."
+                if api_url else "Lui écrire.")
+        suivre = (f'<div class="suivre"><p>{quoi}</p>{"".join(boutons)}</div>')
     meth = f'{racine}methodologie.html'
     notes_contact = _notes_contact(a, d, contacts, adresse, db)
     html = f"""
@@ -530,6 +544,7 @@ def corps(db, uid, racine="", api_url=None, hemicycles=None, suivi=None, sollici
  {statut}</p>
 </header>
 
+{suivre}
 <section class="portrait"><p>{escape(' '.join(phrases[:2]))}</p>
 <p>{escape(' '.join(phrases[2:]))}</p>{_pays_de_la_circonscription(d, racine)}</section>
 
