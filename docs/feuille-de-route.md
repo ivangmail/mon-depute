@@ -25,7 +25,7 @@ lettre mensuelle).
 | Date | Quoi | Statut |
 |---|---|---|
 | 30/11/2026 | Point du lundi (e-mail à l'éditeur) : intitulés à proposer s'il en signale | FAIT (20 textes validés) |
-| 07/12/2026 | Tâche des intitulés à 20 h 36 : premier passage avec la branche prête à fusionner (consigne du 01/12/2026) | FAIT (16 textes validés ; branche `projet/libelles-2026-12-07` à fusionner, puis `git pull` sur le serveur, avant le 09/12/2026 17:23 UTC) |
+| 07/12/2026 | Tâche des intitulés à 20 h 36 : premier passage avec la branche prête à fusionner (consigne du 01/12/2026) | FAIT (16 textes validés ; branche `projet/libelles-2026-12-07` fusionnée le 07/12/2026 ; `git pull` sur le serveur avant le 09/12/2026 17:23 UTC) |
 | 02/12/2026 | Lettre hebdomadaire : premier envoi avec « L'interroger sur ce vote », frise, thèmes | ENVOYÉE (journal : 5 lettres, 0 échec, aucune allégée) ; capture d'écran EN ATTENTE |
 | 03/12/2026 | Lettres mensuelles (vérifiées le 30/11/2026, voir 4.1 ; aperçu de novembre vu et validé par l'éditeur le 01/12/2026) : capture d'écran de la lettre reçue, ligne « dont N trop lourdes » du journal d'envoi | ENVOYÉE (journal : 1 lettre, 0 échec, aucune allégée) ; capture d'écran EN ATTENTE |
 
@@ -348,7 +348,7 @@ Reste, dans l'ordre de `docs/propositions/2026-11-25-refonte-lettre-et-site.md`
 - Intitulés en langage courant des nouveaux textes : chaque semaine, sur demande
   (« propose les libellés des nouveaux textes »). — FAIT pour le point du lundi du
   30/11/2026 (20 textes) et du 07/12/2026 (16 textes, branche
-  `projet/libelles-2026-12-07`, à fusionner avant l'envoi du 09/12/2026) ; à
+  `projet/libelles-2026-12-07`, fusionnée le 07/12/2026) ; à
   refaire chaque lundi. Tâche planifiée de claude.ai le
   lundi à 20 h 36, heure de Paris ; consigne alignée sur le circuit des branches
   prêtes à fusionner (01/12/2026).
