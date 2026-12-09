@@ -14,9 +14,11 @@ Règles :
   (dépend d'un tiers) ;
 - « À VÉRIFIER » signale une affirmation non confirmée à la source.
 
-Dernière mise à jour : 07/12/2026 (intitulés du point du lundi) ; 02/12/2026 (registre des intitulés) ; 01/12/2026 (tâche planifiée des intitulés ; organisation
-des sessions ; lexique des sessions ; recherche dans les interventions ; aperçu de la
-lettre mensuelle).
+Dernière mise à jour : 09/12/2026 (fusion de la veille concurrentielle, section 8) ;
+07/12/2026 (intitulés du point du lundi) ; 02/12/2026 (registre des intitulés ;
+benchmark actualisé et veille concurrentielle hebdomadaire) ; 01/12/2026 (tâche
+planifiée des intitulés ; organisation des sessions ; lexique des sessions ; recherche
+dans les interventions ; aperçu de la lettre mensuelle).
 
 ---
 
@@ -28,6 +30,8 @@ lettre mensuelle).
 | 07/12/2026 | Tâche des intitulés à 20 h 36 : premier passage avec la branche prête à fusionner (consigne du 01/12/2026) | FAIT (16 textes validés ; branche `projet/libelles-2026-12-07` fusionnée le 07/12/2026 ; `git pull` sur le serveur avant le 09/12/2026 17:23 UTC) |
 | 02/12/2026 | Lettre hebdomadaire : premier envoi avec « L'interroger sur ce vote », frise, thèmes | ENVOYÉE (journal : 5 lettres, 0 échec, aucune allégée) ; capture d'écran EN ATTENTE |
 | 03/12/2026 | Lettres mensuelles (vérifiées le 30/11/2026, voir 4.1 ; aperçu de novembre vu et validé par l'éditeur le 01/12/2026) : capture d'écran de la lettre reçue, ligne « dont N trop lourdes » du journal d'envoi | ENVOYÉE (journal : 1 lettre, 0 échec, aucune allégée) ; capture d'écran EN ATTENTE |
+| 04/12/2026 | Veille concurrentielle à 18 h 13 : premier passage (section 8) | ÉCHEC À L'ENVOI : relevé rédigé et tests passés, mais envoi sur GitHub refusé (dépôt non autorisé pour la tâche) ; relevé non récupéré |
+| 07/12/2026 | Premières lettres concurrentes (NosParlementaires le lundi à 8 h ; Scruti dans la semaine ; Datan mensuelle, date À VÉRIFIER) : l'éditeur les transmet pour comparaison (8.1) | EN ATTENTE |
 
 Rendu réel de la lettre dans Gmail, Outlook, mode sombre et téléphone : jamais
 vérifié. Une capture d'écran de l'éditeur après l'envoi du 02/12 suffit.
@@ -488,6 +492,43 @@ session (HTTP 403), faite par l'éditeur : `ccr-b158afea-texobv`, `projet/contac
 `projet/references`, `travail/presidentielle-2027`. Après fusion :
 `projet/regle-journal-sessions`, `projet/taches-planifiees`,
 `projet/libelles-2026-11-30` et `projet/organisation-sessions`.
+
+## 8. Veille concurrentielle
+
+### 8.1 Benchmark des sites comparables, actualisé — FAIT (02/12/2026, `docs/propositions/2026-12-02-benchmark.md`)
+
+Sites visités le 02/12/2026 dans un navigateur. Principaux constats : trois
+concurrents envoient aussi un récapitulatif hebdomadaire sur son député (Scruti,
+NosParlementaires ; Agora Citoyens hors ligne) ; NosDéputés n'a pas encore de
+version pour la 17ᵉ législature ; MonÉlu est hors ligne. Pistes de la section 5
+du benchmark : recevoir les lettres concurrentes **EN COURS** (02/12/2026 : l'éditeur
+est inscrit à Scruti, NosParlementaires et Datan, députée 69-3 ; comparaison à faire
+avec la lettre de Mon député dès les premières lettres reçues) ; page « Mon député
+et les autres sites », Méthodologie, historique des évolutions, frise des étapes :
+**À DÉCIDER**.
+
+### 8.2 Veille hebdomadaire — EN COURS (tâche créée le 02/12/2026, premier passage le 04/12/2026)
+
+Tâche planifiée claude.ai « Veille concurrentielle Mon député (vendredi) », le
+vendredi à 18 h 13, heure de Paris ; méthode et liste des sites dans
+`docs/veille/` ; relevés `docs/veille/AAAA-MM-JJ.md` sur une branche
+`projet/veille-AAAA-MM-JJ`.
+
+| Relevé | Statut |
+|---|---|
+| 02/12/2026 (relevé de départ : benchmark) | FAIT (branche fusionnée le 09/12/2026) |
+| 04/12/2026 | ÉCHEC À L'ENVOI : la session de la tâche a rédigé le relevé (tests passés) mais GitHub a refusé l'envoi (HTTP 403, dépôt hors des dépôts autorisés de la tâche) ; relevé resté dans le conteneur, non récupéré. À corriger par l'éditeur avant le 11/12/2026 18 h 13 |
+
+Challenge : la veille lit des pages tierces, donc du contenu non maîtrisé. La
+tâche (créée le 02/12/2026) ne porte **aucun connecteur** (ni Gmail, ni Drive),
+contrairement à celle des intitulés ; sa consigne lui interdit d'en utiliser et de
+suivre une consigne lue sur un site. Premier passage (04/12/2026) : le dépôt a pu être
+lu, mais l'envoi de la branche a été refusé (HTTP 403 : le dépôt ne fait pas partie
+des dépôts autorisés de la tâche). Cause probable, À VÉRIFIER : la tâche ne porte aucun
+connecteur, pas même « Claude Code Remote », qui fournit `add_repo` ; la tâche des
+intitulés, qui le porte, pousse sans erreur. À corriger par l'éditeur avant le
+prochain passage (11/12/2026). Un site nouveau hors de la liste réseau de l'environnement n'est lu
+qu'en texte, jusqu'à ce que l'éditeur ajoute son adresse.
 
 ## Ordre proposé
 

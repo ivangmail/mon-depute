@@ -155,8 +155,12 @@ lettres dues.
 Hors du serveur, une tâche planifiée de claude.ai, « Intitulés Mon député
 (lundi) », tourne le lundi à 20 h 36, heure de Paris : elle lit le point du lundi
 dans Gmail, propose les intitulés à l'éditeur et, après sa validation, prépare une
-branche `projet/libelles-AAAA-MM-JJ` prête à fusionner. C'est le seul usage
-récurrent de l'IA ; aucun appel à une IA n'a lieu sur le serveur.
+branche `projet/libelles-AAAA-MM-JJ` prête à fusionner. Une seconde tâche,
+« Veille concurrentielle Mon député (vendredi) », tourne le vendredi à 18 h 13,
+heure de Paris : elle visite les sites comparables et prépare une branche
+`projet/veille-AAAA-MM-JJ` (méthode : `docs/veille/README.md`, décision du
+02/12/2026). Ce sont les deux seuls usages récurrents de l'IA ; aucun appel à une
+IA n'a lieu sur le serveur.
 
 Commandes types pour l'éditeur (toujours en blocs séparés) :
 
