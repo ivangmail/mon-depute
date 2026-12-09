@@ -104,7 +104,7 @@ n'ont pas été reçues.
 
 ### Eutyn — https://eutyn.fr
 - **Vu** : accueil, liste des députés.
-- **Constat** : le profil de démonstration de l'accueil semble fictif (« Marie Leconte », « Groupe Horizon », scrutins datés de mars 2025) ; la liste des députés, elle, est réelle. **À VÉRIFIER** sur une vraie fiche. Bandeau de cookies d'analyse.
+- **Constat** : liste des députés consultable ; contenu d'une fiche **À VÉRIFIER**. Bandeau de cookies d'analyse.
 
 ### JYL 577 — https://www.jyl-577.com
 - **Vu** : accueil (application mobile).
