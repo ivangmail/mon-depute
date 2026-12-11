@@ -518,6 +518,7 @@ vendredi à 18 h 13, heure de Paris ; méthode et liste des sites dans
 |---|---|
 | 02/12/2026 (relevé de départ : benchmark) | FAIT (branche fusionnée le 09/12/2026) |
 | 04/12/2026 | ÉCHEC À L'ENVOI : la session de la tâche a rédigé le relevé (tests passés) mais GitHub a refusé l'envoi (HTTP 403, dépôt hors des dépôts autorisés de la tâche) ; relevé resté dans le conteneur, non récupéré. À corriger par l'éditeur avant le 11/12/2026 18 h 13 |
+| 11/12/2026 (`docs/veille/2026-12-11.md`) | PRÊT À FUSIONNER (branche `projet/veille-2026-12-11`) : pas de nouveau site ; application Scruti de nouveau lisible (aucune formule payante en vente, Veille Pro à 79,99 € en offre fondateur) ; monparlement sans livraison depuis le 02/12 ; JYL 577 : alertes et résumé hebdomadaire payants ; NosDéputés en erreur 502 |
 
 Challenge : la veille lit des pages tierces, donc du contenu non maîtrisé. La
 tâche (créée le 02/12/2026) ne porte **aucun connecteur** (ni Gmail, ni Drive),
