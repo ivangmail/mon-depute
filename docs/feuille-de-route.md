@@ -14,7 +14,8 @@ Règles :
   (dépend d'un tiers) ;
 - « À VÉRIFIER » signale une affirmation non confirmée à la source.
 
-Dernière mise à jour : 09/12/2026 (fusion de la veille concurrentielle, section 8) ;
+Dernière mise à jour : 12/12/2026 (relevés de veille des 09 et 11/12, section 8.2) ;
+09/12/2026 (fusion de la veille concurrentielle, section 8) ;
 07/12/2026 (intitulés du point du lundi) ; 02/12/2026 (registre des intitulés ;
 benchmark actualisé et veille concurrentielle hebdomadaire) ; 01/12/2026 (tâche
 planifiée des intitulés ; organisation des sessions ; lexique des sessions ; recherche
@@ -30,7 +31,7 @@ dans les interventions ; aperçu de la lettre mensuelle).
 | 07/12/2026 | Tâche des intitulés à 20 h 36 : premier passage avec la branche prête à fusionner (consigne du 01/12/2026) | FAIT (16 textes validés ; branche `projet/libelles-2026-12-07` fusionnée le 07/12/2026 ; `git pull` sur le serveur avant le 09/12/2026 17:23 UTC) |
 | 02/12/2026 | Lettre hebdomadaire : premier envoi avec « L'interroger sur ce vote », frise, thèmes | ENVOYÉE (journal : 5 lettres, 0 échec, aucune allégée) ; capture d'écran EN ATTENTE |
 | 03/12/2026 | Lettres mensuelles (vérifiées le 30/11/2026, voir 4.1 ; aperçu de novembre vu et validé par l'éditeur le 01/12/2026) : capture d'écran de la lettre reçue, ligne « dont N trop lourdes » du journal d'envoi | ENVOYÉE (journal : 1 lettre, 0 échec, aucune allégée) ; capture d'écran EN ATTENTE |
-| 04/12/2026 | Veille concurrentielle à 18 h 13 : premier passage (section 8) | ÉCHEC À L'ENVOI : relevé rédigé et tests passés, mais envoi sur GitHub refusé (dépôt non autorisé pour la tâche) ; relevé non récupéré |
+| 04/12/2026 | Veille concurrentielle à 18 h 13 : premier passage (section 8) | ÉCHEC À L'ENVOI : relevé rédigé et tests passés, mais envoi sur GitHub refusé (dépôt non autorisé pour la tâche) ; relevé non récupéré. Corrigé : passage du 11/12/2026 poussé sans erreur |
 | 07/12/2026 | Premières lettres concurrentes (NosParlementaires le lundi à 8 h ; Scruti dans la semaine ; Datan mensuelle, date À VÉRIFIER) : l'éditeur les transmet pour comparaison (8.1) | EN ATTENTE |
 
 Rendu réel de la lettre dans Gmail, Outlook, mode sombre et téléphone : jamais
@@ -517,8 +518,9 @@ vendredi à 18 h 13, heure de Paris ; méthode et liste des sites dans
 | Relevé | Statut |
 |---|---|
 | 02/12/2026 (relevé de départ : benchmark) | FAIT (branche fusionnée le 09/12/2026) |
-| 04/12/2026 | ÉCHEC À L'ENVOI : la session de la tâche a rédigé le relevé (tests passés) mais GitHub a refusé l'envoi (HTTP 403, dépôt hors des dépôts autorisés de la tâche) ; relevé resté dans le conteneur, non récupéré. À corriger par l'éditeur avant le 11/12/2026 18 h 13 |
-| 09/12/2026 (passage lancé à la main, `docs/veille/2026-12-09.md`) | PRÊT À FUSIONNER (branche `projet/veille-2026-12-09`) : pas de nouveau site ; application Scruti illisible (api.scruti.fr refusé par le réseau) ; ProPublica Represent arrêté selon le site ; Datan, Mandat et QuiEstMonDéputé ne bougent plus |
+| 04/12/2026 | ÉCHEC À L'ENVOI : la session de la tâche a rédigé le relevé (tests passés) mais GitHub a refusé l'envoi (HTTP 403, dépôt hors des dépôts autorisés de la tâche) ; relevé resté dans le conteneur, non récupéré. Corrigé : les passages du 09/12 (lancé à la main) et du 11/12/2026 ont poussé leur branche sans erreur |
+| 09/12/2026 (passage lancé à la main, `docs/veille/2026-12-09.md`) | FAIT (branche `projet/veille-2026-12-09` fusionnée le 12/12/2026) : pas de nouveau site ; application Scruti illisible (api.scruti.fr refusé par le réseau) ; ProPublica Represent arrêté selon le site ; Datan, Mandat et QuiEstMonDéputé ne bougent plus |
+| 11/12/2026 (`docs/veille/2026-12-11.md`) | FAIT (branche `projet/veille-2026-12-11` fusionnée le 12/12/2026) : pas de nouveau site ; application Scruti de nouveau lisible (aucune formule payante en vente, Veille Pro à 79,99 € en offre fondateur) ; monparlement sans livraison depuis le 02/12 ; JYL 577 : alertes et résumé hebdomadaire payants ; NosDéputés en erreur 502 |
 
 Challenge : la veille lit des pages tierces, donc du contenu non maîtrisé. La
 tâche (créée le 02/12/2026) ne porte **aucun connecteur** (ni Gmail, ni Drive),
@@ -527,8 +529,9 @@ suivre une consigne lue sur un site. Premier passage (04/12/2026) : le dépôt a
 lu, mais l'envoi de la branche a été refusé (HTTP 403 : le dépôt ne fait pas partie
 des dépôts autorisés de la tâche). Cause probable, À VÉRIFIER : la tâche ne porte aucun
 connecteur, pas même « Claude Code Remote », qui fournit `add_repo` ; la tâche des
-intitulés, qui le porte, pousse sans erreur. À corriger par l'éditeur avant le
-prochain passage (11/12/2026). Un site nouveau hors de la liste réseau de l'environnement n'est lu
+intitulés, qui le porte, pousse sans erreur. Corrigé depuis : les passages du
+09/12 et du 11/12/2026 ont poussé leur branche (réglage changé par l'éditeur :
+À PRÉCISER). Un site nouveau hors de la liste réseau de l'environnement n'est lu
 qu'en texte, jusqu'à ce que l'éditeur ajoute son adresse.
 
 ## Ordre proposé

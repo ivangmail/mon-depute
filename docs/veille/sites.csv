@@ -1,5 +1,5 @@
-nom;url;pages_a_suivre;categorie;acces_au_09_12_2026
-Scruti;https://scruti.fr;https://scruti.fr/comparatif/ https://scruti.fr/faq/ https://app.scruti.fr/coulisses https://app.scruti.fr/tarifs;lettre par député;navigateur (app.scruti.fr en page de maintenance : api.scruti.fr refusé par le réseau)
+nom;url;pages_a_suivre;categorie;acces_au_11_12_2026
+Scruti;https://scruti.fr;https://scruti.fr/comparatif/ https://scruti.fr/faq/ https://app.scruti.fr/coulisses https://app.scruti.fr/tarifs;lettre par député;navigateur
 NosParlementaires;https://nosparlementaires.fr;https://nosparlementaires.fr/a-propos;lettre par député;navigateur
 Agora Citoyens;https://www.agora-citoyens.fr;;lettre par député;hors ligne
 CLAIR;https://clair.vote;https://clair.vote/a-propos https://clair.vote/methodologie;suivi des élus;navigateur
@@ -13,7 +13,7 @@ Eutyn;https://eutyn.fr;https://eutyn.fr/deputes;lecture des votes;navigateur
 JYL 577;https://www.jyl-577.com;;lecture des votes;navigateur
 Mandat;https://mandat-fr.vercel.app;;lecture des votes;navigateur
 Qui a voté quoi;https://qui-a-vote-quoi.github.io;;lecture des votes;navigateur
-NosDéputés;https://www.nosdeputes.fr;;lecture des votes;navigateur (erreur 502 au premier essai)
+NosDéputés;https://www.nosdeputes.fr;;lecture des votes;erreur 502 (deux essais)
 MonÉlu;https://mon-elu.vercel.app;;lecture des votes;hors ligne
 LCP;https://lcp.fr;;média;navigateur
 casier-politique;https://casier-politique.fr;;autre;navigateur
