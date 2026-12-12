@@ -20,7 +20,10 @@ Paris**. Cette session est **secondaire** : elle ne pousse que sur une branche
 2. **Visiter** chaque site de `sites.csv` (accueil et pages à suivre) dans le
    navigateur Chromium de la session (Playwright), avec une capture d'écran qui
    **reste hors du dépôt**. Un site bloqué par le réseau, une vérification
-   anti-robots ou une erreur est noté tel quel, sans contournement.
+   anti-robots ou une erreur est noté tel quel, sans contournement. Exception :
+   les sites de catégorie « référence ergonomie » sont gardés dans la liste pour un
+   futur comparatif d'ergonomie (décision du 12/12/2026) ; ils ne sont pas visités
+   chaque semaine et n'apparaissent pas dans le relevé.
 3. **Comparer** avec le relevé précédent et ne retenir que ce qui a changé :
    - nouvelle fonction, nouvelle rubrique, lettre ou alerte ;
    - prix, modèle économique, éditeur ;

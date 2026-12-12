@@ -534,6 +534,16 @@ intitulés, qui le porte, pousse sans erreur. Corrigé depuis : les passages du
 À PRÉCISER). Un site nouveau hors de la liste réseau de l'environnement n'est lu
 qu'en texte, jusqu'à ce que l'éditeur ajoute son adresse.
 
+### 8.3 Comparatif d'ergonomie des sites — À FAIRE (plus tard, décision du 12/12/2026)
+
+L'éditeur y voit « un vrai sujet d'ergonomie ». Comparer la présentation d'un élu
+et de ses votes d'un site à l'autre, pour améliorer celle de Mon député (fiches,
+lettre). ProPublica Represent est gardé dans `docs/veille/sites.csv` comme
+référence pour ce comparatif (catégorie « référence ergonomie », hors veille
+hebdomadaire), bien que le service soit arrêté selon le site : la page est une
+archive partielle de juillet 2024, ce qui en reste de visible est À VÉRIFIER.
+Liste des autres sites, méthode et date : à décider.
+
 ## Ordre proposé
 
 Mis à jour le 01/12/2026. Faits : 4.1 (lettre mensuelle), 2.1 et 2.2 en partie
