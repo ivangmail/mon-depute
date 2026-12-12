@@ -140,7 +140,10 @@ antérieure.
 ## Serveur
 
 Scaleway, instance STARDUST1-S, région Varsovie (WAW 2), Debian 13, IP
-151.115.78.185, accès `ssh root@151.115.78.185` (clé de l'éditeur). Caddy (HTTPS,
+151.115.78.185, accès `ssh root@151.115.78.185` (clé de l'éditeur). Accès possible
+aussi depuis le téléphone de l'éditeur (Pixel 8a), dans l'application Termux, avec
+une clé propre au téléphone, autorisée sur le serveur (connexion vérifiée le
+12/12/2026). Caddy (HTTPS,
 `Cache-Control: no-cache` sur le site), gunicorn pour l'API de la lettre,
 utilisateur système `mondepute`, dossiers `/srv/mon-depute/{code,donnees,site}`,
 configuration `/etc/mon-depute.env` (variables `MD_*`, voir
