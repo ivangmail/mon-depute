@@ -23,6 +23,20 @@ journal des décisions (`docs/journal/`). Sections antérieures au 02/12/2026
 reconstituées le 02/12/2026 à partir de ces documents, des commits et des
 messages envoyés à l'éditeur.
 
+## 17/12/2026 — Textes du point du lundi du 14/12/2026
+
+Décision de l'éditeur le 17/12/2026 (« je valide les deux »), sur le tableau proposé
+le même jour par la session principale de Claude Code. L'e-mail du point du lundi
+n'était pas arrivé dans la boîte de l'éditeur : liste des textes tirée du journal du
+serveur du 14/12/2026. Lettres du 16/12/2026 parties avec le titre officiel. Modifié
+directement sur `main` ; journal : `docs/journal/2026-12.md`. Sources consultées le
+17/12/2026 : pages des dossiers sur le site de l'Assemblée.
+
+| Dossier | Titre officiel | Proposé | Validé | Justification (source) |
+|---|---|---|---|---|
+| DLR5L17N52743 | Garantir l’information et la protection effective des victimes de violences sexuelles lors de la libération de leur agresseur | Victimes de violences sexuelles : information systématique et interdictions lors de la libération de l'auteur | idem | « Garantir » et « effective » sont des appréciations ; le texte rend systématique l'information de la victime lors de toute remise en liberté de l'auteur (art. 1er) et élargit les interdictions imposées à l'auteur libéré (art. 2). Proposition de loi n° 1793, rapport n° 2761 rect., T.A. n° 284 (12/05/2026). Variante non retenue : « violences sexistes et sexuelles » (titre modifié en commission). À VÉRIFIER : texte issu de la CMP du 21/10/2026 (titre final, guichet unique national de l'art. 3) |
+| DLR5L17N54372 | Projet de loi relatif à la protection des enfants | Aide sociale à l'enfance : placement, familles d'accueil, contrôle des antécédents, ordonnance de sûreté de l'enfant | idem | Titre officiel vague ; le libellé reprend les principaux volets : placement judiciaire, accueil familial et assistants familiaux, contrôle des antécédents judiciaires, ordonnance de sûreté de l'enfant. Projet de loi n° 2841 rect., texte de la commission spéciale n° 3018. Titre V (infractions sur mineurs) non mentionné faute de place. À VÉRIFIER : texte issu de la CMP du 05/11/2026 |
+
 ## 07/12/2026 — Textes du point du lundi du 07/12/2026
 
 Décision de l'éditeur le 07/12/2026 (« Ok, je valide »), sur le tableau envoyé le

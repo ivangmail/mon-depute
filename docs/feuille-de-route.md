@@ -357,7 +357,9 @@ Reste, dans l'ordre de `docs/propositions/2026-11-25-refonte-lettre-et-site.md`
 - Intitulés en langage courant des nouveaux textes : chaque semaine, sur demande
   (« propose les libellés des nouveaux textes »). — FAIT pour le point du lundi du
   30/11/2026 (20 textes) et du 07/12/2026 (16 textes, branche
-  `projet/libelles-2026-12-07`, fusionnée le 07/12/2026) ; à
+  `projet/libelles-2026-12-07`, fusionnée le 07/12/2026) et du 14/12/2026 (2 textes,
+  validés le 17/12/2026 ; e-mail du point non reçu, liste tirée du journal du
+  serveur) ; à
   refaire chaque lundi. Tâche planifiée de claude.ai le
   lundi à 20 h 36, heure de Paris ; consigne alignée sur le circuit des branches
   prêtes à fusionner (01/12/2026).
