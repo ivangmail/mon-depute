@@ -485,11 +485,15 @@ contre la majorité de son groupe, garde-fous, plan de recherche) : document Cla
 Docs « Statistiques insolites des députés — récapitulatif » (hors dépôt).
 - Records de la législature sans nom : PRÊTS, à vérifier scrutin par scrutin avant
   publication.
-- Votes contre la majorité de son groupe : **À DÉCIDER** entre la version A (Annie
-  Vidal, record lié à la fin de vie : 610 de ses 666 votes) et la version B (record
-  hors fin de vie : Alix Fruchon, LIOT, 20,6 %).
-- Thèmes favoris, obsessions et mots étranges des interventions : plan proposé
-  (méthode du 4.2, sans IA), en attente de l'accord de l'éditeur.
+- Votes contre la majorité de son groupe : **les deux versions** (décision du
+  17/12/2026) : A (Annie Vidal, EPR, record sur les textes de fin de vie : 610 votes
+  sur 866) et B (hors fin de vie, parmi les députés en exercice : Alix Fruchon, LIOT,
+  20,6 %, députée depuis le 13/11/2025). Textes PRÊTS dans le récapitulatif ; ordre et
+  dates de publication À DÉCIDER.
+- Thèmes favoris, obsessions et mots étranges des interventions : FAIT le 17/12/2026
+  (calcul hors dépôt, méthode du 4.2, sans IA) ; résultats dans le récapitulatif.
+  Citations : 14 conformes aux données de l'Assemblée, dont 3 vérifiées sur le site ;
+  les 11 autres À VÉRIFIER avant publication.
 
 ## 7. Organisation du travail à plusieurs sessions
 
