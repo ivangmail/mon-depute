@@ -483,8 +483,13 @@ Décision du 17/12/2026 (journal) : les publications peuvent nommer un député,
 des faits sourcés ; la règle du site est inchangée. Récapitulatif (records, votes
 contre la majorité de son groupe, garde-fous, plan de recherche) : document Claude
 Docs « Statistiques insolites des députés — récapitulatif » (hors dépôt).
-- Records de la législature sans nom : PRÊTS, à vérifier scrutin par scrutin avant
-  publication.
+- Records de la législature sans nom : 7 projets de publication rédigés le
+  17/12/2026, à valider par l'éditeur. Vérifiés sur les pages des scrutins : égalité
+  113-113 (n° 117), 574 votants (n° 4696), motion de censure adoptée (n° 519).
+  À VÉRIFIER : journée record (27/11/2025) et texte le plus voté (budget 2026, 927
+  scrutins comptés par titre, et non le budget 2027 comme d'abord indiqué). Le
+  scrutin n° 1016 (adopté à 8 voix) est mis de côté : sa page dit « adopté », mais
+  indique l'amendement comme « Retiré ».
 - Votes contre la majorité de son groupe : **les deux versions** (décision du
   17/12/2026) : A (Annie Vidal, EPR, record sur les textes de fin de vie : 610 votes
   sur 866) et B (hors fin de vie, parmi les députés en exercice : Alix Fruchon, LIOT,
