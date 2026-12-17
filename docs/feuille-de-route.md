@@ -14,7 +14,8 @@ Règles :
   (dépend d'un tiers) ;
 - « À VÉRIFIER » signale une affirmation non confirmée à la source.
 
-Dernière mise à jour : 17/12/2026 (texte de l'alerte de fraîcheur, 2.1) ;
+Dernière mise à jour : 17/12/2026 (texte de l'alerte de fraîcheur, 2.1 ; publications
+sur les réseaux sociaux, 6.2) ;
 12/12/2026 (relevés de veille des 09 et 11/12, section 8.2) ;
 09/12/2026 (fusion de la veille concurrentielle, section 8) ;
 07/12/2026 (intitulés du point du lundi) ; 02/12/2026 (registre des intitulés ;
@@ -475,6 +476,20 @@ Proposition : brouillon de l'e-mail rédigé par Claude, validé par l'éditeur,
 envoyé par l'éditeur.
 
 ---
+
+### 6.2 Publications sur les réseaux sociaux (« statistiques insolites ») — EN COURS (17/12/2026)
+
+Décision du 17/12/2026 (journal) : les publications peuvent nommer un député, avec
+des faits sourcés ; la règle du site est inchangée. Récapitulatif (records, votes
+contre la majorité de son groupe, garde-fous, plan de recherche) : document Claude
+Docs « Statistiques insolites des députés — récapitulatif » (hors dépôt).
+- Records de la législature sans nom : PRÊTS, à vérifier scrutin par scrutin avant
+  publication.
+- Votes contre la majorité de son groupe : **À DÉCIDER** entre la version A (Annie
+  Vidal, record lié à la fin de vie : 610 de ses 666 votes) et la version B (record
+  hors fin de vie : Alix Fruchon, LIOT, 20,6 %).
+- Thèmes favoris, obsessions et mots étranges des interventions : plan proposé
+  (méthode du 4.2, sans IA), en attente de l'accord de l'éditeur.
 
 ## 7. Organisation du travail à plusieurs sessions
 
