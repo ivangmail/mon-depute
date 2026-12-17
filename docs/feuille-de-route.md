@@ -14,7 +14,8 @@ Règles :
   (dépend d'un tiers) ;
 - « À VÉRIFIER » signale une affirmation non confirmée à la source.
 
-Dernière mise à jour : 12/12/2026 (relevés de veille des 09 et 11/12, section 8.2) ;
+Dernière mise à jour : 17/12/2026 (texte de l'alerte de fraîcheur, 2.1) ;
+12/12/2026 (relevés de veille des 09 et 11/12, section 8.2) ;
 09/12/2026 (fusion de la veille concurrentielle, section 8) ;
 07/12/2026 (intitulés du point du lundi) ; 02/12/2026 (registre des intitulés ;
 benchmark actualisé et veille concurrentielle hebdomadaire) ; 01/12/2026 (tâche
@@ -120,6 +121,9 @@ Challenge et proposition :
 - **Fraîcheur** : alerte dans le point du lundi (et par e-mail le jour même) si un
   fichier de l'Assemblée n'a pas changé depuis N jours en période de session, ou
   si la collecte quotidienne a échoué.
+  Premier déclenchement le 17/12/2026 (dossiers et amendements datés du 13/12/2026
+  par l'Assemblée elle-même) : texte de l'alerte précisé le jour même, il dit
+  maintenant que le retard vient de l'Assemblée (voir le journal).
 - **Intégrité** : l'Assemblée ne publie pas, à ma connaissance, d'empreinte
   signée de ses fichiers (**À VÉRIFIER**) ; on ne peut donc pas prouver qu'un
   fichier n'a pas été altéré. On peut en revanche détecter les **anomalies** :

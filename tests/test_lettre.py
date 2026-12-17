@@ -863,7 +863,9 @@ class Lettre(unittest.TestCase):
             n = controler(config, site, True, maintenant, lecteur, executer, journal.append)
         texte = "\n".join(journal)
         self.assertIn("La tâche quotidienne a échoué (résultat : exit-code, code 1)", texte)
-        self.assertIn("vieux.zip de l'Assemblée n'a pas changé depuis 12 jours", texte)
+        self.assertIn("vieux.zip n'a pas changé depuis 12 jours sur le site de l'Assemblée",
+                      texte)
+        self.assertIn("rien à corriger sur le serveur", texte)
         self.assertIn("rate.zip a été téléchargé mais pas chargé", texte)
         self.assertNotIn("frais.zip", texte)
         self.assertIn("députés en exercice dans la base : nombre invraisemblable", texte)

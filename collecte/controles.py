@@ -74,8 +74,11 @@ def sources(db, maintenant):
             continue
         jours = (maintenant - modifie).days
         if jours > SEUIL_SOURCE_JOURS:
-            alertes.append(f"Le fichier {f['fichier']} de l'Assemblée n'a pas changé depuis "
-                           f"{jours} jours (le {modifie.strftime('%d/%m/%Y')}).")
+            alertes.append(f"Le fichier {f['fichier']} n'a pas changé depuis {jours} jours "
+                           "sur le site de l'Assemblée (dernière version publiée le "
+                           f"{modifie.strftime('%d/%m/%Y')}) : retard de l'Assemblée, rien à "
+                           "corriger sur le serveur, sauf si la tâche quotidienne est aussi "
+                           "signalée en échec.")
     return alertes
 
 
