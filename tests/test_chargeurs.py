@@ -1167,8 +1167,12 @@ class Rattachements(unittest.TestCase):
                                            ("S3", 10065, "2026-11-19", titre, "DLA"),
                                            ("S4", 10033, "2026-11-19", "l'ensemble de la "
                                             "proposition de loi visant à pérenniser "
-                                            "l'expérimentation territoires zéro chômeur", "DLA")])
-            # Avant correction : les trois scrutins sur la vie chère sont signalés.
+                                            "l'expérimentation territoires zéro chômeur", "DLA"),
+                                           ("S5", 10070, "2026-11-19", "la motion de censure "
+                                            "déposée en application de l'article 49, alinéa 3, "
+                                            "de la Constitution par 118 députés", "DLA")])
+            # Avant correction : les trois scrutins sur la vie chère sont signalés ; la
+            # motion de censure, aux mots sans rapport avec le dossier, ne l'est pas.
             self.assertEqual([g["numeros"] for g in rattachements.suspects(
                 db, "2026-11-23", chemin=os.path.join(tmp, "absent.csv"))],
                 [[10063, 10064, 10065]])

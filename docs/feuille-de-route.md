@@ -124,6 +124,9 @@ Challenge et proposition :
   Premier déclenchement le 17/12/2026 (dossiers et amendements datés du 13/12/2026
   par l'Assemblée elle-même) : texte de l'alerte précisé le jour même, il dit
   maintenant que le retard vient de l'Assemblée (voir le journal).
+- **Rattachements douteux** (point du lundi) : les motions de censure (49.3) en sont
+  exclues depuis le 17/12/2026 (fausses alertes : titre sans mot commun avec le
+  dossier de l'engagement de responsabilité, rattachement juste).
 - **Intégrité** : l'Assemblée ne publie pas, à ma connaissance, d'empreinte
   signée de ses fichiers (**À VÉRIFIER**) ; on ne peut donc pas prouver qu'un
   fichier n'a pas été altéré. On peut en revanche détecter les **anomalies** :

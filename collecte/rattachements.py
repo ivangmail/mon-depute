@@ -83,6 +83,12 @@ def appliquer(db, chemin=FICHIER):
     return n
 
 
+# Titres de scrutins dont les mots ne recoupent jamais ceux du dossier, sans que le
+# rattachement soit faux : suspensions de séance ; motions de censure (49.3), rattachées
+# au dossier de l'engagement de responsabilité du Gouvernement (décision du 17/12/2026).
+EXCLUS = ("la demande de suspension", "la motion de censure")
+
+
 def suspects(db, aujourdhui=None, jours=JOURS, chemin=FICHIER):
     """Scrutins des « jours » derniers jours dont le rattachement paraît douteux,
     regroupés par séance et dossier : [{date, dossier_uid, titre_dossier, numeros,
@@ -96,7 +102,7 @@ def suspects(db, aujourdhui=None, jours=JOURS, chemin=FICHIER):
             SELECT s.numero, s.date, s.titre, s.dossier_uid, d.titre FROM scrutins s
             JOIN dossiers d ON d.uid = s.dossier_uid
             WHERE s.date >= ? AND s.date <= ? ORDER BY s.numero""", (depuis, aujourdhui)):
-        if numero in connus or (titre or "").lower().startswith("la demande de suspension"):
+        if numero in connus or (titre or "").lower().startswith(EXCLUS):
             continue
         p = proximite(titre, titre_dossier)
         if p is not None and p < SEUIL:
