@@ -488,7 +488,9 @@ Docs « Statistiques insolites des députés — récapitulatif » (hors dépôt
   113-113 (n° 117), 574 votants (n° 4696), motion de censure adoptée (n° 519).
   Vérifiés aussi le 18/12/2026 : journée record (195 scrutins le 27/11/2025,
   n° 4244 à 4438) et textes les plus votés (aide à mourir 931, budget 2026 927,
-  comptés par titre ; bornes vérifiées sur le site). Le
+  comptés par titre ; bornes vérifiées sur le site) et unanimité (126 votes et non
+  159, motions de censure exclues ; 5 exemples vérifiés, dont 462 voix pour et 0
+  contre le 20/07/2026). Le
   scrutin n° 1016 (adopté à 8 voix) est mis de côté : sa page dit « adopté », mais
   indique l'amendement comme « Retiré ».
 - Votes contre la majorité de son groupe : **les deux versions** (décision du
