@@ -486,8 +486,9 @@ Docs « Statistiques insolites des députés — récapitulatif » (hors dépôt
 - Records de la législature sans nom : 7 projets de publication rédigés le
   17/12/2026, à valider par l'éditeur. Vérifiés sur les pages des scrutins : égalité
   113-113 (n° 117), 574 votants (n° 4696), motion de censure adoptée (n° 519).
-  À VÉRIFIER : journée record (27/11/2025) et texte le plus voté (budget 2026, 927
-  scrutins comptés par titre, et non le budget 2027 comme d'abord indiqué). Le
+  Vérifiés aussi le 18/12/2026 : journée record (195 scrutins le 27/11/2025,
+  n° 4244 à 4438) et textes les plus votés (aide à mourir 931, budget 2026 927,
+  comptés par titre ; bornes vérifiées sur le site). Le
   scrutin n° 1016 (adopté à 8 voix) est mis de côté : sa page dit « adopté », mais
   indique l'amendement comme « Retiré ».
 - Votes contre la majorité de son groupe : **les deux versions** (décision du
