@@ -492,7 +492,8 @@ Docs « Statistiques insolites des députés — récapitulatif » (hors dépôt
   159, motions de censure exclues ; 5 exemples vérifiés, dont 462 voix pour et 0
   contre le 20/07/2026). Piste retenue par l'éditeur le 18/12/2026 : « sur quoi
   les députés sont-ils tous d'accord ? », environ 1 vote unanime sur 5 (26 sur 126)
-  porte sur les violences faites aux femmes et aux enfants ; texte à valider. Le
+  porte sur les violences faites aux femmes et aux enfants ; texte VALIDÉ le
+  18/12/2026 (chiffres à recalculer le jour de la publication). Le
   scrutin n° 1016 (adopté à 8 voix) est mis de côté : sa page dit « adopté », mais
   indique l'amendement comme « Retiré ».
 - Votes contre la majorité de son groupe : **les deux versions** (décision du
