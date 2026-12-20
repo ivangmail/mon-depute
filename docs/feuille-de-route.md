@@ -509,8 +509,9 @@ Docs « Statistiques insolites des députés — récapitulatif » (hors dépôt
   de chaque publication. Réseaux et heure : À DÉCIDER.
 - Thèmes favoris, obsessions et mots étranges des interventions : FAIT le 17/12/2026
   (calcul hors dépôt, méthode du 4.2, sans IA) ; résultats dans le récapitulatif.
-  Citations : 14 conformes aux données de l'Assemblée, dont 3 vérifiées sur le site ;
-  les 11 autres À VÉRIFIER avant publication.
+  Citations : les 14 vérifiées mot pour mot sur les comptes rendus officiels (3 le
+  17/12, 11 le 20/12/2026). Contexte délicat pour « montgolfière » (moquerie visant
+  un député) et « brainwasher » (phrase citant deux victimes) ; choix à l'éditeur.
 
 ## 7. Organisation du travail à plusieurs sessions
 
