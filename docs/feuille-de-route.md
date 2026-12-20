@@ -34,6 +34,7 @@ dans les interventions ; aperçu de la lettre mensuelle).
 | 02/12/2026 | Lettre hebdomadaire : premier envoi avec « L'interroger sur ce vote », frise, thèmes | ENVOYÉE (journal : 5 lettres, 0 échec, aucune allégée) ; capture d'écran EN ATTENTE |
 | 03/12/2026 | Lettres mensuelles (vérifiées le 30/11/2026, voir 4.1 ; aperçu de novembre vu et validé par l'éditeur le 01/12/2026) : capture d'écran de la lettre reçue, ligne « dont N trop lourdes » du journal d'envoi | ENVOYÉE (journal : 1 lettre, 0 échec, aucune allégée) ; capture d'écran EN ATTENTE |
 | 04/12/2026 | Veille concurrentielle à 18 h 13 : premier passage (section 8) | ÉCHEC À L'ENVOI : relevé rédigé et tests passés, mais envoi sur GitHub refusé (dépôt non autorisé pour la tâche) ; relevé non récupéré. Corrigé : passage du 11/12/2026 poussé sans erreur |
+| 05/01/2027 | Première publication sur les réseaux sociaux (votes unanimes, 6.2) : recalculer les chiffres la veille | À VENIR |
 | 07/12/2026 | Premières lettres concurrentes (NosParlementaires le lundi à 8 h ; Scruti dans la semaine ; Datan mensuelle, date À VÉRIFIER) : l'éditeur les transmet pour comparaison (8.1) | EN ATTENTE |
 
 Rendu réel de la lettre dans Gmail, Outlook, mode sombre et téléphone : jamais
@@ -501,6 +502,11 @@ Docs « Statistiques insolites des députés — récapitulatif » (hors dépôt
   sur 866) et B (hors fin de vie, parmi les députés en exercice : Alix Fruchon, LIOT,
   20,6 %, députée depuis le 13/11/2025). Textes PRÊTS dans le récapitulatif ; ordre et
   dates de publication À DÉCIDER.
+- Calendrier VALIDÉ le 20/12/2026 : deux publications par semaine, mardi et jeudi,
+  du 05/01 au 02/02/2027 (votes unanimes, égalité 113-113, motions de censure,
+  journée record, unanimité, 574 votants, textes les plus votés, puis versions A et
+  B), puis la série sur les mots à partir de février. Chiffres à recalculer la veille
+  de chaque publication. Réseaux et heure : À DÉCIDER.
 - Thèmes favoris, obsessions et mots étranges des interventions : FAIT le 17/12/2026
   (calcul hors dépôt, méthode du 4.2, sans IA) ; résultats dans le récapitulatif.
   Citations : 14 conformes aux données de l'Assemblée, dont 3 vérifiées sur le site ;
