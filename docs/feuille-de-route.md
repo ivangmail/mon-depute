@@ -34,6 +34,7 @@ dans les interventions ; aperçu de la lettre mensuelle).
 | 02/12/2026 | Lettre hebdomadaire : premier envoi avec « L'interroger sur ce vote », frise, thèmes | ENVOYÉE (journal : 5 lettres, 0 échec, aucune allégée) ; capture d'écran EN ATTENTE |
 | 03/12/2026 | Lettres mensuelles (vérifiées le 30/11/2026, voir 4.1 ; aperçu de novembre vu et validé par l'éditeur le 01/12/2026) : capture d'écran de la lettre reçue, ligne « dont N trop lourdes » du journal d'envoi | ENVOYÉE (journal : 1 lettre, 0 échec, aucune allégée) ; capture d'écran EN ATTENTE |
 | 04/12/2026 | Veille concurrentielle à 18 h 13 : premier passage (section 8) | ÉCHEC À L'ENVOI : relevé rédigé et tests passés, mais envoi sur GitHub refusé (dépôt non autorisé pour la tâche) ; relevé non récupéré. Corrigé : passage du 11/12/2026 poussé sans erreur |
+| 20/12/2026 | Fichiers de l'Assemblée « dossiers » et « amendements » figés depuis le 13/12/2026 (les autres sont à jour) : brouillon de signalement à opendata@assemblee-nationale.fr préparé le 20/12 ; envoi par l'éditeur À VÉRIFIER. Suivre l'alerte des contrôles quotidiens | EN COURS |
 | 05/01/2027 | Première publication sur les réseaux sociaux (votes unanimes, 6.2) : recalculer les chiffres la veille | À VENIR |
 | 07/12/2026 | Premières lettres concurrentes (NosParlementaires le lundi à 8 h ; Scruti dans la semaine ; Datan mensuelle, date À VÉRIFIER) : l'éditeur les transmet pour comparaison (8.1) | EN ATTENTE |
 
