@@ -510,7 +510,8 @@ Docs « Statistiques insolites des députés — récapitulatif » (hors dépôt
   du 05/01 au 02/02/2027 (votes unanimes, égalité 113-113, motions de censure,
   journée record, unanimité, 574 votants, textes les plus votés, puis versions A et
   B), puis la série sur les mots à partir de février. Chiffres à recalculer la veille
-  de chaque publication. Réseaux et heure : À DÉCIDER.
+  de chaque publication. Réseaux et heure DÉCIDÉS le 24/12/2026 : X et Instagram,
+  à 18 h (heure de Paris).
 - Thèmes favoris, obsessions et mots étranges des interventions : FAIT le 17/12/2026
   (calcul hors dépôt, méthode du 4.2, sans IA) ; résultats dans le récapitulatif.
   Citations : les 14 vérifiées mot pour mot sur les comptes rendus officiels (3 le
