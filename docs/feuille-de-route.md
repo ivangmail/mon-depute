@@ -511,7 +511,10 @@ Docs « Statistiques insolites des députés — récapitulatif » (hors dépôt
   journée record, unanimité, 574 votants, textes les plus votés, puis versions A et
   B), puis la série sur les mots à partir de février. Chiffres à recalculer la veille
   de chaque publication. Réseaux et heure DÉCIDÉS le 24/12/2026 : X et Instagram,
-  à 18 h (heure de Paris).
+  à 18 h (heure de Paris). Visuels : 3 versions par publication proposées le
+  24/12/2026 (chiffre géant, bandeau sombre, datavisualisation ; 1080 × 1350,
+  couleurs du site, sans portrait), générées par script hors dépôt, plus un prompt
+  pour une autre IA ; choix de l'éditeur À DÉCIDER.
 - Thèmes favoris, obsessions et mots étranges des interventions : FAIT le 17/12/2026
   (calcul hors dépôt, méthode du 4.2, sans IA) ; résultats dans le récapitulatif.
   Citations : les 14 vérifiées mot pour mot sur les comptes rendus officiels (3 le
