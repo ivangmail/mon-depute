@@ -486,7 +486,7 @@ des faits sourcés ; la règle du site est inchangée. Récapitulatif (records, 
 contre la majorité de son groupe, garde-fous, plan de recherche) : document Claude
 Docs « Statistiques insolites des députés — récapitulatif » (hors dépôt).
 - Records de la législature sans nom : 7 projets de publication rédigés le
-  17/12/2026, à valider par l'éditeur. Vérifiés sur les pages des scrutins : égalité
+  17/12/2026 ; 6 retenus dans le calendrier du 20/12/2026. Vérifiés sur les pages des scrutins : égalité
   113-113 (n° 117), 574 votants (n° 4696), motion de censure adoptée (n° 519).
   Vérifiés aussi le 18/12/2026 : journée record (195 scrutins le 27/11/2025,
   n° 4244 à 4438) et textes les plus votés (aide à mourir 931, budget 2026 927,
@@ -501,8 +501,11 @@ Docs « Statistiques insolites des députés — récapitulatif » (hors dépôt
 - Votes contre la majorité de son groupe : **les deux versions** (décision du
   17/12/2026) : A (Annie Vidal, EPR, record sur les textes de fin de vie : 610 votes
   sur 866) et B (hors fin de vie, parmi les députés en exercice : Alix Fruchon, LIOT,
-  20,6 %, députée depuis le 13/11/2025). Textes PRÊTS dans le récapitulatif ; ordre et
-  dates de publication À DÉCIDER.
+  20,6 %, députée depuis le 13/11/2025). Textes PRÊTS dans le récapitulatif ;
+  publication les 28/01 et 02/02/2027. Consignes de vote vérifiées le 24/12/2026 :
+  aucune source officielle sur une « liberté de vote » d'EPR ni sur une absence de
+  consigne chez LIOT, donc les textes citent seulement la répartition vérifiée des
+  voix (aide à mourir, vote final n° 8280 : EPR 64-18-9, LIOT 10-8-4).
 - Calendrier VALIDÉ le 20/12/2026 : deux publications par semaine, mardi et jeudi,
   du 05/01 au 02/02/2027 (votes unanimes, égalité 113-113, motions de censure,
   journée record, unanimité, 574 votants, textes les plus votés, puis versions A et
@@ -512,7 +515,8 @@ Docs « Statistiques insolites des députés — récapitulatif » (hors dépôt
   (calcul hors dépôt, méthode du 4.2, sans IA) ; résultats dans le récapitulatif.
   Citations : les 14 vérifiées mot pour mot sur les comptes rendus officiels (3 le
   17/12, 11 le 20/12/2026). Contexte délicat pour « montgolfière » (moquerie visant
-  un député) et « brainwasher » (phrase citant deux victimes) ; choix à l'éditeur.
+  un député) et « brainwasher » (phrase citant deux victimes) ; l'éditeur garde les
+  14 (20/12/2026).
 
 ## 7. Organisation du travail à plusieurs sessions
 
