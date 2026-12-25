@@ -521,8 +521,10 @@ class Indicateurs(unittest.TestCase):
                      aujourdhui="2026-11-20")
         page = pathlib.Path(dossier, elections.CHEMIN).read_text(encoding="utf-8")
         self.assertIn("faudra-t-il aussi réélire nos députés", page)
-        self.assertIn("18 avril 2027", page)
-        self.assertIn("2 mai 2027", page)
+        self.assertIn("11 avril 2027", page)
+        self.assertIn("25 avril 2027", page)
+        self.assertNotIn("18 avril 2027", page)  # dates avancées le 23/12/2026
+        self.assertNotIn("2 mai 2027", page)
         self.assertIn("14 mai 2027", page)
         self.assertIn('"@type":"Article"', page)
         self.assertIn("Aucun groupe ne dispose de la majorité absolue", page)

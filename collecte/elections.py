@@ -13,7 +13,7 @@ from . import fiche, hemicycle, indicateurs
 
 CHEMIN = "presidentielle-legislatives-2027.html"
 TITRE = "Présidentielle 2027 : dates, dissolution et législatives"
-DESCRIPTION = ("Présidentielle les 18 avril et 2 mai 2027, législatives en 2029 sauf"
+DESCRIPTION = ("Présidentielle les 11 et 25 avril 2027, législatives en 2029 sauf"
                " dissolution : le calendrier expliqué, l’Assemblée d’aujourd’hui, et ce"
                " qu’a fait votre député.")
 VERIFIE_LE = "29/11/2026"   # date de la dernière vérification des faits datés
@@ -30,6 +30,10 @@ SOURCES = {
                     "https://www.service-public.gouv.fr/particuliers/vosdroits/F1367"),
     "procuration": ("Service-public, « Vote par procuration » (vérifié le 02/02/2026)",
                     "https://www.service-public.gouv.fr/particuliers/vosdroits/F1604"),
+    "lcp_dates": ("LCP, « Présidentielle 2027 : les dates de l'élection avancées aux 11 et 25"
+                  " avril, annonce l'Élysée » (23/12/2026)",
+                  "https://lcp.fr/actualites/presidentielle-2027-les-dates-de-l-election-"
+                  "avancees-aux-11-et-25-avril-annonce-l-elysee"),
     "monde_dates": ("Le Monde, « Présidentielle 2027 : les questions que soulève le choix"
                     " des dates du scrutin » (01/07/2026)",
                     "https://www.lemonde.fr/politique/article/2026/07/01/presidentielle-2027-"
@@ -258,8 +262,8 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
 </div>
 
 <ol class="calendrier" aria-label="Le calendrier électoral">
-<li><b>18 avril 2027</b><span>1er tour de la présidentielle</span></li>
-<li><b>2 mai 2027</b><span>2d tour de la présidentielle</span></li>
+<li><b>11 avril 2027</b><span>1er tour de la présidentielle</span></li>
+<li><b>25 avril 2027</b><span>2d tour de la présidentielle</span></li>
 <li><b>14 mai 2027</b><span>fin du mandat d’Emmanuel Macron, à minuit</span></li>
 <li class="si"><b>Juin 2027&nbsp;?</b><span>législatives, seulement en cas de dissolution</span></li>
 <li><b>2029</b><span>législatives, sans dissolution</span></li>
@@ -268,14 +272,14 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
  président dissout l’Assemblée.</p>
 
 <h2>Présidentielle 2027 : quelles sont les dates&nbsp;?</h2>
-<p>Le premier tour aura lieu le <b>dimanche 18 avril 2027</b>, le second le <b>dimanche 2 mai
+<p>Le premier tour aura lieu le <b>dimanche 11 avril 2027</b>, le second le <b>dimanche 25 avril
  2027</b>. Dans certains territoires, on votera la veille, le samedi, pour tenir compte du
- décalage horaire ({_lien("dates")}). Ces dates ont été arrêtées en conseil des ministres le
- 01/07/2026. Le mandat d’Emmanuel Macron prend fin le 14 mai 2027 à minuit : son successeur
+ décalage horaire. Fixées d’abord aux 18 avril et 2 mai, ces dates ont été avancées d’une
+ semaine, a annoncé l’Élysée le 23/12/2026 ({_lien("lcp_dates")}). Le mandat d’Emmanuel Macron prend fin le 14 mai 2027 à minuit : son successeur
  entrera en fonctions le 15 mai ({_lien("monde_dates")}).</p>
 <p>Emmanuel Macron ne pourra pas se représenter : la Constitution interdit d’exercer plus de
  deux mandats consécutifs (article 6, {source("constitution")}).</p>
-<p><b>Mais la présidentielle n’élit aucun député.</b> Le 2 mai 2027 au soir, l’Assemblée
+<p><b>Mais la présidentielle n’élit aucun député.</b> Le 25 avril 2027 au soir, l’Assemblée
  nationale élue en juillet 2024 sera toujours là, avec ses 577 sièges et ses équilibres. Sauf si
  le nouveau président en décide autrement.</p>
 
@@ -288,7 +292,7 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
  {source("duree_mandat")}).</p></div>
 <div class="si"><h3>{PICTO_URNE} Avec une dissolution</h3><p>Les Français élisent de nouveaux députés <b>20 à 40 jours
  plus tard</b>. Si le nouveau président dissolvait l’Assemblée dès son entrée en fonctions, le
- 15 mai, des législatives pourraient avoir lieu début juin 2027, un peu plus d’un mois après le
+ 15 mai, des législatives pourraient avoir lieu début juin 2027, environ six semaines après le
  second tour de la présidentielle ({_lien("monde_dates")}).</p>
 <p class="citation">« Quel que soit le résultat de l’élection présidentielle du printemps, tous
  les députés s’attendent à une dissolution de l’Assemblée nationale dans la foulée », écrivait
@@ -390,7 +394,7 @@ def contenu(db, fraicheur, date, sources_site, exemple_lettre=False):
 <h2>Questions fréquentes</h2>
 <div class="faq">
 <h3>Quand a lieu la présidentielle de 2027&nbsp;?</h3>
-<p>Le dimanche 18 avril 2027 pour le premier tour et le dimanche 2 mai 2027 pour le second.
+<p>Le dimanche 11 avril 2027 pour le premier tour et le dimanche 25 avril 2027 pour le second.
  Dans certains territoires, on vote la veille.</p>
 <h3>Y aura-t-il des élections législatives en 2027&nbsp;?</h3>
 <p>Seulement si le président élu dissout l’Assemblée nationale. Ce n’est pas automatique : il
