@@ -525,7 +525,8 @@ class Indicateurs(unittest.TestCase):
         self.assertIn("25 avril 2027", page)
         self.assertNotIn("18 avril 2027", page)  # dates avancées le 23/12/2026
         self.assertNotIn("2 mai 2027", page)
-        self.assertIn("14 mai 2027", page)
+        self.assertIn("13 mai 2027", page)  # fin du mandat (Club des juristes, 25/12/2026)
+        self.assertNotIn("14 mai 2027", page)
         self.assertIn('"@type":"Article"', page)
         self.assertIn("Aucun groupe ne dispose de la majorité absolue", page)
         self.assertNotIn("députés font les lois", page)
