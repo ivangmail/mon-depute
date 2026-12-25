@@ -1,7 +1,7 @@
-nom;url;pages_a_suivre;categorie;acces_au_18_12_2026
+nom;url;pages_a_suivre;categorie;acces_au_25_12_2026
 Scruti;https://scruti.fr;https://scruti.fr/comparatif/ https://scruti.fr/faq/ https://app.scruti.fr/coulisses https://app.scruti.fr/tarifs;lettre par député;navigateur
 NosParlementaires;https://nosparlementaires.fr;https://nosparlementaires.fr/a-propos;lettre par député;navigateur
-Agora Citoyens;https://www.agora-citoyens.fr;;lettre par député;hors ligne
+Agora Citoyens;https://www.agora-citoyens.fr;https://www.agora-citoyens.fr/mon-depute;lettre par député;navigateur (données non chargées : api.agora-citoyens.fr refusé par le réseau)
 CLAIR;https://clair.vote;https://clair.vote/a-propos https://clair.vote/methodologie;suivi des élus;navigateur
 QuiEstMonDéputé;https://quiestmondepute.com;;suivi des élus;navigateur
 OpenCitizen;https://www.opencitizen.fr;https://www.opencitizen.fr/formules;suivi des élus;connexion refusée
@@ -13,7 +13,7 @@ Eutyn;https://eutyn.fr;https://eutyn.fr/deputes;lecture des votes;navigateur
 JYL 577;https://www.jyl-577.com;;lecture des votes;navigateur
 Mandat;https://mandat-fr.vercel.app;;lecture des votes;navigateur
 Qui a voté quoi;https://qui-a-vote-quoi.github.io;;lecture des votes;navigateur
-NosDéputés;https://www.nosdeputes.fr;;lecture des votes;navigateur
+NosDéputés;https://www.nosdeputes.fr;;lecture des votes;erreur 502
 MonÉlu;https://mon-elu.vercel.app;;lecture des votes;navigateur
 LCP;https://lcp.fr;;média;navigateur
 casier-politique;https://casier-politique.fr;;autre;navigateur
@@ -23,4 +23,6 @@ abgeordnetenwatch;https://www.abgeordnetenwatch.de;;étranger;navigateur
 GovTrack;https://www.govtrack.us;;étranger;anti-robots
 2027 et moi;https://2027etmoi.fr;;présidentielle 2027;réseau refusé (adresse à autoriser)
 Votons;https://votons-2027.fr;https://votons-2027.fr/faq;présidentielle 2027;réseau refusé (adresse à autoriser)
+Isoloir Commun;https://isoloircommun.fr;;présidentielle 2027;réseau refusé (adresse à autoriser)
+ÉlyséeScope;https://www.elyseescope.com;https://www.elyseescope.com/legislatives https://www.elyseescope.com/leclaireur;présidentielle 2027;réseau refusé (adresse à autoriser)
 ProPublica Represent;https://projects.propublica.org/represent/;;référence ergonomie;navigateur (archive : service arrêté selon le site)
